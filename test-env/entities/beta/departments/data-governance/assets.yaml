@@ -1,0 +1,14 @@
+# What this department owns; each asset has ONE owner (an employee id).
+assets:
+  - id: policy-draft
+    name: Policy Draft workflow
+    type: workflow
+    owner: maha
+  - id: classification-review
+    name: Classification Review workflow
+    type: workflow
+    owner: maha
+  - id: stewardship-record
+    name: Stewardship Record workflow
+    type: workflow
+    owner: maha

@@ -1,0 +1,9 @@
+# Department roster — one row per person whose HOME is this department.
+employees:
+  - id: abdullah
+    name: Abdullah Alharbi
+    title: Data Management Manager
+    email: abdullah.alharbi@dmo.gov.sa
+    authority: manager
+    reports_to: [salem]
+    status: active

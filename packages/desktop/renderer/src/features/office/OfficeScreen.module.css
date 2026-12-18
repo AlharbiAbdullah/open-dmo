@@ -1,0 +1,101 @@
+.grid {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	max-inline-size: 760px;
+	margin-inline: auto;
+}
+
+.empty {
+	color: var(--ink-faint);
+	text-align: center;
+	margin-block-start: var(--space-12);
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.cardHeader {
+	font: inherit;
+	inline-size: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	background: none;
+	border: none;
+	padding: var(--space-4);
+	cursor: pointer;
+	text-align: start;
+	color: inherit;
+}
+
+.cardHeader:hover {
+	background: var(--surface-raised);
+}
+
+.cardTitle {
+	font-weight: 600;
+}
+
+.cardMeta {
+	color: var(--ink-faint);
+	font-size: var(--text-sm);
+}
+
+.cardBody {
+	border-block-start: 1px solid var(--hairline);
+	padding: var(--space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.purpose {
+	margin: 0;
+	color: var(--ink-soft);
+	font-size: var(--text-sm);
+}
+
+.subTitle {
+	font-size: var(--text-sm);
+	font-weight: 600;
+	color: var(--ink-faint);
+	margin: var(--space-2) 0 0;
+}
+
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	font-size: var(--text-sm);
+}
+
+.person {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.authority {
+	color: var(--accent);
+	font-size: var(--text-xs);
+	font-weight: 600;
+}
+
+.agentStatus {
+	color: var(--ink-faint);
+}
+
+.totals {
+	color: var(--ink-faint);
+	font-size: var(--text-xs);
+	text-align: center;
+	margin: var(--space-2) 0 0;
+}

@@ -1,7 +1,8 @@
 {
 	"name": "@earendil-works/pi-ai",
-	"version": "0.80.3",
+	"version": "0.3.1",
 	"description": "Unified LLM API with automatic model discovery and provider configuration",
+	"private": true,
 	"type": "module",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -75,7 +76,7 @@
 		"api"
 	],
 	"author": "Mario Zechner",
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/earendil-works/pi.git",

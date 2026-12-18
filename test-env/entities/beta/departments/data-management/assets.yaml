@@ -1,0 +1,14 @@
+# What this department owns; each asset has ONE owner (an employee id).
+assets:
+  - id: source-onboarding
+    name: Source Onboarding workflow
+    type: workflow
+    owner: abdullah
+  - id: pipeline-build
+    name: Pipeline Build workflow
+    type: workflow
+    owner: abdullah
+  - id: ingestion-fix
+    name: Ingestion Fix workflow
+    type: workflow
+    owner: abdullah

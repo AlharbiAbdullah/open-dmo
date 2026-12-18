@@ -35,8 +35,36 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Build compiles against fresh model lists and rewrites the stored ones.
+      # Check and Test name models from the stored lists, so put those back.
+      - name: Restore the stored model lists
+        run: git restore packages/ai/src
+
       - name: Check
         run: npm run check
 
       - name: Test
         run: npm test
+
+  # Enterprise deployments put employees on Windows machines. The engine
+  # (upstream pi) already carries win32 support; this job proves the DMO
+  # layer on Windows: join/sync ssh plumbing, key ACLs, deliverable
+  # pointers, sandbox paths. The engine-wide suite stays on Linux above.
+  dmo-tests-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: DMO layer tests
+        run: npx vitest --run opendmo-
+        working-directory: packages/coding-agent

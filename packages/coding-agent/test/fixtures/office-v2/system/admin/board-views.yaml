@@ -1,0 +1,24 @@
+views:
+  manager_default:
+    show:
+      - own
+      - upstream
+      - downstream
+      - approvals
+      - blocked
+    colors:
+      upstream: teal
+      downstream: blue
+      own: neutral
+      blocked: red
+      overdue: amber
+  employee_default:
+    show:
+      - own
+      - assigned_to_me
+      - handoffs_to_me
+      - blocked
+    colors:
+      own: neutral
+      blocked: red
+      overdue: amber

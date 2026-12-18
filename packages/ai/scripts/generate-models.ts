@@ -590,8 +590,7 @@ async function fetchNvidiaNimModelIds(): Promise<Map<string, string>> {
 		console.log(`Fetched ${data.data?.length ?? 0} model IDs from NVIDIA NIM`);
 		return modelIds;
 	} catch (error) {
-		console.error("Failed to fetch NVIDIA NIM models:", error);
-		return new Map();
+		throw new Error("Failed to fetch NVIDIA NIM models", { cause: error });
 	}
 }
 
@@ -648,8 +647,7 @@ async function fetchOpenRouterModels(): Promise<Model<any>[]> {
 		console.log(`Fetched ${models.length} tool-capable models from OpenRouter`);
 		return models;
 	} catch (error) {
-		console.error("Failed to fetch OpenRouter models:", error);
-		return [];
+		throw new Error("Failed to fetch OpenRouter models", { cause: error });
 	}
 }
 
@@ -706,8 +704,7 @@ async function fetchAiGatewayModels(): Promise<Model<any>[]> {
 		console.log(`Fetched ${models.length} tool-capable models from Vercel AI Gateway`);
 		return models;
 	} catch (error) {
-		console.error("Failed to fetch Vercel AI Gateway models:", error);
-		return [];
+		throw new Error("Failed to fetch Vercel AI Gateway models", { cause: error });
 	}
 }
 
@@ -1290,11 +1287,15 @@ async function loadModelsDevData(): Promise<Model<any>[]> {
 					baseUrl = `${variant.basePath}/v1`;
 				}
 
-				if (variant.provider === "opencode" && modelId === "grok-build-0.1") {
+				if (
+					variant.provider === "opencode" &&
+					modelId === "grok-build-0.1" &&
+					(api === "openai-completions" || api === "openai-responses")
+				) {
 					compat = { ...(compat ?? {}), supportsReasoningEffort: false };
 				}
 
-				if ((variant.provider === "opencode" || variant.provider === "opencode-go") && modelId === "kimi-k2.6") {
+				if (modelId === "kimi-k2.6" && api === "openai-completions") {
 					// OpenCode Kimi K2.6 accepts Anthropic-style thinking objects
 					// and rejects string thinking values or combined reasoning_effort.
 					compat = { ...(compat ?? {}), thinkingFormat: "deepseek", supportsReasoningEffort: false };
@@ -1440,8 +1441,9 @@ async function loadModelsDevData(): Promise<Model<any>[]> {
 		}
 
 		// Process Kimi For Coding models
-		if (data["kimi-for-coding"]?.models) {
-			const kimiModels = data["kimi-for-coding"].models as Record<string, ModelsDevModel>;
+		// models.dev lists the plan per host; api.kimi.com is the "-cn" entry.
+		if (data["kimi-code-plan-cn"]?.models) {
+			const kimiModels = data["kimi-code-plan-cn"].models as Record<string, ModelsDevModel>;
 			const hasCanonicalModel = Object.prototype.hasOwnProperty.call(kimiModels, "kimi-for-coding");
 
 			const kimiAliases = new Set(["k2p5", "k2p6"]);
@@ -1572,8 +1574,7 @@ async function loadModelsDevData(): Promise<Model<any>[]> {
 		console.log(`Loaded ${models.length} tool-capable models from models.dev`);
 		return models;
 	} catch (error) {
-		console.error("Failed to load models.dev data:", error);
-		return [];
+		throw new Error("Failed to load models.dev data", { cause: error });
 	}
 }
 
@@ -2018,13 +2019,13 @@ async function generateModels() {
 	const catalogConstName = (providerId: string) => `${providerId.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_MODELS`;
 
 	function emitModel(model: Model<any>, indent: string): string {
-		let output = `${indent}"${model.id}": {\n`;
-		output += `${indent}\tid: "${model.id}",\n`;
-		output += `${indent}\tname: "${model.name}",\n`;
+		let output = `${indent}${JSON.stringify(model.id)}: {\n`;
+		output += `${indent}\tid: ${JSON.stringify(model.id)},\n`;
+		output += `${indent}\tname: ${JSON.stringify(model.name)},\n`;
 		output += `${indent}\tapi: "${model.api}",\n`;
 		output += `${indent}\tprovider: "${model.provider}",\n`;
 		if (model.baseUrl !== undefined) {
-			output += `${indent}\tbaseUrl: "${model.baseUrl}",\n`;
+			output += `${indent}\tbaseUrl: ${JSON.stringify(model.baseUrl)},\n`;
 		}
 		if (model.headers) {
 			output += `${indent}\theaders: ${JSON.stringify(model.headers)},\n`;
@@ -2052,11 +2053,21 @@ async function generateModels() {
 	const sortedProviderIds = Object.keys(providers).sort();
 	const providersDir = join(packageRoot, "src/providers");
 
+	const staleCatalogs = readdirSync(providersDir).filter((entry) => entry.endsWith(".models.ts"));
+
+	// The provider modules import their catalog, so a provider without models
+	// cannot compile. Stop before touching the catalogs and name it: its source
+	// list was renamed, removed, or could not be fetched.
+	const withoutModels = staleCatalogs
+		.map((entry) => entry.slice(0, -".models.ts".length))
+		.filter((providerId) => !providers[providerId]);
+	if (withoutModels.length > 0) {
+		throw new Error(`No models found for: ${withoutModels.join(", ")}. Catalogs left unchanged.`);
+	}
+
 	// Remove stale per-provider catalogs
-	for (const entry of readdirSync(providersDir)) {
-		if (entry.endsWith(".models.ts")) {
-			rmSync(join(providersDir, entry));
-		}
+	for (const entry of staleCatalogs) {
+		rmSync(join(providersDir, entry));
 	}
 
 	// Per-provider catalogs (sorted for deterministic output)
@@ -2101,4 +2112,7 @@ async function generateModels() {
 }
 
 // Run the generator
-generateModels().catch(console.error);
+generateModels().catch((error) => {
+	console.error(error);
+	process.exitCode = 1;
+});

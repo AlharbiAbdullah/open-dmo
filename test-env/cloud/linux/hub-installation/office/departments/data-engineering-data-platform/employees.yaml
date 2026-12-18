@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4135"
+    name: Rakan Al-Dossari
+    title: Data Platform Manager
+    email: rakan.aldossari@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4136"
+    name: Ghada Al-Bishi
+    title: Data Engineer
+    email: ghada.albishi@dmo.gov.sa
+    authority: member
+    reports_to: ["4184"]
+    status: active
+  - id: "4137"
+    name: Talal Al-Salem
+    title: DataOps / DevOps Engineer
+    email: talal.alsalem@dmo.gov.sa
+    authority: member
+    reports_to: ["4184"]
+    status: active
+  - id: "4184"
+    name: Ahmad Al-Ballaa
+    title: Data Engineering Lead
+    email: ahmad.alballaa@dmo.gov.sa
+    authority: lead
+    reports_to: ["4135"]
+    status: active
+  - id: "4185"
+    name: Ghadeer Al-Sultan
+    title: Senior Data Engineer
+    email: ghadeer.alsultan@dmo.gov.sa
+    authority: member
+    reports_to: ["4184"]
+    status: active
+  - id: "4186"
+    name: Abdulaziz Al-Wabel
+    title: Junior Data Engineer
+    email: abdulaziz.alwabel@dmo.gov.sa
+    authority: member
+    reports_to: ["4185"]
+    status: active
+  - id: "4187"
+    name: Malak Al-Yahya
+    title: Junior DataOps Engineer
+    email: malak.alyahya@dmo.gov.sa
+    authority: member
+    reports_to: ["4185"]
+    status: active

@@ -1,0 +1,67 @@
+@layer ui {
+	.trigger {
+		font: inherit;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: none;
+		border-radius: var(--radius-control);
+		color: var(--ink-soft);
+		padding: var(--space-1) var(--space-2);
+		min-block-size: 32px;
+		cursor: pointer;
+		transition: background-color var(--dur-1) var(--ease-out);
+	}
+
+	.trigger:hover {
+		background: var(--surface-raised);
+		color: var(--ink);
+	}
+
+	.menu {
+		background: var(--surface-overlay);
+		border: 1px solid var(--hairline-strong);
+		border-radius: var(--radius-control);
+		box-shadow: var(--shadow-pop);
+		padding: var(--space-1);
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 180px;
+		z-index: 20;
+		animation: menu-in var(--dur-2) var(--ease-out);
+	}
+
+	@keyframes menu-in {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
+
+	.item {
+		font: inherit;
+		font-size: var(--text-sm);
+		text-align: start;
+		background: none;
+		border: none;
+		border-radius: var(--radius-sm);
+		color: var(--ink);
+		padding: var(--space-2) var(--space-3);
+		cursor: pointer;
+	}
+
+	.item:hover,
+	.item:focus-visible {
+		background: var(--surface-raised);
+	}
+
+	.item:disabled {
+		color: var(--ink-faint);
+		cursor: default;
+	}
+
+	.danger {
+		color: var(--danger);
+	}
+}

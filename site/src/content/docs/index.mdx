@@ -1,0 +1,67 @@
+---
+title: open-dmo
+description: An aware AI DMO office, in your terminal. Local-first, air-gap by design, open source.
+template: splash
+hero:
+  tagline: An aware AI DMO office, in your terminal. Runs a Saudi government Data Management Office as software, on your own local LLM. No cloud, no API key, no data leaves the entity.
+  image:
+    dark: ../../assets/open-dmo-mark-dark.svg
+    light: ../../assets/open-dmo-mark-light.svg
+  actions:
+    - text: Get started
+      link: /guides/what-is-open-dmo/
+      icon: right-arrow
+    - text: Install
+      link: /guides/install/
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```bash
+npm i -g opendmo    # or: curl -fsSL https://cdn.jsdelivr.net/npm/opendmo/install.sh | bash
+opendmo employee create
+opendmo employee doctor
+```
+
+## One equation
+
+An **employee** (a human) paired with a **capability** (a blueprint that knows the
+national frameworks) inside a **department** gives you an **agent** that helps that
+person do their work.
+
+```text
+employee + capability + department = agent
+```
+
+Humans own the work, lead, and sign off. Agents help only when asked, and never
+start work on their own.
+
+<CardGrid stagger>
+	<Card title="Local-first, air-gapped" icon="laptop">
+		The engine runs on a local vLLM or Ollama endpoint inside your network. No
+		cloud, no API key, no data leaves the entity.
+	</Card>
+	<Card title="Knows the frameworks" icon="approve-check">
+		Capabilities cover NDMO, NDI, NCA, PDPL, DGA, SDAIA AI Ethics, and DAMA DMBOK
+		end-to-end, with a canonical cross-framework control map.
+	</Card>
+	<Card title="Work lives on a Board" icon="list-format">
+		Tasks move through a workflow with authority checks at every gated step.
+		`/board` shows what you own, what escalates to you, and what awaits your sign-off.
+	</Card>
+	<Card title="Aware, without daemons" icon="random">
+		A shared activity log lets every agent know what is happening across the DMO.
+		Awareness is consulted on demand, never pushed. No background work.
+	</Card>
+	<Card title="Ask before act" icon="setting">
+		`/ask` is read-only by default. `/act` is explicit opt-in for writes. Three
+		autonomy tiers gate every action; destructive actions always confirm.
+	</Card>
+	<Card title="Auditable and free" icon="open-book">
+		Markdown config, YAML knowledge base, JSONL activity log — everything the
+		office produces is plain text on your own disks. Open source under the AGPL-3.0-only.
+		A national contribution, not a product.
+	</Card>
+</CardGrid>

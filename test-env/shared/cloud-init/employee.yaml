@@ -1,0 +1,9 @@
+#cloud-config
+# An employee's machine: bare Ubuntu with git and curl. opendmo arrives
+# through install.sh exactly like a real employee machine — no Node.js, the
+# compiled binary needs none.
+package_update: true
+packages:
+  - git
+  - ca-certificates
+  - curl

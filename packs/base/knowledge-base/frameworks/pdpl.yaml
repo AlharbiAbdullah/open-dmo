@@ -1,0 +1,42 @@
+# PDPL — Personal Data Protection Law (Saudi Arabia)
+# status: draft — article summaries paraphrased for drafting support; REQUIRES
+# SME/legal VERIFICATION. Agents cite article numbers, never legal advice.
+framework:
+  id: PDPL
+  name: Personal Data Protection Law
+  authority: SDAIA (enforcement)
+  articles_total: 32
+  seed_coverage: "governance-relevant articles for policy drafting"
+
+articles:
+  - article: "Art. 4"
+    title: Data subject rights
+    text: >
+      Data subjects hold rights to be informed, to access, to correct, and to
+      request destruction of their personal data, subject to the law's
+      conditions.
+  - article: "Art. 5"
+    title: Consent basis
+    text: >
+      Processing requires consent of the data subject except in cases the law
+      defines (legal obligation, public interest, and other named bases).
+  - article: "Art. 11"
+    title: Purpose limitation
+    text: >
+      Personal data collection must be limited to the minimum necessary for
+      the declared, lawful purpose.
+  - article: "Art. 13"
+    title: Privacy notice
+    text: >
+      Before collection, the controller must inform the data subject of the
+      legal basis, purpose, collection method, and their rights.
+  - article: "Art. 19"
+    title: Protection measures
+    text: >
+      Controllers shall implement organizational, administrative, and
+      technical measures to protect personal data, including during transfer.
+  - article: "Art. 20"
+    title: Breach notification
+    text: >
+      Controllers shall notify the competent authority of personal data
+      breaches per the regulation's conditions and timelines.

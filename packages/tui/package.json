@@ -1,7 +1,8 @@
 {
 	"name": "@earendil-works/pi-tui",
-	"version": "0.80.3",
+	"version": "0.3.1",
 	"description": "Terminal User Interface library with differential rendering for efficient text-based applications",
+	"private": true,
 	"type": "module",
 	"main": "dist/index.js",
 	"scripts": {
@@ -26,7 +27,7 @@
 		"cli"
 	],
 	"author": "Mario Zechner",
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/earendil-works/pi.git",

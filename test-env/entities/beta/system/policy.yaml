@@ -1,0 +1,4 @@
+# Office policy — Beta Municipality.
+# Young office, tight defaults: nobody runs autonomous.
+tier_ceiling:
+  "*": balanced

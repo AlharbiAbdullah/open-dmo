@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .zh   { font-size: 15px; font-weight: 700; fill: #1c1a16; letter-spacing: 1px; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .viT  { font-size: 11px; font-weight: 700; fill: #6d28d9; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+    .dash { stroke-dasharray: 7 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="920" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 05 · ARCHITECTURE</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Three layers, all inside the entity</text>
+  <text x="48" y="150" class="sub">Files on a laptop, a git remote, an HTTP endpoint. No cloud, no daemon, no data leaves the entity.</text>
+
+  <!-- LAYER 1: personal laptop -->
+  <rect x="48" y="182" width="1104" height="210" rx="14" fill="#f0f4fe" stroke="#c6d4f7" stroke-width="1.5"/>
+  <text x="70" y="212" class="zh">PERSONAL LAPTOP · ~/.open-dmo/</text>
+  <text x="1130" y="212" text-anchor="end" class="blT">personal — never leaves this machine</text>
+
+  <rect x="70" y="230" width="200" height="140" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="70" y="230" width="4" height="140" rx="2" fill="#2563eb"/>
+  <text x="88" y="256" class="n">me.md</text>
+  <text x="88" y="280" class="d">identity</text>
+  <text x="88" y="300" class="d">employee_id</text>
+  <text x="88" y="320" class="d">active agent</text>
+  <text x="88" y="340" class="d">language</text>
+
+  <rect x="290" y="230" width="200" height="140" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="290" y="230" width="4" height="140" rx="2" fill="#2563eb"/>
+  <text x="308" y="256" class="n">config.yaml</text>
+  <text x="308" y="280" class="d">LLM endpoint</text>
+  <text x="308" y="300" class="d">tier default</text>
+  <text x="308" y="320" class="d">sync remote</text>
+
+  <rect x="510" y="230" width="200" height="140" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="510" y="230" width="4" height="140" rx="2" fill="#2563eb"/>
+  <text x="528" y="256" class="n">scratch/</text>
+  <text x="528" y="280" class="d">private WIP —</text>
+  <text x="528" y="300" class="d">drafts not ready to</text>
+  <text x="528" y="320" class="d">share with the office</text>
+
+  <rect x="730" y="230" width="400" height="140" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="730" y="230" width="4" height="140" rx="2" fill="#2563eb"/>
+  <text x="748" y="256" class="n">the opendmo binary</text>
+  <text x="748" y="280" class="d">TUI · the Board · agent loader (modes, tiers)</text>
+  <text x="748" y="300" class="d">sandboxed tools · OpenAI-API client</text>
+  <text x="748" y="320" class="code">office sync · employee create · board show</text>
+  <text x="748" y="348" class="blT">runs on this laptop, nothing else runs anywhere</text>
+
+  <!-- sync arrow -->
+  <line x1="930" y1="392" x2="930" y2="448" class="ar dash" marker-end="url(#a)"/>
+  <text x="944" y="424" class="d">opendmo office sync (wraps git)</text>
+
+  <!-- LAYER 2: hub -->
+  <rect x="48" y="452" width="1104" height="300" rx="14" fill="#fdf7ec" stroke="#f0dfc0" stroke-width="1.5"/>
+  <text x="70" y="482" class="zh">KNOWLEDGE HUB · git remote inside the entity</text>
+  <text x="1130" y="482" text-anchor="end" class="amT">cloned on every laptop · seeded from packs at hub create</text>
+
+  <rect x="70" y="500" width="344" height="130" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="70" y="500" width="4" height="130" rx="2" fill="#d97706"/>
+  <text x="88" y="526" class="n">departments/&lt;d&gt;/</text>
+  <text x="88" y="550" class="d">department.yaml · employees.yaml</text>
+  <text x="88" y="570" class="d">agents.yaml · assets.yaml</text>
+  <text x="88" y="598" class="amT">the office structure, on the humans</text>
+
+  <rect x="434" y="500" width="344" height="130" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="434" y="500" width="4" height="130" rx="2" fill="#189a52"/>
+  <text x="452" y="526" class="n">knowledge-base/</text>
+  <text x="452" y="550" class="d">capabilities/ · expertise/ · workflows/</text>
+  <text x="452" y="570" class="d">frameworks/ · cross-map · rulings</text>
+  <text x="452" y="598" class="grT">everything agents know</text>
+
+  <rect x="798" y="500" width="332" height="130" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="798" y="500" width="4" height="130" rx="2" fill="#d97706"/>
+  <text x="816" y="526" class="n">system/</text>
+  <text x="816" y="550" class="d">entity.md · policy.yaml · admin/</text>
+  <text x="816" y="570" class="d">templates/ · output/ (deliverables)</text>
+  <text x="816" y="598" class="amT">the office's plumbing</text>
+
+  <rect x="70" y="650" width="500" height="78" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="70" y="650" width="4" height="78" rx="2" fill="#d97706"/>
+  <text x="88" y="676" class="n">system/activity/ — the awareness layer</text>
+  <text x="88" y="698" class="d">per-user-per-day JSONL + index · append-only</text>
+  <text x="88" y="716" class="amT">read on demand, never pushed</text>
+
+  <rect x="590" y="650" width="290" height="78" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="590" y="650" width="4" height="78" rx="2" fill="#d97706"/>
+  <text x="608" y="676" class="n">system/tasks/ — the Board</text>
+  <text x="608" y="698" class="d">one YAML per task</text>
+  <text x="608" y="716" class="amT">authority-checked moves only</text>
+
+  <rect x="900" y="650" width="230" height="78" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="900" y="650" width="4" height="78" rx="2" fill="#189a52"/>
+  <text x="918" y="676" class="n">cross-map + rulings</text>
+  <text x="918" y="698" class="d">canonical ↔ frameworks</text>
+  <text x="918" y="716" class="grT">the moat → FIG 13</text>
+
+  <!-- http arrow -->
+  <line x1="930" y1="752" x2="930" y2="796" class="ar dash" marker-end="url(#a)"/>
+  <text x="944" y="780" class="d">HTTP (OpenAI API)</text>
+
+  <!-- LAYER 3: LLM -->
+  <rect x="48" y="800" width="1104" height="56" rx="14" fill="#f6f1fe" stroke="#ddcdf5" stroke-width="1.5"/>
+  <text x="70" y="834" class="zh">LLM ENDPOINT</text>
+  <text x="260" y="834" class="d">vLLM on a GPU server, or Ollama · any OpenAI-compatible endpoint</text>
+  <text x="1130" y="834" text-anchor="end" class="viT">http://llm.internal/v1</text>
+
+  <!-- footer -->
+  <line x1="48" y1="880" x2="1152" y2="880" class="hl"/>
+  <text x="1152" y="906" text-anchor="end" class="cap">no cloud · no API key · no telemetry · installation is the only step that touches the internet</text>
+  <g transform="translate(28,864) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+</svg>

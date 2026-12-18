@@ -1,0 +1,13 @@
+## SKELETON: a domain workflow the office may adopt — uncomment (remove
+## the leading "# ") and edit. Review, approval, and handoff are NOT
+## separate workflows: reviews and approvals are transitions like the
+## ones below, and handoff is the Board mechanic that links a new task.
+##
+# name: executive-report
+# states: [drafting, review, signed-off]
+# initial: drafting
+# transitions:
+#   - { from: drafting, to: review, action: submit, by: assignee }
+#   - { from: review, to: drafting, action: rework, by: manager }
+#   - { from: review, to: signed-off, action: signoff, by: manager, human: true }
+# review_states: [review]

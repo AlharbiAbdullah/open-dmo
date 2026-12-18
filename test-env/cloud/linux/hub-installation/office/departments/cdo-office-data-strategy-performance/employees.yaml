@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4101"
+    name: Abdullah Al-Rashid
+    title: Chief Data Officer
+    email: abdullah.alrashid@dmo.gov.sa
+    authority: manager
+    reports_to: []
+    status: active
+  - id: "4102"
+    name: Mohammed Al-Shehri
+    title: Head of Data Management Office
+    email: mohammed.alshehri@dmo.gov.sa
+    authority: lead
+    reports_to: ["4101"]
+    status: active
+  - id: "4103"
+    name: Sara Al-Otaibi
+    title: Senior Data Strategy & Performance Advisor
+    email: sara.alotaibi@dmo.gov.sa
+    authority: member
+    reports_to: ["4102"]
+    status: active
+  - id: "4104"
+    name: Reem Al-Anazi
+    title: DMO PMO / Executive Coordinator
+    email: reem.alanazi@dmo.gov.sa
+    authority: member
+    reports_to: ["4102"]
+    status: active
+  - id: "4141"
+    name: Lina Al-Tamimi
+    title: Strategy & Performance Analyst
+    email: lina.altamimi@dmo.gov.sa
+    authority: member
+    reports_to: ["4102"]
+    status: active
+  - id: "4142"
+    name: Rayan Al-Suwailem
+    title: Junior Strategy & Performance Analyst
+    email: rayan.alsuwailem@dmo.gov.sa
+    authority: member
+    reports_to: ["4103"]
+    status: active
+  - id: "4143"
+    name: Deem Al-Mutlaq
+    title: Junior PMO Coordinator
+    email: deem.almutlaq@dmo.gov.sa
+    authority: member
+    reports_to: ["4103"]
+    status: active

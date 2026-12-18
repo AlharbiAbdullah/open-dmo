@@ -43,13 +43,13 @@ function getClientApiKey(provider: string, apiKey: string | undefined, headers: 
 
 /**
  * Resolve cache retention preference.
- * Defaults to "short" and uses PI_CACHE_RETENTION for backward compatibility.
+ * Defaults to "short" and uses OPENDMO_CACHE_RETENTION for backward compatibility.
  */
 function resolveCacheRetention(cacheRetention?: CacheRetention, env?: ProviderEnv): CacheRetention {
 	if (cacheRetention) {
 		return cacheRetention;
 	}
-	if (getProviderEnvValue("PI_CACHE_RETENTION", env) === "long") {
+	if (getProviderEnvValue("OPENDMO_CACHE_RETENTION", env) === "long") {
 		return "long";
 	}
 	return "short";
@@ -57,6 +57,7 @@ function resolveCacheRetention(cacheRetention?: CacheRetention, env?: ProviderEn
 
 function getCompat(model: Model<"openai-responses">): Required<OpenAIResponsesCompat> {
 	return {
+		supportsReasoningEffort: model.compat?.supportsReasoningEffort ?? true,
 		supportsDeveloperRole: model.compat?.supportsDeveloperRole ?? true,
 		sendSessionIdHeader: model.compat?.sendSessionIdHeader ?? true,
 		supportsLongCacheRetention: model.compat?.supportsLongCacheRetention ?? true,
@@ -253,11 +254,17 @@ function buildParams(model: Model<"openai-responses">, context: Context, options
 				? (model.thinkingLevelMap?.[options.reasoningEffort] ?? options.reasoningEffort)
 				: "medium";
 			params.reasoning = {
-				effort: effort as NonNullable<typeof params.reasoning>["effort"],
+				...(compat.supportsReasoningEffort
+					? { effort: effort as NonNullable<typeof params.reasoning>["effort"] }
+					: {}),
 				summary: options?.reasoningSummary || "auto",
 			};
 			params.include = ["reasoning.encrypted_content"];
-		} else if (model.provider !== "github-copilot" && model.thinkingLevelMap?.off !== null) {
+		} else if (
+			compat.supportsReasoningEffort &&
+			model.provider !== "github-copilot" &&
+			model.thinkingLevelMap?.off !== null
+		) {
 			params.reasoning = {
 				effort: (model.thinkingLevelMap?.off ?? "none") as NonNullable<typeof params.reasoning>["effort"],
 			};

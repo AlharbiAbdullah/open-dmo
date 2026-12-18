@@ -1,0 +1,14 @@
+# What this department owns; each asset has ONE owner (an employee id).
+assets:
+  - id: dashboard-build
+    name: Dashboard Build workflow
+    type: workflow
+    owner: nora
+  - id: metric-definition
+    name: Metric Definition workflow
+    type: workflow
+    owner: nora
+  - id: report-review
+    name: Report Review workflow
+    type: workflow
+    owner: nora

@@ -1,0 +1,5 @@
+assets:
+  - id: executive-dashboard
+    name: Executive KPI Dashboard
+    type: dashboard
+    owner: nora

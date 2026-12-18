@@ -1,0 +1,36 @@
+# Supporting-department contacts — who to ask in the departments around the
+# office. Maintained by the DMO Manager; agents answer "who do I ask?"
+# from here and draft the outreach; the human signs and sends.
+# SKELETON (FILL-ME): replace with the entity's real people at hub setup.
+# `opendmo doctor` flags this file until no FILL-ME remains.
+contacts:
+  - department: Information Technology
+    role: Infrastructure Lead
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: network segmentation, servers, environments
+  - department: Information Technology
+    role: Integration Lead
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: APIs, data pipelines, source-system access
+  - department: Information Security
+    role: Security Operations Lead
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: security reviews, access requests, incident handling
+  - department: Legal Affairs
+    role: Data Protection Officer
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: PDPL interpretations, data sharing agreements
+  - department: Human Resources
+    role: HR Data Focal Point
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: employee data, org structure feeds
+  - department: Procurement
+    role: Vendor Management Lead
+    name: FILL-ME
+    email: FILL-ME
+    ask_about: vendor data clauses, tooling purchases

@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4123"
+    name: Jawaher Al-Dawsari
+    title: Data Protection Officer / DPO
+    email: jawaher.aldawsari@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4124"
+    name: Munira Al-Shehri
+    title: PDPL Compliance Specialist
+    email: munira.alshehri@dmo.gov.sa
+    authority: member
+    reports_to: ["4168"]
+    status: active
+  - id: "4125"
+    name: Salman Al-Ghamdi
+    title: Privacy Impact / Data Subject Rights Specialist
+    email: salman.alghamdi@dmo.gov.sa
+    authority: member
+    reports_to: ["4168"]
+    status: active
+  - id: "4168"
+    name: Jumana Al-Saleh
+    title: Privacy Lead / Deputy DPO
+    email: jumana.alsaleh@dmo.gov.sa
+    authority: lead
+    reports_to: ["4123"]
+    status: active
+  - id: "4169"
+    name: Sattam Al-Mogren
+    title: Senior PDPL Compliance Specialist
+    email: sattam.almogren@dmo.gov.sa
+    authority: member
+    reports_to: ["4168"]
+    status: active
+  - id: "4170"
+    name: Wijdan Al-Nafisah
+    title: Junior Privacy Impact Analyst
+    email: wijdan.alnafisah@dmo.gov.sa
+    authority: member
+    reports_to: ["4169"]
+    status: active
+  - id: "4171"
+    name: Thamer Al-Ohali
+    title: Junior PDPL Compliance Analyst
+    email: thamer.alohali@dmo.gov.sa
+    authority: member
+    reports_to: ["4169"]
+    status: active

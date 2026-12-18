@@ -1,0 +1,8 @@
+# A department = one folder under departments/. The folder name MUST equal
+# the id below. To add a department, copy a folder and edit these fields
+# plus its employees.yaml, agents.yaml, and assets.yaml. wip_limit is the
+# Board's work-in-progress pressure line — displayed, never enforced.
+id: data-quality-management
+name: Data Quality Management
+purpose: Measure, monitor, and raise the quality of the entity's data.
+wip_limit: 7

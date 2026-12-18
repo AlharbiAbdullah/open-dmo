@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4132"
+    name: Shatha Al-Anazi
+    title: BI / Analytics Manager
+    email: shatha.alanazi@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4133"
+    name: Ziyad Al-Amri
+    title: Dashboard / Reporting Developer
+    email: ziyad.alamri@dmo.gov.sa
+    authority: member
+    reports_to: ["4180"]
+    status: active
+  - id: "4134"
+    name: Abeer Al-Yami
+    title: Data Product / Value Realization Specialist
+    email: abeer.alyami@dmo.gov.sa
+    authority: member
+    reports_to: ["4180"]
+    status: active
+  - id: "4180"
+    name: Fares Al-Shubaili
+    title: BI & Analytics Lead
+    email: fares.alshubaili@dmo.gov.sa
+    authority: lead
+    reports_to: ["4132"]
+    status: active
+  - id: "4181"
+    name: Salwa Al-Mazrou
+    title: Senior Dashboard Developer
+    email: salwa.almazrou@dmo.gov.sa
+    authority: member
+    reports_to: ["4180"]
+    status: active
+  - id: "4182"
+    name: Hattan Al-Qadi
+    title: Junior Dashboard Developer
+    email: hattan.alqadi@dmo.gov.sa
+    authority: member
+    reports_to: ["4181"]
+    status: active
+  - id: "4183"
+    name: Aljohara Al-Angari
+    title: Junior Data Value Analyst
+    email: aljohara.alangari@dmo.gov.sa
+    authority: member
+    reports_to: ["4181"]
+    status: active

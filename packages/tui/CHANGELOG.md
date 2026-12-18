@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-07-18
+
+## [0.3.0] - 2026-07-18
+
+### Breaking Changes
+
+- Renamed env vars to the opendmo prefix: `OPENDMO_HARDWARE_CURSOR`, `OPENDMO_CLEAR_ON_SHRINK`, `OPENDMO_DEBUG_REDRAW`, `OPENDMO_TUI_DEBUG`, `OPENDMO_TUI_WRITE_LOG` (the `PI_*` names are ignored). Debug/crash logs moved from `~/.pi/agent/pi-{debug,crash}.log` to `~/.open-dmo/agent/opendmo-{debug,crash}.log`, and the internal cursor marker APC sequence no longer embeds the pi name.
+
 ## [0.80.3] - 2026-06-30
 
 ### Added

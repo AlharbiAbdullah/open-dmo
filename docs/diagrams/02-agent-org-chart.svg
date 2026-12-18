@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 856" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .nP   { font-size: 13px; font-weight: 700; fill: #faf9f6; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .dP   { font-size: 12px; fill: #cfccc2; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .op   { font-size: 34px; font-weight: 700; fill: #8a8578; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="856" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 02 · THE OFFICE MODEL</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">employee + capability + department = agent</text>
+  <text x="48" y="150" class="sub">The org chart lives on the humans. An agent is a work assignment: one person doing one capability in one department.</text>
+
+  <!-- equation band -->
+  <rect x="48" y="182" width="216" height="118" rx="12" class="card"/>
+  <rect x="48" y="182" width="4" height="118" rx="2" fill="#2563eb"/>
+  <text x="66" y="210" class="n">employee</text>
+  <text x="66" y="232" class="d">a human, on the roster</text>
+  <text x="66" y="252" class="code">employees.yaml</text>
+  <text x="66" y="272" class="blT">authority · reports_to</text>
+
+  <text x="288" y="252" text-anchor="middle" class="op">+</text>
+
+  <rect x="312" y="182" width="216" height="118" rx="12" class="card"/>
+  <rect x="312" y="182" width="4" height="118" rx="2" fill="#189a52"/>
+  <text x="330" y="210" class="n">capability</text>
+  <text x="330" y="232" class="d">a blueprint on the shelf</text>
+  <text x="330" y="252" class="code">knowledge-base/capabilities/</text>
+  <text x="330" y="272" class="grT">prompt · tools · frameworks</text>
+
+  <text x="552" y="252" text-anchor="middle" class="op">+</text>
+
+  <rect x="576" y="182" width="216" height="118" rx="12" class="card"/>
+  <rect x="576" y="182" width="4" height="118" rx="2" fill="#d97706"/>
+  <text x="594" y="210" class="n">department</text>
+  <text x="594" y="232" class="d">where the work lives</text>
+  <text x="594" y="252" class="code">departments/&lt;d&gt;/</text>
+  <text x="594" y="272" class="amT">owns its assets</text>
+
+  <text x="816" y="252" text-anchor="middle" class="op">=</text>
+
+  <rect x="840" y="182" width="312" height="118" rx="12" fill="#1c1a16"/>
+  <text x="858" y="210" class="nP">agent</text>
+  <text x="858" y="232" class="dP">a working instance for that person</text>
+  <text x="858" y="252" class="dP" font-weight="700">agents.yaml</text>
+  <text x="858" y="272" class="dP">helps when asked · never starts work</text>
+
+  <!-- department expanded -->
+  <rect x="48" y="336" width="736" height="428" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="48" y="336" width="5" height="428" rx="2.5" fill="#d97706"/>
+  <text x="70" y="364" class="n">departments/bi-analytics-data-value/</text>
+  <text x="766" y="364" text-anchor="end" class="amT">one folder per department · plain YAML</text>
+
+  <rect x="72" y="384" width="336" height="356" rx="10" fill="#fcfbf9" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="72" y="384" width="4" height="356" rx="2" fill="#2563eb"/>
+  <text x="92" y="410" class="n">employees.yaml</text>
+  <text x="404" y="410" text-anchor="end" class="blT">the org chart</text>
+  <text x="92" y="438" class="code">4132 Shatha Al-Anazi</text>
+  <text x="106" y="455" class="mut">manager · reports_to 4102</text>
+  <text x="92" y="481" class="code">4180 Fares Al-Shubaili</text>
+  <text x="106" y="498" class="mut">lead · reports_to 4132</text>
+  <text x="92" y="524" class="code">4133 Ziyad Al-Amri</text>
+  <text x="106" y="541" class="mut">member · reports_to 4180</text>
+  <text x="92" y="567" class="code">4134 Abeer Al-Yami</text>
+  <text x="106" y="584" class="mut">member · reports_to 4180</text>
+  <line x1="92" y1="606" x2="388" y2="606" class="hl"/>
+  <text x="92" y="630" class="d">exactly ONE manager per department</text>
+  <text x="92" y="650" class="d">escalation is derived from reports_to,</text>
+  <text x="92" y="668" class="d">never stored</text>
+  <text x="92" y="694" class="blT">authority: member | lead | manager</text>
+
+  <rect x="432" y="384" width="328" height="160" rx="10" fill="#fcfbf9" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="432" y="384" width="4" height="160" rx="2" fill="#189a52"/>
+  <text x="452" y="410" class="n">agents.yaml</text>
+  <text x="756" y="410" text-anchor="end" class="grT">the pairings</text>
+  <text x="452" y="438" class="code">2100-ANYL-4132 = 4132</text>
+  <text x="466" y="455" class="code">+ bi-analytics-manager</text>
+  <text x="452" y="481" class="code">2100-ANYL-4133 = 4133</text>
+  <text x="466" y="498" class="code">+ dashboard-reporting-developer</text>
+  <text x="452" y="528" class="mut">no authority here — pure work assignment</text>
+
+  <rect x="432" y="564" width="328" height="176" rx="10" fill="#fcfbf9" stroke="#dcd8cd" stroke-width="1.5"/>
+  <rect x="432" y="564" width="4" height="176" rx="2" fill="#d97706"/>
+  <text x="452" y="590" class="n">assets.yaml</text>
+  <text x="756" y="590" text-anchor="end" class="amT">what it owns</text>
+  <text x="452" y="618" class="code">executive-dashboard → 4132</text>
+  <text x="452" y="640" class="code">dashboard-build (workflow) → 4132</text>
+  <text x="452" y="662" class="code">metric-definition (workflow) → 4132</text>
+  <text x="452" y="694" class="mut">one owner per asset:</text>
+  <text x="452" y="712" class="mut">"who owns X" has exactly one answer</text>
+
+  <!-- capability shelf -->
+  <rect x="808" y="336" width="344" height="212" rx="12" class="card"/>
+  <rect x="808" y="336" width="4" height="212" rx="2" fill="#189a52"/>
+  <text x="828" y="364" class="n">knowledge-base/capabilities/</text>
+  <text x="828" y="384" class="mut">40 blueprints ship in the base pack</text>
+  <text x="828" y="412" class="code">bi-analytics-manager.yaml</text>
+  <text x="828" y="434" class="code">dashboard-reporting-developer.yaml</text>
+  <text x="828" y="456" class="code">data-governance-manager.yaml</text>
+  <text x="828" y="478" class="code">data-classification-manager.yaml</text>
+  <text x="828" y="500" class="code">…</text>
+  <text x="828" y="528" class="grT">passive until paired — nothing runs alone</text>
+
+  <line x1="808" y1="452" x2="768" y2="452" class="ar" marker-end="url(#a)"/>
+
+  <!-- the board -->
+  <rect x="808" y="580" width="344" height="184" rx="12" class="card"/>
+  <rect x="808" y="580" width="4" height="184" rx="2" fill="#d97706"/>
+  <text x="828" y="608" class="n">system/tasks/ — the Board</text>
+  <text x="828" y="636" class="code">task-0412 · owner 4133</text>
+  <text x="828" y="656" class="code">bi-analytics-data-value /</text>
+  <text x="828" y="674" class="code">dashboard-reporting-developer</text>
+  <text x="828" y="694" class="code">state: in-progress</text>
+  <text x="828" y="726" class="amT">every task carries the same three</text>
+  <text x="828" y="742" class="amT">coordinates as the equation</text>
+
+  <!-- footer -->
+  <line x1="48" y1="800" x2="1152" y2="800" class="hl"/>
+  <g transform="translate(28,784) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="832" text-anchor="end" class="cap">shown: the reference office — every entity edits its own people, pairings, and assets; the kernel names none of them</text>
+</svg>

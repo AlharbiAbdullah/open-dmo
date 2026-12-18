@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4105"
+    name: Khalid Al-Qahtani
+    title: Data Governance Manager
+    email: khalid.alqahtani@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4106"
+    name: Noura Al-Zahrani
+    title: NDMO Compliance Specialist
+    email: noura.alzahrani@dmo.gov.sa
+    authority: member
+    reports_to: ["4144"]
+    status: active
+  - id: "4107"
+    name: Faisal Al-Dossari
+    title: Data Policy & Standards Specialist
+    email: faisal.aldossari@dmo.gov.sa
+    authority: member
+    reports_to: ["4144"]
+    status: active
+  - id: "4144"
+    name: Tariq Al-Saif
+    title: Data Governance Lead
+    email: tariq.alsaif@dmo.gov.sa
+    authority: lead
+    reports_to: ["4105"]
+    status: active
+  - id: "4145"
+    name: Haifa Al-Omran
+    title: Senior NDMO Compliance Specialist
+    email: haifa.alomran@dmo.gov.sa
+    authority: member
+    reports_to: ["4144"]
+    status: active
+  - id: "4146"
+    name: Anas Al-Khaldi
+    title: Junior Data Policy Analyst
+    email: anas.alkhaldi@dmo.gov.sa
+    authority: member
+    reports_to: ["4145"]
+    status: active
+  - id: "4147"
+    name: Rahaf Al-Enezi
+    title: Junior NDMO Compliance Analyst
+    email: rahaf.alenezi@dmo.gov.sa
+    authority: member
+    reports_to: ["4145"]
+    status: active

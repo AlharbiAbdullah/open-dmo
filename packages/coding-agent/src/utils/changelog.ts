@@ -1,5 +1,6 @@
 import path from "node:path";
 import { existsSync, readFileSync } from "fs";
+import { IS_WHITE_LABEL } from "../config.ts";
 
 export interface ChangelogEntry {
 	major: number;
@@ -98,6 +99,9 @@ function normalizeChangelogLinkTarget(target: string, tag: string): string {
 }
 
 export function normalizeChangelogLinks(markdown: string, version: string | ChangelogEntry): string {
+	// The rewrite targets upstream pi's GitHub; a white-label changelog keeps
+	// its links exactly as written.
+	if (IS_WHITE_LABEL) return markdown;
 	const tag = normalizeTag(version);
 	return markdown.replace(INLINE_MARKDOWN_LINK_RE, (_match, prefix, target, suffix) => {
 		return `${prefix}${normalizeChangelogLinkTarget(target, tag)}${suffix}`;

@@ -1,0 +1,5 @@
+# ndi — SKELETAL seed file.
+# status: incomplete — content arrives with the owning agent per the roadmap.
+framework:
+  id: NDI
+  status: incomplete

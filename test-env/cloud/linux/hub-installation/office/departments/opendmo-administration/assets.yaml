@@ -1,0 +1,4 @@
+# What this department owns. The hub itself (repo, join file, packs) lives
+# on the hub machine, not in the office tree — list here only office assets
+# the admins own (e.g. an onboarding workflow). Use `assets: []` for none.
+assets: []

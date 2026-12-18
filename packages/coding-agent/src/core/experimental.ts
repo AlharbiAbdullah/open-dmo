@@ -1,3 +1,5 @@
+import { ENV_EXPERIMENTAL } from "../config.ts";
+
 export function areExperimentalFeaturesEnabled(): boolean {
-	return process.env.PI_EXPERIMENTAL === "1";
+	return process.env[ENV_EXPERIMENTAL] === "1";
 }

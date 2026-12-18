@@ -1,0 +1,34 @@
+.group {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.row {
+	position: relative;
+	block-size: 40px;
+}
+
+.row + .row {
+	border-block-start: 1px solid var(--hairline);
+}
+
+.row::before {
+	content: "";
+	position: absolute;
+	inset-block: 14px;
+	inset-inline-start: var(--space-3);
+	inline-size: var(--ghost-width, 44%);
+	border-radius: var(--radius-sm);
+	background: var(--surface-raised);
+	animation: skeletonPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+	50% {
+		opacity: 0.45;
+	}
+}

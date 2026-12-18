@@ -1,0 +1,17 @@
+# Agents = a pure work assignment (person × capability); the folder IS the department.
+agents:
+  - id: sara.strategy.cdo
+    employee_id: sara
+    capability_id: cdo
+    capacity: 5
+    status: available
+  - id: salem.strategy.dmo-director
+    employee_id: salem
+    capability_id: dmo-director
+    capacity: 5
+    status: available
+  - id: omar.strategy.data-strategy-performance-manager
+    employee_id: omar
+    capability_id: data-strategy-performance-manager
+    capacity: 3
+    status: available

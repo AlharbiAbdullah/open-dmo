@@ -1,0 +1,18 @@
+# What this department owns — systems, dashboards, datasets, workflows,
+# pages. Each asset has exactly ONE owner (an employee id): "who owns X" is
+# answered here and nowhere else. `type` is free vocabulary. Asset ids are
+# office-wide unique. A workflow this department runs is an asset of
+# type: workflow. Edit freely; use `assets: []` for none.
+assets:
+  - id: pipeline-build
+    name: Pipeline Build workflow
+    type: workflow
+    owner: "4135"
+  - id: source-onboarding
+    name: Source Onboarding workflow
+    type: workflow
+    owner: "4135"
+  - id: data-platform
+    name: Data Platform
+    type: system
+    owner: "4135"

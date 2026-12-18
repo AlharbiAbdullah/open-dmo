@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .rdT  { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+    .dash { stroke-dasharray: 7 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 04 · AUTHORITY</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Authority lives on people</text>
+  <text x="48" y="150" class="sub">authority: member | lead | manager on employees.yaml. Escalation is derived from reports_to, never stored.</text>
+
+  <!-- left: one department -->
+  <rect x="48" y="192" width="440" height="500" rx="14" class="card"/>
+  <rect x="48" y="192" width="5" height="500" rx="2.5" fill="#d97706"/>
+  <text x="70" y="220" class="n">bi-analytics-data-value</text>
+  <text x="470" y="220" text-anchor="end" class="amT">one department</text>
+
+  <rect x="128" y="248" width="280" height="84" rx="10" fill="#eaf0fe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="268" y="276" text-anchor="middle" class="n">4132 Shatha Al-Anazi</text>
+  <text x="268" y="296" text-anchor="middle" class="d">manager — exactly one</text>
+  <text x="268" y="316" text-anchor="middle" class="mut">reports_to ["4102"]</text>
+
+  <line x1="268" y1="404" x2="268" y2="336" class="ar" marker-end="url(#a)"/>
+  <text x="282" y="374" class="mut">reports_to</text>
+
+  <rect x="128" y="408" width="280" height="72" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="268" y="436" text-anchor="middle" class="n">4180 Fares Al-Shubaili</text>
+  <text x="268" y="458" text-anchor="middle" class="d">lead</text>
+
+  <line x1="180" y1="548" x2="220" y2="484" class="ar" marker-end="url(#a)"/>
+  <line x1="356" y1="548" x2="316" y2="484" class="ar" marker-end="url(#a)"/>
+
+  <rect x="78" y="552" width="184" height="80" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="170" y="580" text-anchor="middle" class="n">4133 Ziyad</text>
+  <text x="170" y="602" text-anchor="middle" class="d">member</text>
+
+  <rect x="278" y="552" width="184" height="80" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="370" y="580" text-anchor="middle" class="n">4134 Abeer</text>
+  <text x="370" y="602" text-anchor="middle" class="d">member</text>
+
+  <text x="268" y="668" text-anchor="middle" class="mut">more than one reports_to is fine</text>
+
+  <!-- right top: what each band may do -->
+  <rect x="536" y="192" width="616" height="228" rx="14" class="card"/>
+  <rect x="536" y="192" width="5" height="228" rx="2.5" fill="#2563eb"/>
+  <text x="558" y="220" class="n">what each band may do</text>
+  <text x="1130" y="220" text-anchor="end" class="blT">from the task workflow, resolved per owning department</text>
+
+  <text x="558" y="252" class="code">member</text>
+  <text x="700" y="252" class="d">works its tasks · submits to review · picks up from the backlog</text>
+  <line x1="558" y1="268" x2="1130" y2="268" class="hl"/>
+  <text x="558" y="296" class="code">lead+</text>
+  <text x="700" y="296" class="d">assigns queued tasks · approves review → done · sends back rework</text>
+  <line x1="558" y1="312" x2="1130" y2="312" class="hl"/>
+  <text x="558" y="340" class="code">manager</text>
+  <text x="700" y="340" class="d">one per department · the department's escalation endpoint</text>
+  <line x1="558" y1="356" x2="1130" y2="356" class="hl"/>
+  <text x="558" y="388" class="rdT">human: true transitions are stamped by a person — an agent tool can never make them</text>
+
+  <!-- right bottom: escalation -->
+  <rect x="536" y="452" width="616" height="240" rx="14" class="card"/>
+  <rect x="536" y="452" width="5" height="240" rx="2.5" fill="#d97706"/>
+  <text x="558" y="480" class="n">escalation, derived</text>
+  <text x="1130" y="480" text-anchor="end" class="amT">walk reports_to — no routing table exists</text>
+
+  <rect x="558" y="510" width="120" height="42" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="618" y="536" text-anchor="middle" class="code">4133</text>
+  <line x1="678" y1="531" x2="716" y2="531" class="ar" marker-end="url(#a)"/>
+  <rect x="720" y="510" width="120" height="42" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="780" y="536" text-anchor="middle" class="code">4180</text>
+  <line x1="840" y1="531" x2="878" y2="531" class="ar" marker-end="url(#a)"/>
+  <rect x="882" y="510" width="120" height="42" rx="10" fill="#eaf0fe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="942" y="536" text-anchor="middle" class="code">4132</text>
+  <line x1="1002" y1="531" x2="1040" y2="531" class="ar dash" marker-end="url(#a)"/>
+  <rect x="1044" y="510" width="88" height="42" rx="10" fill="#fdf3e3" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1088" y="536" text-anchor="middle" class="code">4102</text>
+
+  <text x="618" y="574" text-anchor="middle" class="mut">member</text>
+  <text x="780" y="574" text-anchor="middle" class="mut">lead</text>
+  <text x="942" y="574" text-anchor="middle" class="mut">manager</text>
+  <text x="1088" y="574" text-anchor="middle" class="mut">CDO office</text>
+
+  <text x="558" y="618" class="d">a department escalates to wherever its manager's reports_to points —</text>
+  <text x="558" y="638" class="d">the dashed hop crosses the department boundary</text>
+  <text x="558" y="668" class="mut">change the org by editing employees.yaml; every derived path updates itself</text>
+
+  <!-- footer -->
+  <line x1="48" y1="724" x2="1152" y2="724" class="hl"/>
+  <g transform="translate(28,708) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="756" text-anchor="end" class="cap">agents hold no authority — every gate checks the human's band in the owning department</text>
+</svg>

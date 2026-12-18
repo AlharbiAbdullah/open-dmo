@@ -13,6 +13,7 @@ export interface ExtensionSelectorOptions {
 	tui?: TUI;
 	timeout?: number;
 	onToggleToolsExpanded?: () => void;
+	initialSelection?: string;
 }
 
 export class ExtensionSelectorComponent extends Container {
@@ -40,6 +41,9 @@ export class ExtensionSelectorComponent extends Container {
 		this.onCancelCallback = onCancel;
 		this.onToggleToolsExpanded = opts?.onToggleToolsExpanded;
 		this.baseTitle = title;
+		if (opts?.initialSelection !== undefined) {
+			this.selectedIndex = Math.max(0, options.indexOf(opts.initialSelection));
+		}
 
 		this.addChild(new DynamicBorder());
 		this.addChild(new Spacer(1));

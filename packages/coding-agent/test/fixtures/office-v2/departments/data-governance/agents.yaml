@@ -1,0 +1,16 @@
+agents:
+  - id: maha.data-governance.data-governance-manager
+    employee_id: maha
+    capability_id: data-governance-manager
+    capacity: 5
+    status: available
+  - id: sara.data-governance.data-governance-specialist
+    employee_id: sara
+    capability_id: data-governance-specialist
+    capacity: 3
+    status: available
+  - id: maha.data-governance.data-classification-specialist
+    employee_id: maha
+    capability_id: data-classification-specialist
+    capacity: 4
+    status: available

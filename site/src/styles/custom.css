@@ -1,0 +1,28 @@
+/* open-dmo brand tuning for Starlight.
+   The brand is mono: a solid bowl (the human) beside an open stem (the agent).
+   Accent stays neutral/slate so the wordmark and code carry the identity. */
+
+:root {
+	--sl-color-accent-low: #21262d;
+	--sl-color-accent: #57606a;
+	--sl-color-accent-high: #d0d7de;
+	--sl-color-text-accent: var(--sl-color-white);
+	--sl-font-system-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d8dee4;
+	--sl-color-accent: #57606a;
+	--sl-color-accent-high: #24292f;
+	--sl-color-text-accent: #24292f;
+}
+
+/* The hero tagline reads as prose, not a slogan: hold it to a comfortable measure. */
+.hero .tagline {
+	max-width: 48ch;
+}
+
+/* Install snippet on the splash page: give the code block a touch more presence. */
+.hero + .sl-markdown-content pre {
+	border: 1px solid var(--sl-color-gray-5);
+}

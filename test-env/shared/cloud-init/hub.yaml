@@ -1,0 +1,8 @@
+#cloud-config
+# The office hub server: a plain Ubuntu box with git and sshd. Everything
+# hub-specific (office repo, office key, join file) is done by
+# `opendmo hub create`, run as the default user — the real server flow, no
+# special provisioning.
+package_update: true
+packages:
+  - git

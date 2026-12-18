@@ -1,9 +1,11 @@
 /**
  * Central timing instrumentation for startup profiling.
- * Enable with PI_TIMING=1 environment variable.
+ * Enable with the <APP>_TIMING=1 environment variable (e.g. OPENDMO_TIMING=1).
  */
 
-const ENABLED = process.env.PI_TIMING === "1";
+import { ENV_TIMING } from "../config.ts";
+
+const ENABLED = process.env[ENV_TIMING] === "1";
 interface TimingNamespace {
 	timings: Array<{ label: string; ms: number }>;
 	lastTime: number;

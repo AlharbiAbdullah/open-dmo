@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4120"
+    name: Majed Al-Harbi
+    title: Data Classification Manager
+    email: majed.alharbi@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4121"
+    name: Hessa Al-Qahtani
+    title: Data Access Governance Specialist
+    email: hessa.alqahtani@dmo.gov.sa
+    authority: member
+    reports_to: ["4164"]
+    status: active
+  - id: "4122"
+    name: Sultan Al-Otaibi
+    title: Data Masking / Retention Specialist
+    email: sultan.alotaibi@dmo.gov.sa
+    authority: member
+    reports_to: ["4164"]
+    status: active
+  - id: "4164"
+    name: Lubna Al-Sudairi
+    title: Data Classification Lead
+    email: lubna.alsudairi@dmo.gov.sa
+    authority: lead
+    reports_to: ["4120"]
+    status: active
+  - id: "4165"
+    name: Hussam Al-Duhaim
+    title: Senior Data Access Governance Specialist
+    email: hussam.alduhaim@dmo.gov.sa
+    authority: member
+    reports_to: ["4164"]
+    status: active
+  - id: "4166"
+    name: Atheer Al-Mansour
+    title: Junior Data Masking Analyst
+    email: atheer.almansour@dmo.gov.sa
+    authority: member
+    reports_to: ["4165"]
+    status: active
+  - id: "4167"
+    name: Naif Al-Otaishan
+    title: Junior Access Governance Analyst
+    email: naif.alotaishan@dmo.gov.sa
+    authority: member
+    reports_to: ["4165"]
+    status: active

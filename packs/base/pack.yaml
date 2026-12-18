@@ -1,0 +1,15 @@
+# Pack manifest — read by discoverPacks(); never copied onto the hub.
+name: base
+version: 0.10.0
+description: >-
+  The Saudi DMO office every entity shares, on the human-centric employee +
+  capability + department model (org chart on employees, agents as pure work
+  assignments, per-department assets with one owner each): the FULL 13-unit
+  CDO office with 91 placeholder seats (complete structure, generic people —
+  rename them to your staff) plus the opendmo-administration department (the
+  hub's admins — seeded by `opendmo hub create`, its members are the only
+  ones who run hub commands), 40 capability blueprints, expertise notes, the
+  Board task workflow plus domain workflow skeletons, office and admin
+  structure, national framework knowledge base (NDMO, NDI, NCA, PDPL, DGA,
+  SDAIA), cross-map, deliverable templates, policy defaults. Entity identity
+  files (entity.md, contacts, domains, policy) ship as FILL-ME skeletons.

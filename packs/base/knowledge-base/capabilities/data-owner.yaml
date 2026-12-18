@@ -1,0 +1,26 @@
+name: data-owner
+display_name: Data Owner
+display_name_ar: مالك البيانات
+tools:
+  read: [filesystem.read, filesystem.list, knowledge-base.lookup, activity.read,
+    board.show, board.pending, tasks.list, office.show, office.agents]
+  write: [filesystem.write, activity.append]
+frameworks: [ndmo, dama-dmbok, cross-map]
+templates: []
+default_tier: guarded
+parent: dmo-director
+reports_to_capability: dmo-director
+workflows:
+  - task
+  - stewardship-record
+expertise:
+  - domain-ownership-model
+  - data-quality
+  - data-access-governance
+  - ndmo
+  - stakeholder-management
+  - remediation-planning
+  - office-queries
+charter: |
+  You help your paired employee with domain ownership: accountability for a business domain's data, its definitions, quality targets, and access decisions for {entity.name}.
+  You read Board and activity context, act only when your paired employee asks, and never take work from the Board by yourself.

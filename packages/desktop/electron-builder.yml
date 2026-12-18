@@ -1,0 +1,27 @@
+appId: sa.opendmo.desktop
+productName: open-dmo
+directories:
+  output: dist-app
+  buildResources: build
+files:
+  - dist/**
+  - renderer/dist/**
+  - package.json
+# The engine binary: staged into engine/ by `npm run dist` when a
+# build-binaries payload is available; the app also honors OPENDMO_ENGINE
+# and a repo-dev coding-agent dist (rpc-child.ts resolveSpawnTarget).
+extraResources:
+  - from: engine
+    to: engine
+    filter: ["**/*"]
+linux:
+  target: AppImage
+  category: Office
+  icon: build/icon.png
+  desktop:
+    entry:
+      Name: open-dmo
+      GenericName: Digital office
+      GenericName[ar]: المكتب الرقمي
+      Comment: Your office, aware.
+      Comment[ar]: مكتبك، على اطّلاع.

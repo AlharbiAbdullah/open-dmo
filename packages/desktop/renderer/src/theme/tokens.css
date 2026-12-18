@@ -1,0 +1,88 @@
+/* Design tokens. DARK is the design-first default and lives on :root; light
+   overrides live in themes.css under [data-theme="light"]. Layout uses
+   logical properties ONLY (margin-inline-start, inset-inline-end,
+   text-align: start). Physical left/right properties are banned in review;
+   the one sanctioned exception is [dir="rtl"] icon mirroring in themes.css.
+
+   Cascade layers: theme + the src/ui kit are layered; screen modules stay
+   UNLAYERED on purpose — unlayered CSS beats layered, so screens can always
+   override the kit without specificity fights. */
+
+@layer reset, tokens, base, ui;
+
+@layer tokens {
+	:root {
+		/* Type */
+		--font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+		--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		--text-xs: 12px;
+		--text-sm: 13.5px;
+		--text-md: 15px;
+		--text-lg: 17px;
+		--text-xl: 21px;
+		--text-2xl: 27px;
+		--leading: 1.65;
+		--leading-tight: 1.45;
+
+		/* Space (4px grid) and shape */
+		--space-1: 4px;
+		--space-2: 8px;
+		--space-3: 12px;
+		--space-4: 16px;
+		--space-6: 24px;
+		--space-8: 32px;
+		--space-12: 48px;
+		--radius-sm: 4px;
+		--radius-control: 6px;
+		--radius-card: 10px;
+
+		/* Motion */
+		--dur-1: 80ms;
+		--dur-2: 160ms;
+		--dur-3: 240ms;
+		--ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+		/* Dark surface ladder from the brand inks (#0c0c0c / #f2f2f2) */
+		--paper: #121211;
+		--surface: #1a1a19;
+		--surface-raised: #222220;
+		--surface-overlay: #2a2a28;
+		--ink: #f2f2f2;
+		--ink-soft: #bdbdb8;
+		--ink-faint: #8c8c86;
+		--hairline: #2c2c2a;
+		--hairline-strong: #454542;
+
+		/* One accent (the brand green — the TUI's #b5bd68), amber for attention,
+	   red only for destructive/blocked. Teal and blue chrome are banned. */
+		--accent: #b5bd68;
+		--accent-ink: #0c0c0c;
+		--accent-soft: #262817;
+		--attention: #f0c674;
+		--attention-soft: #332b14;
+		--danger: #cc6666;
+		--danger-soft: #331c1c;
+
+		/* Board bucket hues (admin/board-views.yaml colors map here) — data
+	   swatches only, never interactive chrome. The legacy teal slot maps to
+	   the brand green. */
+		--bucket-teal: #b5bd68;
+		--bucket-blue: #81a2be;
+		--bucket-red: #cc6666;
+		--bucket-amber: #f0c674;
+		--bucket-neutral: #8c8c86;
+
+		--focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+		/* The document surface: deliverables read on warm paper inside the dark
+	   chassis ("a dark office holding real paper"). Reading mode only. */
+		--paper-doc: #f5f4ef;
+		--paper-doc-ink: #1c1a16;
+
+		/* Shadows: floating layers ONLY (menus, popovers, dialogs, toasts);
+	   sibling surfaces separate with hairlines, never shadows. */
+		--shadow-pop: 0 8px 24px rgb(0 0 0 / 50%);
+		--shadow-modal: 0 24px 64px rgb(0 0 0 / 60%);
+		--overlay-scrim: rgb(0 0 0 / 55%);
+	}
+}

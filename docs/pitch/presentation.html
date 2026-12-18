@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-dmo · every task, paired</title>
+<style>
+  /* the wordmark face: Space Grotesk Bold, subset to the 7 glyphs of "open-dmo"
+     (1.2KB), embedded so the deck stays one file */
+  @font-face{
+    font-family:'Space Grotesk';
+    font-style:normal;
+    font-weight:700;
+    src:url(data:font/woff2;base64,d09GMgABAAAAAATQAA8AAAAACRgAAAR2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgSQcKAZgP1NUQVQqAEwRCAqGSIVKCxQAATYCJAMkBCAFhDoHIBuBB8jE5/83rfuAGsQOY0bNaEYspGJ0IuMSldLMrueEXYc1lRHRZNU+VbD6/dQmbHk8kBAy2f+Cl7DKf0GNXEJZY5EcgzCt8CR0hdVddJPQISpFPMjkeNcKAsAEMUWBQKBcQMXNLOowA9SA7F0BS9KXS0MCTBvvr6IhEVLSqIwEx8SAQmXKCxbINlpRxEQwlUQaCAFVjB6mKsI07/0DIcYhAJupSGEyxjaKBJV8wvguEjysz9iABiWPl3eNQuJESdQ2lI1QGrUGgCfYmmzCDFIL0/8oVIwlEC4txGUP9D4CAVn6g/8/gQEmT+oEkNurC+Q7ahtLwirZqjgw2hs3GdSFkWiOoAlKOYMs9gWqME3NGczbA1AbpiCgHSFkV41EE0RqjPGl8bHxkHE3LswECtyANaKqgsgDfJxMksJBiijjMaQ9iP/HNpupbpxlYkXDWN4yzsL4tCIpU0ucWT8PpnCO9Zv1s4RWz7Am7RSowunV2g6i7uT07ShsW0XUlxvHPf08UXew2jaAJWqpxOnndwOFV96pG33HPYBPKxYJUUslTj/87gSO5hiWsM+cW6WXCFGLrHYOKJz3acUiIWqpxOnnzwOmR89z+slJK+85dW4d99AZVjvF0Ry4+09y+vF27vmTRKRYesrFu0LGRkt1dGbo6fiVCucm3mJlGQfu+YZjWe3Ijokstb7Fs6uJGYK6NhryN/ijobXe6JLZmwUp4/zfmZH4ykF9ct9k++t5Hh5bs/3fNz75Z8KkR2rrfq6xrRstir2Lau12T832FrrxzGcXv/F4wWqF2SyFHZ3DS21LO4dDDmf7vs238mX5bZc5eU5un5JyLHQvYBd43ZLy2xa60Wh2Z7u6lEWmRZ1KpsvtSvRIirc1xg91z5o95Wh49ofe1S3bun5w7J0+83XIP142hz/0xvTZf4K3fjhfdDe0LXLK+c7mexpav5tZz6DVh/Ty7/aK/Y5Vszo2dDXlp86LzHR0ewf/xXSze6vUP7zEtqR/GJa4Uxe5Mg6PW2Zlt1uCv3rcGDz4zmVO3jTU1u8MbWqk5xGeXN0oefcQdWym2L9faVLuZ3Jn4WFLqFPH///UO5utzt8qafoHpoSPH6i5N7jnxoDx4v+fMEUmDYLyz0j47bAP89gyGC/+Z2eKHwjM11bRN2Ez/geoPESqFyK9CjIVlc4LQqTykMkrGOhxsipsQCX8KOtP9Dwii/wHG2Q+tMw+/JnYCCbiM/zcwkWw0ZiFx3IM6vrZyjARQVs5atBntWAOTCHyM2YsMeOdtxohxBBBFDmnP4csRuBAB3/aCAJQEEMWORIQNRd8RhIiMlAQQQcWQ4YXy5GFDwGEMAQFGeT494wggXb0IYMkgliFEJSe52WQhoAZEGG3JqnLCYJamES5vxJkeCDN5iWzHDvQz/MsLt4b2znWRHanKGAFovSzXhstyUrjFOjJe7EVPyATGCHLN2HJI4g11m+FHyICpDmFDoSRpHeB1McT8PXFHJTG3zt7oJ1MAWr+1bul1YwHMAMmAAA=) format('woff2');
+    unicode-range:U+2d, U+64-65, U+6d-70;
+  }
+
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#faf9f6; --ink:#1c1a16; --line:#dcd8cd; --card:#ffffff;
+    --term:#23211c; --term-ink:#e8e5dc; --muted:#8a8478;
+    --blue:#2563eb; --green:#189a52; --white:#ffffff; --orange:#ea580c;
+    /* darker text-grade variants: small colored text must clear 4.5:1 on paper */
+    --green-t:#0e7c3f; --orange-t:#c2410c;
+    --floor:#9c9789;
+    --cell:clamp(44px, 8.6svh, 96px);
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --paper:#151410; --ink:#f1eee6; --line:#403d35; --card:#26231c;
+    --term:#0b0a08; --term-ink:#e8e5dc; --muted:#8f897b;
+    --blue:#3b82f6; --green:#1fae63; --white:#ffffff; --orange:#f97316;
+    --green-t:#34c77b; --orange-t:#fb923c;
+    --floor:#544f45;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box; margin:0}
+  html{scroll-padding-top:0; overflow-x:clip}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:ui-monospace, SFMono-Regular, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+    font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+
+  /* ---------- fixed chrome ---------- */
+  .chrome{position:fixed; top:16px; right:18px; z-index:50; display:flex; gap:8px}
+  .chrome button{
+    background:var(--card); color:var(--muted);
+    border:1px solid var(--line); border-radius:7px;
+    font:inherit; font-size:11px; letter-spacing:.1em;
+    padding:5px 11px; cursor:pointer;
+  }
+  .chrome button:hover{color:var(--ink)}
+  /* full-screen: html becomes the fullscreen element; paint its backdrop paper */
+  html:fullscreen{background:var(--paper)}
+  html:fullscreen::backdrop{background:var(--paper)}
+  /* while presenting full screen, the chrome buttons fade unless hovered */
+  html:fullscreen .chrome{opacity:.25; transition:opacity .3s}
+  html:fullscreen .chrome:hover{opacity:1}
+
+  /* ---------- landing ---------- */
+  .landing{
+    min-height:100svh; position:relative; overflow:hidden;
+    display:grid; place-items:center; text-align:center;
+    padding:24px;
+  }
+  .landing .lockup, .closing .lockup{
+    width:clamp(280px, 38vw, 460px); height:auto;
+    margin:0 auto; display:block; color:var(--ink);
+  }
+  .closing .lockup{width:clamp(220px, 26vw, 380px)}
+  .landing .hook, .closing .hook{
+    margin-top:20px; font-size:14px; font-weight:400; color:var(--muted);
+  }
+  .landing .liner{
+    margin:22px auto 0; max-width:580px; color:var(--muted); font-size:15.5px;
+  }
+  .chips{margin-top:34px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .hint{
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+    font-size:13px; letter-spacing:.2em; color:var(--muted);
+    animation:hint 3.2s ease-in-out infinite;
+  }
+  @keyframes hint{0%,100%{opacity:.25}50%{opacity:.8}}
+
+  /* ---------- story split ---------- */
+  .story{display:grid; grid-template-columns:1fr 1fr}
+  .rail{grid-column:2; grid-row:1}
+  .chapters{grid-column:1; grid-row:1}
+
+  .stage{
+    position:sticky; top:0; height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:20px;
+  }
+
+  .chapter{
+    min-height:135svh;
+    padding:0 clamp(26px, 5vw, 80px);
+    display:flex;
+  }
+  .chapter:last-child{min-height:118svh}
+  .copy{position:sticky; top:9svh; align-self:flex-start; max-width:700px; padding-bottom:8svh}
+
+  .kicker{font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:18px}
+  .copy h2{font-size:clamp(34px, 3.8vw, 58px); font-weight:600; letter-spacing:-.02em; line-height:1.12}
+  .sub{margin-top:12px; color:var(--muted); font-size:17px}
+  .copy p{margin-top:20px; font-size:18px; line-height:1.65}
+
+  /* terminal cards: gruvbox dark, in both page themes */
+  .term{
+    margin-top:22px; background:#282828; color:#ebdbb2;
+    border:1px solid var(--line); border-radius:10px;
+    padding:18px 22px; font-size:15px; line-height:1.7;
+    overflow-x:auto; white-space:pre;
+  }
+  .copy p{margin-top:18px}
+  .copy code{background:color-mix(in srgb, var(--line) 45%, transparent); padding:1px 6px; border-radius:5px}
+  .term .c{color:#928374}
+  .term .b{color:#83a598} .term .g{color:#b8bb26} .term .a{color:#fabd2f} .term .v{color:#d3869b}
+
+  /* small inline pipeline diagrams */
+  .pipe{
+    margin-top:24px; display:flex; flex-wrap:wrap; align-items:center;
+    gap:10px; font-size:14.5px;
+  }
+  .pipe .n{
+    border:1.5px solid var(--ink); border-radius:8px; background:var(--card);
+    padding:8px 14px; font-weight:600; line-height:1.35;
+  }
+  .pipe .n small{display:block; font-size:11.5px; font-weight:400; color:var(--muted)}
+  .pipe .n.dim{border-color:var(--line); font-weight:500; color:var(--muted)}
+  .pipe .col{display:flex; flex-direction:column; gap:8px}
+  .pipe .a{color:var(--muted); font-size:17px}
+  .pipecap{margin-top:12px; font-size:13.5px; color:var(--muted)}
+
+  /* the equation */
+  .eq{margin-top:30px; font-size:clamp(18px, 2.1vw, 28px); font-weight:600; letter-spacing:-.01em}
+  .eq .t{opacity:.38; transition:color .4s, opacity .4s}
+  html.lk-employees    .eq .t-emp{color:var(--blue);    opacity:1}
+  html.lk-capabilities .eq .t-cap{color:var(--green-t); opacity:1}
+  html.lk-departments  .eq .t-dep{color:var(--blue); opacity:1}
+  html.lk-agents       .eq .t-agt{color:var(--orange-t); opacity:1}
+
+  /* closing: the landing, bookended */
+  .chapter.closing{padding:0}
+  .closing .copy{
+    position:sticky; top:0; height:100svh; max-width:none; width:100%;
+    margin:0; padding:24px; display:grid; place-items:center; text-align:center;
+  }
+  /* ---------- the well ---------- */
+  .wellwrap{position:relative}
+  .well{
+    position:relative;
+    box-sizing:content-box; /* content box = exactly 6x7 cells so JS cellPx matches the CSS grid */
+    width:calc(var(--cell) * 5);
+    height:calc(var(--cell) * 6);
+    border:1px solid var(--line);
+    border-top:none;
+    border-bottom:4px solid var(--floor);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px);
+    background-size:var(--cell) var(--cell);
+    background-position:0 0;
+  }
+  .piece{position:absolute; opacity:0;
+    transition:transform .32s cubic-bezier(.3,.6,.3,1), opacity .45s linear}
+  .piece.on{opacity:1}
+  .piece.active{will-change:transform}
+  .cell{
+    position:absolute;
+    background-color:var(--pc);
+    border:0 solid color-mix(in srgb, var(--pc) 72%, var(--ink));
+    transition:left .5s ease, top .5s ease, width .5s ease, height .5s ease,
+               border-width .5s ease, border-radius .5s ease, opacity .5s ease;
+  }
+  /* the melt: a blurred color-field underlay. when the board welds, the flat
+     cells fade out and this takes over: piece colors diffuse into each other. */
+  .melt{position:absolute; inset:0; overflow:hidden; opacity:0;
+    transition:opacity .6s ease; pointer-events:none}
+  .melt-inner{position:absolute; inset:0}
+  .melt-inner i{position:absolute; display:block; background:var(--mc)}
+  .well.merged .melt{opacity:1}
+  .well.merged .cell{opacity:0}
+  html[data-theme="dark"] .cell{border-color:color-mix(in srgb, var(--pc) 72%, var(--paper))}
+  /* the white "100% ours" slab needs a firmer outline on the off-white paper */
+  html:not([data-theme="dark"]) .piece.p-harness .cell{border-color:color-mix(in srgb, var(--white) 50%, var(--ink))}
+  .pbar{display:none}
+  .plabel{
+    position:absolute; display:flex; align-items:center; gap:7px;
+    font-size:13.5px; font-weight:600; letter-spacing:.05em; padding-left:14px;
+    color:#fff; white-space:nowrap; overflow:hidden;
+  }
+  .plabel .num{font-size:11px; color:#fff; opacity:.55; font-weight:400}
+  .plabel.vert{writing-mode:vertical-rl; padding:11px 0 0; padding-left:0; justify-content:flex-start}
+
+  .piece.settle{animation:settle .17s cubic-bezier(.3,1.2,.6,1)}
+  @keyframes settle{0%{transform:translateY(-3px)}60%{transform:translateY(1px)}100%{transform:translateY(0)}}
+  .well.thud{animation:thud .13s ease-out}
+  @keyframes thud{35%{transform:translateY(1px)}100%{transform:translateY(0)}}
+
+  /* motion streaks above the active piece (the mark's fall-lines, quoted) */
+  .trail{position:absolute; pointer-events:none; opacity:0; color:var(--muted);
+    transition:transform .32s cubic-bezier(.3,.6,.3,1), opacity .3s linear}
+  .trail i{position:absolute; bottom:0; width:2px; border-radius:1px;
+    background:linear-gradient(to top, currentColor, transparent)}
+  .trail i:nth-child(1){left:18%; height:54px; opacity:.55}
+  .trail i:nth-child(2){left:44%; height:78px; opacity:.4}
+  .trail i:nth-child(3){left:70%; height:40px; opacity:.5}
+  .trail i:nth-child(4){left:90%; height:64px; opacity:.3}
+
+  /* the white slab is white in both themes, so its label stays a fixed dark ink */
+  .piece.p-harness .plabel, .piece.p-harness .plabel .num{color:#1c1a16}
+
+  /* finale: the knock-down ripple, one pulse per piece, bottom-up */
+  html.finale .cell{animation:ping .55s var(--pd, 0s) 1}
+  @keyframes ping{45%{filter:brightness(1.35)}}
+
+  /* the pairing brace over employees + agent, drawn at the finale */
+  .pairbrace{
+    position:absolute; height:10px;
+    border:1.5px solid var(--ink); border-bottom:none;
+    border-radius:6px 6px 0 0;
+    opacity:0; transition:opacity .8s .4s;
+  }
+  .pairbrace span{
+    position:absolute; left:50%; top:-19px; transform:translateX(-50%);
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink);
+    background:var(--paper); padding:0 6px; white-space:nowrap;
+  }
+  html.finale .pairbrace{opacity:1}
+
+  .strip{
+    display:flex; gap:20px; align-items:baseline;
+    font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+    min-height:16px;
+  }
+  .strip b{color:var(--ink); font-weight:600}
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width:880px){
+    .story{display:block}
+    .rail{position:sticky; top:0; z-index:5; background:var(--paper);
+      border-bottom:1px solid var(--line)}
+    .stage{height:46svh; gap:10px}
+    :root{--cell:clamp(24px, 5.6svh, 44px)}
+    .copy{position:static; padding-top:7svh}
+    .chapter{min-height:130svh}
+    .strip{margin-top:6px}
+  }
+
+  /* ---------- flat mode (?flat=1): static audit/print view ---------- */
+  html.flat *{transition:none !important; animation:none !important}
+  html.flat .landing{min-height:900px}
+  html.flat .stage{position:static; height:auto; padding:70px 0}
+  html.flat .chapter{min-height:0 !important; padding-top:130px; padding-bottom:130px}
+  html.flat .copy{position:static}
+  html.flat .closing .copy{position:relative}
+  html.flat .hint, html.flat .trail{display:none}
+
+  /* ---------- pdf mode (?pdf=1): 16:9 pages for headless print-to-pdf ----------
+     landing = page 1, one chapter per page with the stack cloned at its
+     progressive state, closing = full-page bookend. generate with:
+     google-chrome --headless --print-to-pdf=... "presentation.html?pdf=1&theme=light" */
+  @page{size:13.33in 7.5in; margin:0}
+  html.pdf{--cell:60px}
+  html.pdf *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  html.pdf .chrome, html.pdf .hint{display:none}
+  html.pdf .landing{height:7.5in; min-height:0; break-after:page; overflow:hidden}
+  html.pdf .rail{position:absolute; left:-9999px; top:0; visibility:hidden}
+  html.pdf .story{display:block}
+  html.pdf .chapter{
+    min-height:0 !important; height:7.5in; overflow:hidden;
+    break-after:page; break-inside:avoid;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.55in;
+    align-items:center; padding:0 .75in;
+  }
+  html.pdf .chapter:last-child{break-after:auto}
+  html.pdf .copy{position:static; max-width:none; padding:0; align-self:center}
+  /* closing page: the bookend lockup on the left, the welded MELTED slab on
+     the right, as the scroll finale shows it */
+  html.pdf .chapter.closing{padding:0}
+  html.pdf .closing .copy{position:relative; align-self:stretch; height:100%}
+  html.pdf .closing .wellclone{margin-right:.75in}
+  html.pdf .plabel{font-size:11px; padding-left:8px; gap:5px}
+  html.pdf .plabel .num{font-size:9px}
+  html.pdf .copy h2{font-size:38px}
+  html.pdf .sub{font-size:15px}
+  html.pdf .copy p{font-size:15px; margin-top:14px}
+  html.pdf .term{font-size:12.5px; line-height:1.6; margin-top:16px}
+  html.pdf .pipe{font-size:13px; margin-top:18px; gap:8px}
+  html.pdf .pipe .n{padding:6px 11px}
+  html.pdf .pipe .a{font-size:15px}
+  html.pdf .eq{font-size:22px; margin-top:20px}
+  html.pdf .pairbrace{opacity:0}
+  html.pdf .wellclone.done .pairbrace{opacity:1}
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+    .hint{opacity:.4}
+  }
+</style>
+<script>
+  /* set theme before first paint; ?theme= overrides for screenshots/presenting */
+  (function(){
+    var t = null;
+    try{ t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('odmo-theme'); }catch(e){}
+    if(!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    if(t === 'dark') document.documentElement.dataset.theme = 'dark';
+  })();
+</script>
+</head>
+<body>
+
+<div class="chrome">
+  <button id="fsBtn" aria-label="toggle full screen">full screen</button>
+  <button id="themeBtn" aria-label="switch theme">dark</button>
+</div>
+
+<!-- ================= landing ================= -->
+<section class="landing">
+  <div class="landing-inner">
+    <h1 class="sr">open-dmo</h1>
+    <svg class="lockup" viewBox="0 0 240 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <line x1="35" y1="42" x2="42.28" y2="7.76"  stroke-width="1.2"  opacity="0.5"/>
+        <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+        <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+        <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+        <line x1="35" y1="42" x2="65.31" y2="24.5"  stroke-width="0.92" opacity="0.188"/>
+        <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+      </g>
+      <rect x="29" y="6" width="6" height="36" fill="none" stroke="currentColor" stroke-width="2.8"/>
+      <circle cx="17" cy="32.8" r="10.6" fill="currentColor"/>
+      <text x="82" y="42" font-family="'Space Grotesk',sans-serif" font-size="31" font-weight="700" letter-spacing="-0.9" fill="currentColor">open-dmo</text>
+    </svg>
+    <div class="hook">every task, paired.</div>
+  </div>
+  <div class="hint">scroll &#8595;</div>
+</section>
+
+<!-- ================= story ================= -->
+<div class="story">
+
+  <aside class="rail" aria-label="the stack">
+    <div class="stage">
+      <p class="sr">A Tetris-style stack builds as you scroll: the harness at the base,
+      then the shipped layers (frameworks, capabilities, expertise, workflows), then what
+      you plug in (departments, employees, LLM), and finally the agents locking in beside
+      the employees. The text on the left tells the same story.</p>
+      <div class="wellwrap">
+        <div class="well" id="well" aria-hidden="true">
+          <div class="trail" id="trail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="pairbrace" id="pairbrace" aria-hidden="true"><span>paired</span></div>
+          <!-- pieces are built by script -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="chapters">
+
+    <!-- 01 harness -->
+    <section class="chapter" data-drops="harness">
+      <div class="copy">
+        <div class="kicker">01 / the harness</div>
+        <h2>The harness, the engine that drives the system.</h2>
+        <pre class="term">harness
+  loop      <span class="c">prompt &#8594; context &#8594; model &#8594; tools &#8594; reply</span>
+  work      <span class="a">the Board</span> <span class="c">(tasks as YAML)</span>
+  record    <span class="c">activity log, one line per action</span>
+  state     <span class="c">files. no daemons, no server</span></pre>
+        <div class="pipe" aria-label="the agent loop">
+          <span class="n">prompt</span><span class="a">&#8594;</span>
+          <span class="n">context</span><span class="a">&#8594;</span>
+          <span class="n">model</span><span class="a">&#8594;</span>
+          <span class="n">tools</span><span class="a">&#8594;</span>
+          <span class="n">reply</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 frameworks -->
+    <section class="chapter" data-drops="frameworks">
+      <div class="copy">
+        <div class="kicker">02 / frameworks</div>
+        <h2>The rules, encoded.</h2>
+        <pre class="term">knowledge-base/frameworks/
+  NDMO.yaml   <span class="c">data management standards</span>
+  NDI.yaml    <span class="c">national data index</span>
+  NCA.yaml    <span class="c">cybersecurity controls</span>
+  PDPL.yaml   <span class="c">personal data protection</span>
+  DGA.yaml    <span class="c">digital government</span></pre>
+        <div class="pipe" aria-label="the cross-map pipeline">
+          <span class="col">
+            <span class="n dim">NDMO</span>
+            <span class="n dim">NDI</span>
+            <span class="n dim">NCA</span>
+            <span class="n dim">PDPL</span>
+            <span class="n dim">DGA</span>
+          </span>
+          <span class="a">&#8594;</span>
+          <span class="n">cross-map</span>
+          <span class="a">&#8594;</span>
+          <span class="n">your ruling <small>recorded once</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 capabilities -->
+    <section class="chapter" data-drops="capabilities">
+      <div class="copy">
+        <div class="kicker">03 / capabilities</div>
+        <h2>What agents can do.</h2>
+        <p>A capability is a blueprint on the shelf.</p>
+        <pre class="term"><span class="c"># knowledge-base/capabilities/data-quality-analyst.yaml</span>
+name: <span class="g">data-quality-analyst</span>
+tools:
+  read:  [filesystem.read, knowledge-base.lookup, activity.read]
+  write: [filesystem.write, activity.append]
+frameworks: <span class="a">[ndmo, dama-dmbok, cross-map]</span>
+expertise: [data-profiling, dq-dimensions-metrics, sql]
+default_tier: <span class="b">guarded</span>
+charter: |
+  You help your paired employee with quality analysis:
+  profiling datasets, measuring completeness and validity.
+  <span class="g">You act only when your paired employee asks, and never
+  take work from the Board by yourself.</span></pre>
+      </div>
+    </section>
+
+    <!-- 04 expertise -->
+    <section class="chapter" data-drops="expertise">
+      <div class="copy">
+        <div class="kicker">04 / expertise</div>
+        <h2>What agents know.</h2>
+        <pre class="term"><span class="c"># knowledge-base/expertise/sql.md</span>
+
+<span class="g"># SQL</span>
+
+<span class="b">## Scope</span>
+- Query reading and writing
+- Joins, aggregations, window functions
+- Query plans and performance basics
+- Writing SQL a reviewer can follow
+
+<span class="b">## Used by</span>
+- data-quality-analyst
+- data-engineer &#183; data-modeler</pre>
+      </div>
+    </section>
+
+    <!-- 05 workflows -->
+    <section class="chapter" data-drops="workflows">
+      <div class="copy">
+        <div class="kicker">05 / workflows</div>
+        <h2>How work moves.</h2>
+        <p>A workflow is a path the office defines for one kind of work:
+        its stations, who moves it, where a human signs. Work travels
+        department to department along it.</p>
+        <div class="pipe" aria-label="a workflow across departments">
+          <span class="n">collect <small>data-engineering</small></span><span class="a">&#8594;</span>
+          <span class="n">model <small>data-architecture</small></span><span class="a">&#8594;</span>
+          <span class="n">dashboard <small>bi-analytics</small></span><span class="a">&#8594;</span>
+          <span class="n">sign off <small>cdo office &#183; human</small></span>
+        </div>
+        <pre class="term"><span class="c"># knowledge-base/workflows/source-onboarding.yaml</span>
+name: source-onboarding
+states: <span class="a">[requested, approved, connected, validated, done]</span>
+transitions:
+  - { from: requested, to: approved,  by: <span class="b">manager</span>, <span class="g">human: true</span> }
+  - { from: approved,  to: connected, by: <span class="b">assignee</span> }
+  <span class="c">...</span></pre>
+      </div>
+    </section>
+
+    <!-- 06 departments -->
+    <section class="chapter" data-drops="departments">
+      <div class="copy">
+        <div class="kicker">06 / departments</div>
+        <h2>The Office.</h2>
+        <pre class="term">departments/data-quality-management/
+  department.yaml &#183; employees.yaml &#183; agents.yaml &#183; assets.yaml
+
+<span class="c"># department.yaml</span>
+id: <span class="g">data-quality-management</span>
+name: Data Quality Management
+purpose: Measure, monitor, and raise the
+         quality of the entity's data.
+wip_limit: <span class="b">7</span></pre>
+      </div>
+    </section>
+
+    <!-- 07 employees -->
+    <section class="chapter" data-drops="employees">
+      <div class="copy">
+        <div class="kicker">07 / employees</div>
+        <h2>The humans.</h2>
+        <pre class="term"><span class="c"># departments/data-quality-management/employees.yaml</span>
+- id: <span class="v">"4111"</span>
+  name: <span class="b">Fahad Al-Mutairi</span>
+  title: Data Quality Manager
+  email: fahad.almutairi@dmo.gov.sa
+  authority: <span class="a">manager</span>
+  reports_to: ["4102"]
+- id: <span class="v">"4112"</span>
+  name: <span class="b">Layla Al-Subaie</span>
+  title: Data Quality Analyst
+  email: layla.alsubaie@dmo.gov.sa
+  authority: <span class="a">member</span>
+  reports_to: ["4152"]</pre>
+      </div>
+    </section>
+
+    <!-- 08 llm -->
+    <section class="chapter" data-drops="llm">
+      <div class="copy">
+        <div class="kicker">08 / the llm</div>
+        <h2>The LLM.</h2>
+        <pre class="term"><span class="c"># system/llm.yaml &#183; one config for the whole office</span>
+llm:
+  endpoint: <span class="v">https://openrouter.ai/api/v1</span>
+  model:    <span class="v">deepseek/deepseek-v4-pro</span>
+  api_key:  <span class="g">env://OPENROUTER_API_KEY</span></pre>
+      </div>
+    </section>
+
+    <!-- 09 agents -->
+    <section class="chapter" data-drops="agents">
+      <div class="copy">
+        <div class="kicker">09 / paired</div>
+        <h2>Every task, paired.</h2>
+        <div class="eq"><span class="t t-emp">employee</span> + <span class="t t-cap">capability</span> + <span class="t t-dep">department</span> = <span class="t t-agt">agent</span></div>
+        <pre class="term"><span class="c"># departments/data-quality-management/agents.yaml</span>
+- id: <span class="a">1400-QLTY-4112</span>
+  employee_id: <span class="b">"4112"</span>            <span class="c"># Layla Al-Subaie</span>
+  capability_id: <span class="g">data-quality-analyst</span>
+  capacity: 4
+  status: available</pre>
+      </div>
+    </section>
+
+    <!-- 10 closing: the landing again, the story bookended -->
+    <section class="chapter closing" data-drops="">
+      <div class="copy" id="closingCopy">
+        <div class="landing-inner">
+          <svg class="lockup" viewBox="0 0 240 48" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <line x1="35" y1="42" x2="42.28" y2="7.76"  stroke-width="1.2"  opacity="0.5"/>
+              <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+              <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+              <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+              <line x1="35" y1="42" x2="65.31" y2="24.5"  stroke-width="0.92" opacity="0.188"/>
+              <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+            </g>
+            <rect x="29" y="6" width="6" height="36" fill="none" stroke="currentColor" stroke-width="2.8"/>
+            <circle cx="17" cy="32.8" r="10.6" fill="currentColor"/>
+            <text x="82" y="42" font-family="'Space Grotesk',sans-serif" font-size="31" font-weight="700" letter-spacing="-0.9" fill="currentColor">open-dmo</text>
+          </svg>
+          <div class="hook">every task, paired.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var COLS = 5, ROWS = 6;
+
+  /* the hand-authored stack: x from left, y from the floor. no holes, every
+     piece lands supported, straight vertical drop paths in build order. */
+  /* one piece per chapter, every piece a distinct shape. the harness is the
+     .:. stud (three floor cells + center stud); everything wraps around it.
+     rows y0-y4 tile completely, crown: llm pipe left, agents L hugging the
+     employees block. every drop is a clean straight path in page order. */
+  /* 5 wide x 6 tall = 30 cells, and the 9 pieces sum to exactly 30:
+     the agents piece falls last and COMPLETES the board. */
+  var PIECES = [
+    {id:"harness",      color:"var(--white)",  cells:[[1,0],[2,0],[3,0],[2,1]],                   label:[1,0,3], num:"01"},
+    {id:"frameworks",   color:"var(--green)",  cells:[[0,0],[0,1],[1,1]],                         label:[0,1,2], num:"02"},
+    {id:"capabilities", color:"var(--green)",  cells:[[4,0],[3,1],[4,1]],                         label:[3,1,2], num:"03"},
+    {id:"expertise",    color:"var(--green)",  cells:[[3,2],[4,2],[4,3]],                         label:[3,2,2], num:"04"},
+    {id:"workflows",    color:"var(--green)",  cells:[[0,2],[1,2],[2,2]],                         label:[0,2,3], num:"05"},
+    {id:"departments",  color:"var(--blue)",   cells:[[1,3],[1,4],[1,5]],                         label:[1,5,3], num:"06", vert:true},
+    {id:"employees",    color:"var(--blue)",   cells:[[2,3],[3,3],[2,4],[3,4]],                   label:[2,4,2], num:"07"},
+    {id:"llm",          color:"var(--blue)",   cells:[[0,3],[0,4],[0,5]],                         label:[0,5,3], num:"08", vert:true},
+    {id:"agents",       color:"var(--orange)", cells:[[4,4],[2,5],[3,5],[4,5]],                   label:[2,5,3], num:"09"}
+  ];
+
+  var well = document.getElementById("well");
+  var trail = document.getElementById("trail");
+  var docEl = document.documentElement;
+  var rmq = matchMedia("(prefers-reduced-motion: reduce)");
+  var reduced = rmq.matches;
+  if (rmq.addEventListener) rmq.addEventListener("change", function(e){ reduced = e.matches; layout(); });
+  var flat = false, pdf = false;
+  try{
+    var q = new URLSearchParams(location.search);
+    flat = q.get("flat") === "1";
+    pdf = q.get("pdf") === "1";
+  }catch(e){}
+  if (pdf){ flat = true; docEl.classList.add("pdf"); }
+  if (flat) docEl.classList.add("flat");
+
+  /* build piece DOM */
+  var byId = {};
+  PIECES.forEach(function(p, idx){
+    var el = document.createElement("div");
+    el.className = "piece p-" + p.id;
+    p.colorVar = p.color;
+    el.style.setProperty("--pc", p.color);
+    el.style.setProperty("--pd", (idx * 70) + "ms");
+    p.cells.forEach(function(){ el.appendChild(document.createElement("div")).className = "cell"; });
+    var bar = document.createElement("div");
+    bar.className = "pbar";
+    el.appendChild(bar);
+    p.bar = bar;
+    var lab = document.createElement("div");
+    lab.className = "plabel" + (p.vert ? " vert" : "");
+    lab.innerHTML = "<span>" + p.id + "</span><span class='num'>" + p.num + "</span>";
+    el.appendChild(lab);
+    well.appendChild(el);
+    p.el = el; p.lab = lab; p.locked = false; p.state = "hidden";
+    byId[p.id] = p;
+  });
+
+  /* the melt underlay: one rect per occupied cell, blurred as a group so the
+     piece colors diffuse into each other. edge cells bleed outward past the
+     rim so the blur never samples transparency at the board's borders. */
+  var melt = document.createElement("div");
+  melt.className = "melt";
+  var meltInner = document.createElement("div");
+  meltInner.className = "melt-inner";
+  melt.appendChild(meltInner);
+  well.insertBefore(melt, well.firstChild);
+  var meltCells = [];
+  PIECES.forEach(function(p){
+    p.cells.forEach(function(c){
+      var m = document.createElement("i");
+      m.style.setProperty("--mc", p.color);
+      meltInner.appendChild(m);
+      meltCells.push({el: m, c: c});
+    });
+  });
+
+  /* chapters: piece drop order + cached scroll geometry */
+  var chapters = [];
+  document.querySelectorAll(".chapter").forEach(function(ch){
+    var ids = (ch.dataset.drops || "").split(",").filter(Boolean);
+    chapters.push({ el: ch, drops: ids.map(function(id){ return byId[id]; }) });
+  });
+
+  var cellPx = 0, firstPass = true, thudT = 0;
+  var trailFor = null;
+  var mergedState = false;
+
+  /* cell geometry: normal = inset tiles with seams and rounded piece corners;
+     merged = flush full-size squares, no borders: the board welds into one slab */
+  function placeCells(p, merged){
+    var kids = p.el.querySelectorAll(".cell");
+    var has = function(x, y){ return p.cells.some(function(c){ return c[0] === x && c[1] === y; }); };
+    var INS = merged ? 0 : 2, SEAM = merged ? 0 : 0.5, R = "7px", BW = merged ? 0 : 1.5;
+    p.cells.forEach(function(c, i){
+      var k = kids[i];
+      var up = has(c[0], c[1] + 1), dn = has(c[0], c[1] - 1),
+          lf = has(c[0] - 1, c[1]), rt = has(c[0] + 1, c[1]);
+      var iL = lf ? SEAM : INS, iR = rt ? SEAM : INS,
+          iT = up ? SEAM : INS, iB = dn ? SEAM : INS;
+      k.style.left = (c[0] * cellPx - p.minX + iL) + "px";
+      k.style.top = ((ROWS - 1 - c[1]) * cellPx - p.minTop + iT) + "px";
+      k.style.width = (cellPx - iL - iR) + "px";
+      k.style.height = (cellPx - iT - iB) + "px";
+      k.style.borderWidth = (up ? 0 : BW) + "px " + (rt ? 0 : BW) + "px " + (dn ? 0 : BW) + "px " + (lf ? 0 : BW) + "px";
+      k.style.borderRadius = merged ? "0" :
+        (!up && !lf ? R : "0") + " " + (!up && !rt ? R : "0") + " " +
+        (!dn && !rt ? R : "0") + " " + (!dn && !lf ? R : "0");
+    });
+  }
+  function setMerged(on){
+    if (on === mergedState) return;
+    mergedState = on;
+    docEl.classList.toggle("merged", on);
+    well.classList.toggle("merged", on);
+    PIECES.forEach(function(p){ placeCells(p, on); });
+  }
+
+  function layout(){
+    cellPx = well.clientWidth / COLS;
+    var B = cellPx * 0.5;
+    meltCells.forEach(function(m){
+      var x = m.c[0], y = m.c[1];
+      var l = x * cellPx, t = (ROWS - 1 - y) * cellPx, w = cellPx, h = cellPx;
+      if (x === 0){ l -= B; w += B; }
+      if (x === COLS - 1) w += B;
+      if (y === ROWS - 1){ t -= B; h += B; }
+      if (y === 0) h += B;
+      m.el.style.left = l + "px"; m.el.style.top = t + "px";
+      m.el.style.width = w + "px"; m.el.style.height = h + "px";
+    });
+    meltInner.style.filter = "blur(" + (cellPx * 0.3).toFixed(1) + "px)";
+    PIECES.forEach(function(p){
+      var minX = Infinity, maxX = -1, minTop = Infinity, maxBot = -1;
+      p.cells.forEach(function(c){
+        var l = c[0] * cellPx, t = (ROWS - 1 - c[1]) * cellPx;
+        minX = Math.min(minX, l); maxX = Math.max(maxX, l + cellPx);
+        minTop = Math.min(minTop, t); maxBot = Math.max(maxBot, t + cellPx);
+      });
+      p.el.style.left = minX + "px";
+      p.el.style.top = minTop + "px";
+      p.el.style.width = (maxX - minX) + "px";
+      p.el.style.height = (maxBot - minTop) + "px";
+      p.minX = minX; p.minTop = minTop;
+      placeCells(p, mergedState);
+      var L = p.label;
+      p.lab.style.left = (L[0] * cellPx - minX + 2) + "px";
+      p.lab.style.top = ((ROWS - 1 - L[1]) * cellPx - minTop + 2) + "px";
+      if (p.vert){ p.lab.style.width = (cellPx - 4) + "px"; p.lab.style.height = (L[2] * cellPx - 4) + "px"; }
+      else { p.lab.style.width = (L[2] * cellPx - 4) + "px"; p.lab.style.height = (cellPx - 4) + "px"; }
+      p.bar.style.left = (L[0] * cellPx - minX + 9) + "px";
+      p.bar.style.top = ((ROWS - 1 - L[1]) * cellPx - minTop + 9) + "px";
+      p.bar.style.height = (cellPx - 18) + "px";
+      /* fall geometry: start fully above the well rim, on grid steps */
+      p.finalTop = minTop; p.h = maxBot - minTop;
+      p.steps = Math.ceil((minTop + p.h) / cellPx) + 1;
+      p.w = maxX - minX; p.x = minX;
+    });
+    /* the pairing brace spans employees + the agents crown (x2-x4) */
+    var brace = document.getElementById("pairbrace");
+    brace.style.left = (2 * cellPx + 2) + "px";
+    brace.style.width = (3 * cellPx - 6) + "px";
+    brace.style.top = "-14px";
+    var vh = window.innerHeight;
+    chapters.forEach(function(c){
+      var r = c.el.getBoundingClientRect();
+      c.start = r.top + window.scrollY;
+      /* the fall starts when the chapter's copy is well into view */
+      c.trigger = c.start - vh * 0.55;
+      c.reset = c.trigger - vh * 0.12;
+    });
+    firstPass = true;
+    render();
+  }
+
+  function setTf(p, v){ if (p.tf !== v){ p.tf = v; p.el.style.transform = v; } }
+
+  /* ---- autoplay fall machine: hidden -> falling (timer) -> locked ---- */
+  function showTrail(p){
+    if (trailFor !== p){
+      trailFor = p;
+      trail.style.left = p.x + "px";
+      trail.style.width = p.w + "px";
+      trail.style.top = (p.finalTop - 6) + "px";
+      trail.style.color = p.colorVar;
+    }
+    trail.style.transform = "translate3d(0," + (-(p.steps - p.k) * cellPx) + "px,0)";
+    trail.style.opacity = (0.85 * (1 - p.k / p.steps)).toFixed(2);
+  }
+  function hideTrail(p){
+    if (trailFor === p){ trailFor = null; trail.style.opacity = 0; }
+  }
+  function lockPiece(p, effects){
+    clearInterval(p.timer);
+    p.state = "locked"; p.locked = true;
+    p.el.classList.add("on", "locked");
+    p.el.classList.remove("active");
+    setTf(p, reduced ? "none" : "translate3d(0,0,0)");
+    hideTrail(p);
+    docEl.classList.add("lk-" + p.id);
+    if (p === byId.agents) docEl.classList.add("finale");
+    if (effects && !reduced){
+      clearTimeout(p.st); clearTimeout(thudT);
+      p.el.classList.remove("settle"); well.classList.remove("thud");
+      void well.offsetWidth;
+      p.el.classList.add("settle"); well.classList.add("thud");
+      p.st = setTimeout(function(){ p.el.classList.remove("settle"); }, 220);
+      thudT = setTimeout(function(){ well.classList.remove("thud"); }, 200);
+    }
+  }
+  function startFall(p){
+    if (p.state !== "hidden") return;
+    if (reduced || firstPass){ lockPiece(p, false); return; }
+    p.state = "falling"; p.k = 0;
+    p.el.classList.add("on", "active");
+    setTf(p, "translate3d(0," + (-p.steps * cellPx) + "px,0)");
+    showTrail(p);
+    p.timer = setInterval(function(){
+      p.k++;
+      if (p.k >= p.steps) lockPiece(p, true);
+      else { setTf(p, "translate3d(0," + (-(p.steps - p.k) * cellPx) + "px,0)"); showTrail(p); }
+    }, 380);
+  }
+  function resetPiece(p){
+    if (p.state === "hidden") return;
+    clearInterval(p.timer);
+    p.state = "hidden"; p.locked = false;
+    p.el.classList.remove("on", "active", "locked", "settle");
+    setTf(p, reduced ? "none" : "translate3d(0," + (-p.steps * cellPx) + "px,0)");
+    hideTrail(p);
+    docEl.classList.remove("lk-" + p.id);
+    if (p === byId.agents) docEl.classList.remove("finale");
+  }
+
+  function render(){
+    if (flat){
+      PIECES.forEach(function(p){
+        p.locked = true;
+        p.el.classList.add("on", "locked");
+        p.el.style.transform = "none";
+        docEl.classList.add("lk-" + p.id);
+      });
+      docEl.classList.add("finale");
+      setMerged(true);
+      return;
+    }
+    var y = window.scrollY;
+
+    chapters.forEach(function(c){
+      c.drops.forEach(function(p){
+        if (y >= c.trigger) startFall(p);
+        else if (y < c.reset) resetPiece(p);
+      });
+    });
+
+    docEl.classList.toggle("finale", byId.agents.locked);
+    /* the closing chapter welds the board into one block */
+    setMerged(y >= chapters[chapters.length - 1].trigger);
+    firstPass = false;
+  }
+
+  var ticking = false;
+  addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; render(); }); }
+  }, {passive:true});
+  addEventListener("resize", layout);
+
+  /* keyboard paging for clickers: jump chapter by chapter */
+  function targets(){
+    var t = [0];
+    chapters.forEach(function(c){ t.push(c.start); });
+    return t;
+  }
+  addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key.toLowerCase() !== "n" && e.key.toLowerCase() !== "p") return;
+    var fwd = e.key === "ArrowRight" || e.key.toLowerCase() === "n";
+    var t = targets(), y = window.scrollY, next = null;
+    if (fwd){ for (var i = 0; i < t.length; i++) if (t[i] > y + 8){ next = t[i]; break; } }
+    else { for (var j = t.length - 1; j >= 0; j--) if (t[j] < y - 8){ next = t[j]; break; } }
+    if (next !== null){ e.preventDefault(); scrollTo({top: next, behavior: reduced ? "auto" : "smooth"}); }
+  });
+
+  /* theme toggle */
+  var btn = document.getElementById("themeBtn");
+  function syncBtn(){ btn.textContent = docEl.dataset.theme === "dark" ? "light" : "dark"; }
+  btn.addEventListener("click", function(){
+    var next = docEl.dataset.theme === "dark" ? "light" : "dark";
+    if (next === "dark") docEl.dataset.theme = "dark"; else delete docEl.dataset.theme;
+    try{ localStorage.setItem("odmo-theme", next); }catch(e){}
+    syncBtn();
+  });
+  syncBtn();
+
+  /* full-screen toggle: takes over the whole screen (past the browser chrome) */
+  var fsBtn = document.getElementById("fsBtn");
+  function fsElement(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function syncFs(){ fsBtn.textContent = fsElement() ? "exit" : "full screen"; }
+  fsBtn.addEventListener("click", function(){
+    if (fsElement()){
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+      if (req){ var r = req.call(docEl); if (r && r.catch) r.catch(function(){}); }
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+  syncFs();
+
+  layout();
+
+  /* pdf mode: clone the (fully locked) well onto each chapter page at its
+     progressive state (pieces dropped so far). chapter order matches PIECES
+     order. the agents page shows the completed seamed board with the brace;
+     the closing page shows the board welded AND melted beside the bookend,
+     exactly as the scroll finale does it. */
+  if (pdf){
+    setMerged(false);
+    chapters.forEach(function(c, i){
+      var isClosing = !c.drops.length;
+      if (isClosing) setMerged(true);
+      var clone = well.cloneNode(true);
+      clone.removeAttribute("id");
+      var tr = clone.querySelector(".trail");
+      if (tr) tr.parentNode.removeChild(tr);
+      clone.querySelectorAll(".piece").forEach(function(pe, pi){
+        if (pi > i) pe.classList.remove("on");
+      });
+      var wrap = document.createElement("div");
+      wrap.className = "wellclone" +
+        (isClosing || c.drops.indexOf(byId.agents) !== -1 ? " done" : "");
+      wrap.appendChild(clone);
+      c.el.appendChild(wrap);
+    });
+  }
+
+  /* ?jump=N for screenshots and rehearsal: 0 landing, 1..4 end of each page */
+  try{
+    var j = new URLSearchParams(location.search).get("jump");
+    if (j !== null) setTimeout(function(){ scrollTo(0, targets()[+j] || 0); }, 60);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

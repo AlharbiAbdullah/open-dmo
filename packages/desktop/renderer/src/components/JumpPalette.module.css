@@ -1,0 +1,77 @@
+.overlay {
+	position: fixed;
+	inset: 0;
+	background: var(--overlay-scrim);
+	z-index: 25;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	padding-block-start: 18vh;
+	padding-inline: var(--space-6);
+}
+
+.panel {
+	inline-size: min(600px, 100%);
+	background: var(--surface-overlay);
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-modal);
+	overflow: hidden;
+	animation: jump-in var(--dur-2) var(--ease-out);
+}
+
+@keyframes jump-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+}
+
+.input {
+	font: inherit;
+	font-size: var(--text-md);
+	inline-size: 100%;
+	background: none;
+	border: none;
+	border-block-end: 1px solid var(--hairline);
+	color: var(--ink);
+	padding: var(--space-4);
+	outline: none;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	padding: var(--space-1);
+	max-block-size: 50vh;
+	overflow-y: auto;
+}
+
+.row {
+	font: inherit;
+	font-size: var(--text-sm);
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-block-size: 38px;
+	background: none;
+	border: none;
+	border-radius: var(--radius-control);
+	color: var(--ink-soft);
+	padding: var(--space-2) var(--space-3);
+	cursor: pointer;
+	text-align: start;
+}
+
+.rowActive {
+	background: var(--surface-raised);
+	color: var(--ink);
+}
+
+.label {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

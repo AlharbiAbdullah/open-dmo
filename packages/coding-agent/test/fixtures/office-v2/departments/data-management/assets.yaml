@@ -1,0 +1,9 @@
+assets:
+  - id: data-platform
+    name: Data Platform
+    type: system
+    owner: abdullah
+  - id: pipeline-build
+    name: Pipeline Build workflow
+    type: workflow
+    owner: abdullah

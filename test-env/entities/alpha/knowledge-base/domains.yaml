@@ -1,0 +1,14 @@
+# Data domains and ownership — Alpha Digital Authority.
+domains:
+  - name: Human Resources
+    description: employee records, org structure, payroll extracts
+    owner: data-governance-manager
+    steward: data-steward
+    systems: SAP HR
+    classification: confidential
+  - name: Service Delivery
+    description: citizen service requests and outcomes
+    owner: data-governance-manager
+    steward: data-steward
+    systems: national data platform feed
+    classification: internal

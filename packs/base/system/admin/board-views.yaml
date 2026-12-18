@@ -1,0 +1,32 @@
+# Board views — office-editable display defaults (admin/ holds views and
+# vocabulary ONLY; enforcement lives in policy.yaml, invariants in the
+# kernel). Colors name TUI theme colors; buckets come from the Board's
+# visibility model: own, backlog, upstream, downstream, approvals, blocked.
+views:
+  manager_default:
+    show:
+      - own
+      - backlog
+      - upstream
+      - downstream
+      - approvals
+      - blocked
+    colors:
+      upstream: teal
+      downstream: blue
+      own: neutral
+      blocked: red
+      overdue: amber
+  employee_default:
+    show:
+      - own
+      - assigned_to_me
+      - handoffs_to_me
+      - backlog
+      - upstream
+      - blocked
+    colors:
+      own: neutral
+      upstream: teal
+      blocked: red
+      overdue: amber

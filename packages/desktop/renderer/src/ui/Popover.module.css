@@ -1,0 +1,39 @@
+@layer ui {
+	.trigger {
+		font: inherit;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		background: none;
+		border: none;
+		border-radius: var(--radius-control);
+		color: var(--ink-soft);
+		padding: var(--space-1) var(--space-2);
+		cursor: pointer;
+		transition: background-color var(--dur-1) var(--ease-out);
+	}
+
+	.trigger:hover {
+		background: var(--surface-raised);
+		color: var(--ink);
+	}
+
+	.panel {
+		background: var(--surface-overlay);
+		border: 1px solid var(--hairline-strong);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-pop);
+		padding: var(--space-3);
+		min-inline-size: 260px;
+		max-inline-size: 380px;
+		z-index: 20;
+		animation: popover-in var(--dur-2) var(--ease-out);
+	}
+
+	@keyframes popover-in {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
+}

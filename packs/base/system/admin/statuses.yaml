@@ -1,0 +1,13 @@
+# Status vocabulary — office-editable words, not rules. task_overlays
+# annotate Board cards on top of workflow states; agent_statuses are the
+# coarse manual statuses on departments/*/agents.yaml.
+task_overlays:
+  - blocked
+  - needs-approval
+  - overdue
+  - escalated
+  - waiting-for-input
+agent_statuses:
+  - available
+  - out-of-office
+  - unavailable

@@ -333,6 +333,11 @@ export function getSelfUpdateUnavailableInstruction(
 	const method = detectInstallMethod();
 	const target = normalizeSelfUpdatePackageTarget(updatePackageTarget);
 	if (method === "bun-binary") {
+		// White-label binaries update through their own npm launcher package,
+		// never upstream pi's release page.
+		if (IS_WHITE_LABEL) {
+			return `Update with: npm i -g ${PACKAGE_NAME}@latest`;
+		}
 		return `Download from: https://github.com/earendil-works/pi-mono/releases/latest`;
 	}
 	const command = getSelfUpdateCommandForMethod(method, packageName, target, npmCommand);
@@ -365,8 +370,10 @@ export function getUpdateInstruction(packageName: string): string {
  * - For tsx (src/): returns parent directory (the package root)
  */
 export function getPackageDir(): string {
-	// Allow override via environment variable (useful for Nix/Guix where store paths tokenize poorly)
-	const envDir = process.env.PI_PACKAGE_DIR;
+	// Allow override via environment variable (useful for Nix/Guix where store paths tokenize poorly).
+	// Literal name (not APP_NAME-derived): this runs during module init, before
+	// package.json — and therefore APP_NAME — is loaded.
+	const envDir = process.env.OPENDMO_PACKAGE_DIR;
 	if (envDir) {
 		return normalizePath(envDir);
 	}
@@ -464,13 +471,13 @@ export function getBundledInteractiveAssetPath(name: string): string {
 }
 
 // =============================================================================
-// App Config (from package.json piConfig)
+// App Config (from package.json appConfig)
 // =============================================================================
 
 interface PackageJson {
 	name?: string;
 	version?: string;
-	piConfig?: {
+	appConfig?: {
 		name?: string;
 		configDir?: string;
 	};
@@ -484,16 +491,35 @@ try {
 	if (err.code !== "ENOENT") throw e;
 }
 
-const piConfigName: string | undefined = pkg.piConfig?.name;
+const appConfigName: string | undefined = pkg.appConfig?.name;
 export const PACKAGE_NAME: string = pkg.name || "@earendil-works/pi-coding-agent";
-export const APP_NAME: string = piConfigName || "pi";
-export const APP_TITLE: string = piConfigName ? APP_NAME : "π";
-export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".pi";
+export const APP_NAME: string = appConfigName || "pi";
+export const APP_TITLE: string = appConfigName ? APP_NAME : "π";
+export const CONFIG_DIR_NAME: string = pkg.appConfig?.configDir || ".pi";
 export const VERSION: string = pkg.version || "0.0.0";
 
-// e.g., PI_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR
-export const ENV_AGENT_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_DIR`;
-export const ENV_SESSION_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_SESSION_DIR`;
+/**
+ * White-label distributions (appConfig present, e.g. opendmo) carry their own
+ * identity end to end: no upstream env-var prefix, no upstream telemetry or
+ * default share viewer, no upstream release channel.
+ */
+export const IS_WHITE_LABEL: boolean = appConfigName !== undefined;
+
+// Env-var control surface, derived from the app name:
+// e.g. OPENDMO_OFFLINE for opendmo, PI_OFFLINE for upstream pi.
+const ENV_PREFIX = APP_NAME.toUpperCase();
+export const ENV_AGENT_DIR = `${ENV_PREFIX}_CODING_AGENT_DIR`;
+export const ENV_SESSION_DIR = `${ENV_PREFIX}_CODING_AGENT_SESSION_DIR`;
+export const ENV_OFFLINE = `${ENV_PREFIX}_OFFLINE`;
+export const ENV_SKIP_VERSION_CHECK = `${ENV_PREFIX}_SKIP_VERSION_CHECK`;
+export const ENV_TELEMETRY = `${ENV_PREFIX}_TELEMETRY`;
+export const ENV_EXPERIMENTAL = `${ENV_PREFIX}_EXPERIMENTAL`;
+export const ENV_TIMING = `${ENV_PREFIX}_TIMING`;
+export const ENV_STARTUP_BENCHMARK = `${ENV_PREFIX}_STARTUP_BENCHMARK`;
+export const ENV_CLEAR_ON_SHRINK = `${ENV_PREFIX}_CLEAR_ON_SHRINK`;
+export const ENV_HARDWARE_CURSOR = `${ENV_PREFIX}_HARDWARE_CURSOR`;
+export const ENV_CODING_AGENT_MARKER = `${ENV_PREFIX}_CODING_AGENT`;
+export const ENV_SHARE_VIEWER_URL = `${ENV_PREFIX}_SHARE_VIEWER_URL`;
 
 export function expandTildePath(path: string): string {
 	return normalizePath(path);
@@ -501,10 +527,14 @@ export function expandTildePath(path: string): string {
 
 const DEFAULT_SHARE_VIEWER_URL = "https://pi.dev/session/";
 
-/** Get the share viewer URL for a gist ID */
-export function getShareViewerUrl(gistId: string): string {
-	const baseUrl = process.env.PI_SHARE_VIEWER_URL || DEFAULT_SHARE_VIEWER_URL;
-	return `${baseUrl}#${gistId}`;
+/**
+ * Get the share viewer URL for a gist ID. White-label distributions have no
+ * default viewer (pi.dev renders pi sessions); they return undefined unless
+ * the operator configures one via the env override.
+ */
+export function getShareViewerUrl(gistId: string): string | undefined {
+	const baseUrl = process.env[ENV_SHARE_VIEWER_URL] || (IS_WHITE_LABEL ? undefined : DEFAULT_SHARE_VIEWER_URL);
+	return baseUrl ? `${baseUrl}#${gistId}` : undefined;
 }
 
 // =============================================================================

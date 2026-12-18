@@ -1,0 +1,5 @@
+# Linux tree (cloud/linux/{hub,user,dummy}-*)
+cloud/linux/*/.keys/
+cloud/linux/*/.build/
+cloud/linux/*/.env
+cloud/linux/*/collected/

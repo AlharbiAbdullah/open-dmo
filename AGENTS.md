@@ -27,7 +27,7 @@
 
 - After code changes (not docs): `npm run check` (full output, no tail). Fix all errors, warnings, and infos before committing. Does not run tests.
 - Never run `npm run build` or `npm test` unless requested by the user.
-- Never run the full vitest suite directly: it includes e2e tests that activate when endpoint/auth env vars are present. For all non-e2e tests, run `./test.sh` from the repo root. Otherwise run specific tests from the package root: `node ../../node_modules/vitest/dist/cli.js --run test/specific.test.ts`.
+- Never run the full vitest suite directly: it includes e2e tests that activate when endpoint/auth env vars are present. For all non-e2e tests, run `./scripts/test.sh` from the repo root. Otherwise run specific tests from the package root: `node ../../node_modules/vitest/dist/cli.js --run test/specific.test.ts`.
 - If you create or modify a test file, run it and iterate on test or implementation until it passes.
 - For `packages/coding-agent/test/suite/`, use `test/suite/harness.ts` + the faux provider. No real provider APIs, keys, or paid tokens.
 - Put issue-specific regressions under `packages/coding-agent/test/suite/regressions/` named `<issue-number>-<short-slug>.test.ts`.
@@ -66,7 +66,7 @@ If rebase conflicts occur:
 
 ## Issues and PRs
 
-See `CONTRIBUTING.md` for the contributor gate (auto-close workflows, `lgtm`/`lgtmi`, quality bar).
+See `CONTRIBUTING.md` for contribution rules and the contributor agreement.
 
 When reviewing PRs:
 
@@ -88,17 +88,17 @@ When closing issues via commit:
 
 - Include `fixes #<number>` or `closes #<number>` in the message so merging auto-closes the issue. For multiple issues, repeat the keyword per issue (`closes #1, closes #2`); a shared keyword (`closes #1, #2`) only closes the first.
 
-## Testing pi Interactive Mode with tmux
+## Testing opendmo Interactive Mode with tmux
 
 Run the TUI in a controlled terminal (from the repo root):
 
 ```bash
-tmux new-session -d -s pi-test -x 80 -y 24
-tmux send-keys -t pi-test "./pi-test.sh" Enter
-sleep 3 && tmux capture-pane -t pi-test -p     # capture after startup
-tmux send-keys -t pi-test "your prompt here" Enter
-tmux send-keys -t pi-test Escape               # special keys (also C-o for ctrl+o, etc.)
-tmux kill-session -t pi-test
+tmux new-session -d -s opendmo-test -x 80 -y 24
+tmux send-keys -t opendmo-test "./scripts/opendmo-test.sh" Enter
+sleep 3 && tmux capture-pane -t opendmo-test -p     # capture after startup
+tmux send-keys -t opendmo-test "your prompt here" Enter
+tmux send-keys -t opendmo-test Escape               # special keys (also C-o for ctrl+o, etc.)
+tmux kill-session -t opendmo-test
 ```
 
 ## Changelog
@@ -114,7 +114,7 @@ Rules:
 
 Attribution:
 
-- Internal (from issues): `Fixed foo bar ([#123](https://github.com/earendil-works/pi-mono/issues/123))`
+- Internal (from issues): `Fixed foo bar ([#123](https://github.com/AlharbiAbdullah/open-dmo/issues/123))`
 - External contributions: `Added feature X ([#456](https://github.com/earendil-works/pi-mono/pull/456) by [@username](https://github.com/username))`
 
 ## Releasing
@@ -123,39 +123,84 @@ Attribution:
 
 1. **Update CHANGELOGs**: ask the user whether they ran the `/cl` prompt on the latest commit on `main`. If not, they must run `/cl` first to audit and update each package's `[Unreleased]` section before releasing.
 
-2. **Local smoke test**: build an unpublished release and smoke test from outside the repo (so it can't resolve workspace files):
+2. **Pre-push gates**: there is no separate local-release build (the old `npm run release:local` was removed). Preparation and publishing are separate: step 3 prepares working-tree diffs only (no commit, tag, or push) and runs `npm run check`; review and merge them through a pull request into protected `main`; step 4 tags and pushes the merged commit to trigger CI `build-binaries`; the install-and-run smoke test happens in step 5 against the actual npm tarball before the irreversible publish. Any check or CI failure is a release blocker unless the user explicitly accepts the risk.
+
+3. **Prepare the release on a branch (working tree only)**:
    ```bash
-   npm run release:local -- --out /tmp/pi-local-release --force
-   cd /tmp
-
-   # Node package install smoke tests
-   /tmp/pi-local-release/node/pi --help
-   /tmp/pi-local-release/node/pi --version
-   /tmp/pi-local-release/node/pi --list-models
-   /tmp/pi-local-release/node/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/node/pi
-
-   # Bun binary smoke tests
-   /tmp/pi-local-release/bun/pi --help
-   /tmp/pi-local-release/bun/pi --version
-   /tmp/pi-local-release/bun/pi --list-models
-   /tmp/pi-local-release/bun/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/bun/pi
+   git switch -c release/v<version>
+   npm_config_min_release_age=0 npm run release:patch    # fixes + additions
+   npm_config_min_release_age=0 npm run release:minor    # breaking changes
    ```
-   Verify both Node and Bun startup, model/account listing, interactive startup, and at least one real prompt with the intended default provider. The bare commands `/tmp/pi-local-release/node/pi` and `/tmp/pi-local-release/bun/pi` start interactive mode; run each in tmux, submit a prompt, and wait for the model reply before considering the interactive smoke test passed. Failures are release blockers unless the user explicitly accepts the risk.
+   Use `npm_config_min_release_age=0` only for the release prep command. The repo's normal npm age gate can otherwise block the release lockfile refresh when the current workspace package version was published recently.
 
-3. **Run the release script**:
+   The script bumps all package versions, updates changelogs, regenerates release artifacts, runs `npm run check`, and stops with uncommitted changes in the working tree. Review `git status`, `git diff`, `package-lock.json`, and `packages/coding-agent/npm-shrinkwrap.json`, then commit explicitly (`PI_ALLOW_LOCKFILE_CHANGE=1 git commit -m "Release v<version>"`) and open a PR into `main`.
+
+4. **Tag the merged release commit to trigger CI**: after the release PR is reviewed and merged into `main`, resolve the PR's exact `mergeCommit` SHA (never tag `origin/main` blindly), verify the version and checks on that SHA, then tag and push it explicitly:
    ```bash
-   PI_ALLOW_LOCKFILE_CHANGE=1 npm_config_min_release_age=0 npm run release:patch    # fixes + additions
-   PI_ALLOW_LOCKFILE_CHANGE=1 npm_config_min_release_age=0 npm run release:minor    # breaking changes
+   MERGED_SHA="$(gh pr view <pr-number> -R AlharbiAbdullah/open-dmo --json mergeCommit --jq .mergeCommit.oid)"
+   git fetch origin "$MERGED_SHA"
+   git show "${MERGED_SHA}:packages/coding-agent/package.json" | grep '"version"'
+   git tag v<version> "$MERGED_SHA"
+   git push origin v<version>
    ```
-   Use `npm_config_min_release_age=0` only for the release command. The repo's normal npm age gate can otherwise block the release lockfile refresh when the current workspace package version was published recently. Review any lockfile or shrinkwrap diffs the release creates before push.
+   Pushing `v<version>` triggers `.github/workflows/build-binaries.yml`, which builds the Linux payload and publishes it as a GitHub Release backing office-internal payload servers. This workflow does NOT publish to npm; there is no `publish-npm` job. Open a separate follow-up PR prepared with `npm run release:next-cycle` to restore fresh `## [Unreleased]` sections.
 
-   The release script bumps all package versions, updates changelogs, regenerates release artifacts, runs `npm run check`, commits `Release vX.Y.Z`, tags `vX.Y.Z`, adds fresh `## [Unreleased]` changelog sections, commits `Add [Unreleased] section for next cycle`, then pushes `main` and the tag. Do not rerun the release script after a tag was pushed.
+5. **Build, smoke test, and publish the npm packages (manual, local, TTY)**: CI does not touch npm. Build the two tarballs from the exact payload CI published in step 4 (so the npm binary is bit-identical to the GitHub Release binary), smoke test them, then publish. `build-npm-packages.mjs` stamps the version from `packages/coding-agent/binaries/linux-x64/package.json`, so the payload MUST be this release's payload or you will silently pack the wrong (stale) version:
+   ```bash
+   # a. Pull the CI-built payload for this version and verify its checksum
+   TMP="$(mktemp -d)"
+   gh release download v<version> -R AlharbiAbdullah/open-dmo \
+     -p opendmo-linux-x64.tar.gz -p SHA256SUMS --clobber --dir "$TMP"
+   ( cd "$TMP" && sha256sum -c <(grep opendmo-linux-x64.tar.gz SHA256SUMS) )
 
-4. **CI publishes npm packages**: pushing the `vX.Y.Z` tag triggers `.github/workflows/build-binaries.yml`. The `publish-npm` job uses npm trusted publishing through GitHub Actions OIDC with environment `npm-publish`; no local `npm publish`, `npm whoami`, OTP, or WebAuthn flow is required.
+   # b. Unpack into the payload dir (tarball is rooted at opendmo/; binaries/ is gitignored)
+   rm -rf packages/coding-agent/binaries/linux-x64
+   mkdir -p packages/coding-agent/binaries/linux-x64
+   tar xzf "$TMP/opendmo-linux-x64.tar.gz" \
+     -C packages/coding-agent/binaries/linux-x64 --strip-components=1
 
-5. **If CI publish fails**: inspect the failed `publish-npm` job. The publish helper is idempotent and skips package versions already present on npm, so rerun the tag workflow after fixing CI or transient npm issues. Do not rerun `npm run release:patch` or `npm run release:minor` for the same version.
+   # c. Pack the two npm tarballs
+   node scripts/build-npm-packages.mjs
+
+   # d. Smoke test: install both into a throwaway dir inside an isolated scratch HOME so
+   #    startup migrations and provider rendering never touch the caller's live ~/.open-dmo or ~/.pi
+   NPMDIR="$PWD/packages/coding-agent/binaries/npm"
+   SMOKE_HOME="$(mktemp -d)"
+   mkdir -p \
+     "$SMOKE_HOME/.config" "$SMOKE_HOME/.local/share" "$SMOKE_HOME/.local/state" "$SMOKE_HOME/.cache" \
+     "$SMOKE_HOME/.open-dmo/agent/sessions" "$SMOKE_HOME/.pi/agent/sessions" "$SMOKE_HOME/.npm"
+   ( cd "$SMOKE_HOME" && env \
+     HOME="$SMOKE_HOME" \
+     USERPROFILE="$SMOKE_HOME" \
+     XDG_CONFIG_HOME="$SMOKE_HOME/.config" \
+     XDG_DATA_HOME="$SMOKE_HOME/.local/share" \
+     XDG_STATE_HOME="$SMOKE_HOME/.local/state" \
+     XDG_CACHE_HOME="$SMOKE_HOME/.cache" \
+     OPENDMO_CODING_AGENT_DIR="$SMOKE_HOME/.open-dmo/agent" \
+     OPENDMO_CODING_AGENT_SESSION_DIR="$SMOKE_HOME/.open-dmo/agent/sessions" \
+     PI_CODING_AGENT_DIR="$SMOKE_HOME/.pi/agent" \
+     PI_CODING_AGENT_SESSION_DIR="$SMOKE_HOME/.pi/agent/sessions" \
+     npm_config_cache="$SMOKE_HOME/.npm" \
+     bash -euo pipefail -c '
+       mkdir -p install && cd install
+       npm init -y >/dev/null
+       npm install "$1" "$2" --ignore-scripts
+       ./node_modules/.bin/opendmo --version
+       ./node_modules/.bin/opendmo --list-models | head
+     ' _ "$NPMDIR/opendmo-linux-x64-<version>.tgz" "$NPMDIR/opendmo-<version>.tgz" )
+   # bare `opendmo` starts the TUI; run it in tmux with the same isolated HOME/XDG/agent env to confirm a clean boot
+   rm -rf "$SMOKE_HOME"
+
+   # e. Publish platform package FIRST, launcher SECOND (its optionalDependency must resolve)
+   npm publish "$NPMDIR/opendmo-linux-x64-<version>.tgz" --access public
+   npm publish "$NPMDIR/opendmo-<version>.tgz" --access public
+   ```
+   Publish needs a machine logged in to npm (`npm whoami` resolves) and an interactive terminal (passkey/OTP); it cannot run headless. npm rejects a version already on the registry, so if one package published and the other failed, republish only the missing one. After both are live, purge the jsdelivr CDN so `install.sh` and the `curl | bash` one-liner resolve the new version:
+   ```bash
+   curl -s https://purge.jsdelivr.net/npm/opendmo/install.sh
+   curl -s https://purge.jsdelivr.net/npm/opendmo
+   ```
+   Alternative when you cannot download the CI payload: `./scripts/build-binaries.sh --platform linux-x64` rebuilds it locally (needs bun on PATH; fetches fd/rg from GitHub), but the binary will not be bit-identical to the Release payload.
 
 ## User Override
 

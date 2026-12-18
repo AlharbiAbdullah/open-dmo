@@ -1,0 +1,17 @@
+# FILL-ME (or let `opendmo hub create` fill it): the office LLM — ONE config
+# for every employee, synced like all office content. Edit here on the hub,
+# commit; employees pick it up on their next sync or session start.
+#
+# api_key: a literal key, or env://VAR resolved from each machine's
+# environment at call time (recommended — the key itself never lands in a
+# file). Personal BYOK: an llm block in ~/.open-dmo/config.yaml overrides
+# this file (a personal endpoint must bring its own key; a model-only
+# override rides the office endpoint).
+#
+# While this file is all comments, machines fall back to the llm block in
+# the office-join.yaml they joined with.
+#
+# llm:
+#   endpoint: https://openrouter.ai/api/v1
+#   model: deepseek/deepseek-v4-pro
+#   api_key: env://OPENROUTER_API_KEY

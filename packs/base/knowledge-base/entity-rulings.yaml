@@ -1,0 +1,16 @@
+# Per-entity rulings on cross-framework conflicts. The loader merges these
+# OVER the baseline cross-map — a ruling wins. Authored by the CDO/DMO
+# Manager; every ruling is auditable (who, when, why).
+# Empty and ready for the entity to populate.
+rulings: []
+# Example:
+# rulings:
+#   - on: OPEN-DMO-GOV-004.1
+#     ruling: >
+#       We adopt 5 classification levels (Top Secret / Secret / Restricted /
+#       Internal / Public), aligning to NCA over NDMO's 4 levels.
+#     rationale: >
+#       The stricter scheme covers both frameworks.
+#       NDMO reporting collapses Top Secret and Secret into "Secret".
+#     decided_by: cdo
+#     decided_at: 2026-05-15

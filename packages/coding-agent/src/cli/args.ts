@@ -4,7 +4,16 @@
 
 import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
 import chalk from "chalk";
-import { APP_NAME, CONFIG_DIR_NAME, ENV_AGENT_DIR, ENV_SESSION_DIR } from "../config.ts";
+import {
+	APP_NAME,
+	CONFIG_DIR_NAME,
+	ENV_AGENT_DIR,
+	ENV_OFFLINE,
+	ENV_SESSION_DIR,
+	ENV_SHARE_VIEWER_URL,
+	ENV_TELEMETRY,
+	IS_WHITE_LABEL,
+} from "../config.ts";
 import type { ExtensionFlag } from "../core/extensions/types.ts";
 
 export type Mode = "text" | "json" | "rpc";
@@ -220,19 +229,43 @@ export function printHelp(extensionFlags?: ExtensionFlag[]): void {
 					})
 					.join("\n")}\n`
 			: "";
-	console.log(`${chalk.bold(APP_NAME)} - AI coding assistant with read, bash, edit, write tools
+	console.log(`${chalk.bold(APP_NAME)} - an aware AI DMO office, in your terminal
 
 ${chalk.bold("Usage:")}
   ${APP_NAME} [options] [@files...] [messages...]
 
 ${chalk.bold("Commands:")}
-  ${APP_NAME} install <source> [-l]     Install extension source and add to settings
-  ${APP_NAME} remove <source> [-l]      Remove extension source from settings
-  ${APP_NAME} uninstall <source> [-l]   Alias for remove
-  ${APP_NAME} update [source|self|pi]   Update pi (use --all for pi and extensions)
-  ${APP_NAME} list                      List installed extensions from settings
-  ${APP_NAME} config                    Open TUI to enable/disable package resources
-  ${APP_NAME} <command> --help          Show help for install/remove/uninstall/update/list
+  ${APP_NAME}                                Launch the TUI (your paired agent, the Board, /ask and /act)
+
+${chalk.bold("App")} (the office on your desktop):
+  ${APP_NAME} app                            Open the desktop app (installed with the CLI by the office installer)
+
+${chalk.bold("Hub")} (the office server):
+  ${APP_NAME} hub create [--shared-key]      Office-server setup: seeded office repo + office-join.yaml (prompts when interactive)
+  ${APP_NAME} hub show [<hub-dir>]           Admin status page: entity, join file, office counts, doctor summary (default: ~/opendmo-hub)
+  ${APP_NAME} hub board [<hub-dir>]          Every task in the office, one line each
+  ${APP_NAME} hub employees [<hub-dir>]      The roster: id, name, title, authority, home department, agents
+  ${APP_NAME} hub join-file [<hub-dir>]      Where the join file is and what it carries (key never printed)
+  ${APP_NAME} hub doctor [<dir>]             Validate hub office content (default: ~/opendmo-hub/office)
+  ${APP_NAME} hub update-packs [--yes]       Apply newer bundled pack content to the hub (diff shown; office edits refused)
+
+${chalk.bold("Employee")} (you):
+  ${APP_NAME} employee create [--join <f>]   Join your office (auto-finds ./office-join.yaml; on the hub machine joins over the local path)
+  ${APP_NAME} employee doctor                Check this machine: git, office, hub, LLM, skeletons, content currency
+  ${APP_NAME} employee switch [<agent-id>]   Show or set your paired agent
+  ${APP_NAME} employee agents                List your agents (✔ = active, from me.md)
+  ${APP_NAME} employee ask <agent> "<msg>"   Headless one-shot with a paired agent [--model provider/id]
+  ${APP_NAME} employee sign <deliverable>    Sign the current version of a deliverable
+  ${APP_NAME} employee log <action>          Append an activity entry [--subject --tags --downstream --priority]
+
+${chalk.bold("Office")} (the shared layer):
+  ${APP_NAME} office show                    Office structure (departments, employees, agents)
+  ${APP_NAME} office sync [--shared]         Commit your work, pull the office's, push (--shared: manager edits)
+
+${chalk.bold("Board & tasks")} (the work):
+  ${APP_NAME} board show [--filter <view>]   The office Board (mine, upstream, downstream, blocked, approvals)
+  ${APP_NAME} board pending                  Everything awaiting your action
+  ${APP_NAME} task <add|list|move|handoff>   Human task surface (agents use tasks.* tools)
 
 ${chalk.bold("Options:")}
   --provider <name>              Provider name (default: google)
@@ -273,7 +306,7 @@ ${chalk.bold("Options:")}
   --verbose                      Force verbose startup (overrides quietStartup setting)
   --approve, -a                  Trust project-local files for this run
   --no-approve, -na              Ignore project-local files for this run
-  --offline                      Disable startup network operations (same as PI_OFFLINE=1)
+  --offline                      Disable startup network operations (same as ${ENV_OFFLINE}=1)
   --help, -h                     Show this help
   --version, -v                  Show version number
 
@@ -373,10 +406,14 @@ ${chalk.bold("Environment Variables:")}
   AWS_REGION                       - AWS region for Amazon Bedrock (e.g., us-east-1)
   ${ENV_AGENT_DIR.padEnd(32)} - Config directory (default: ~/${CONFIG_DIR_NAME}/agent)
   ${ENV_SESSION_DIR.padEnd(32)} - Session storage directory (overridden by --session-dir)
-  PI_PACKAGE_DIR                   - Override package directory (for Nix/Guix store paths)
-  PI_OFFLINE                       - Disable startup network operations when set to 1/true/yes
-  PI_TELEMETRY                     - Override install telemetry when set to 1/true/yes or 0/false/no
-  PI_SHARE_VIEWER_URL              - Base URL for /share command (default: https://pi.dev/session/)
+  OPENDMO_PACKAGE_DIR              - Override package directory (for Nix/Guix store paths)
+  ${ENV_OFFLINE.padEnd(32)} - Disable startup network operations when set to 1/true/yes${
+		IS_WHITE_LABEL
+			? ""
+			: `
+  ${ENV_TELEMETRY.padEnd(32)} - Override install telemetry when set to 1/true/yes or 0/false/no`
+  }
+  ${ENV_SHARE_VIEWER_URL.padEnd(32)} - Base URL for /share command${IS_WHITE_LABEL ? " (default: none, gist URL only)" : " (default: https://pi.dev/session/)"}
 
 ${chalk.bold("Built-in Tool Names:")}
   read   - Read file contents

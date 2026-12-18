@@ -1,0 +1,18 @@
+# Department roster — one row per person whose HOME is this department.
+# The org chart lives on the humans: authority manager|lead|member,
+# reports_to = employee ids (a lead and/or the manager). [] at the top.
+employees:
+  - id: sara
+    name: Sara Alharbi
+    title: Chief Data Officer
+    email: sara.alharbi@dmo.gov.sa
+    authority: manager
+    reports_to: []
+    status: active
+  - id: salem
+    name: Salem Alqahtani
+    title: DMO Manager
+    email: salem.alqahtani@dmo.gov.sa
+    authority: lead
+    reports_to: [sara]
+    status: active

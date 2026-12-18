@@ -1,0 +1,23 @@
+# Office policy — entity-wide floors and gates the kernel enforces.
+#
+# Authority: whoever can push this file to the hub is its signer (git
+# authority: hub push access + commit authorship are the record).
+# Policy only restricts: it can never grant beyond kernel defaults, and
+# destructive confirmation can never be configured away, by anyone.
+#
+# SKELETON (FILL-ME): review with the CDO, set what the office enforces,
+# then delete this line. Everything left commented = kernel defaults
+# (no ceiling, no floor, nothing disabled).
+#
+# tier_ceiling:            # the LOOSEST autonomy allowed, per capability or "*"
+#   "*": balanced          # nobody runs autonomous, office-wide
+#   data-governance-manager: guarded   # governance agents always ask
+#
+# tier_floor:              # raises the DEFAULT tier (a stricter personal
+#   "*": guarded           # config.yaml choice still wins)
+#
+# disabled_tools:          # tool names blocked entity-wide, any mode
+#   - tasks.update
+#
+# destructive_actions:     # tools that must always confirm, added to the
+#   - activity.append      # agents' own destructive lists

@@ -1,0 +1,10 @@
+task_overlays:
+  - blocked
+  - needs-approval
+  - overdue
+  - escalated
+  - waiting-for-input
+agent_statuses:
+  - available
+  - out-of-office
+  - unavailable

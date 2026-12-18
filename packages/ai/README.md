@@ -1561,4 +1561,4 @@ Add an entry to `packages/ai/CHANGELOG.md` under `## [Unreleased]`:
 
 ## License
 
-MIT
+AGPL-3.0-only ([LICENSE](../../LICENSE)). Built on [pi](https://github.com/badlogic/pi-mono) by Mario Zechner, MIT ([notice](../../THIRD-PARTY-NOTICES.md)).

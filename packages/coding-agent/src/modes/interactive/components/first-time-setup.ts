@@ -26,7 +26,8 @@ const ANALYTICS_OPTIONS: Array<{ value: boolean; label: string }> = [
 	{ value: false, label: "Don't share" },
 ];
 
-const SETUP_LOGO_LINES = ["██████", "██  ██", "████  ██", "██    ██"];
+/** The brandmark in half-blocks: solid bowl, open stem, one baseline. */
+const SETUP_LOGO_LINES = ["    ▐▌", "▗██▖▐▌", "▝██▘▐▌"];
 
 /** First-time setup dialog: theme choice and analytics opt-in. */
 export class FirstTimeSetupComponent extends Container {

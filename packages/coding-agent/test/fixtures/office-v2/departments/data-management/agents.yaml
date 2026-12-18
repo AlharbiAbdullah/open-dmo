@@ -1,0 +1,16 @@
+agents:
+  - id: abdullah.data-management.data-management-manager
+    employee_id: abdullah
+    capability_id: data-management-manager
+    capacity: 5
+    status: available
+  - id: nora.data-management.senior-data-engineer
+    employee_id: nora
+    capability_id: senior-data-engineer
+    capacity: 4
+    status: available
+  - id: faisal.data-management.data-engineer
+    employee_id: faisal
+    capability_id: data-engineer
+    capacity: 2
+    status: available

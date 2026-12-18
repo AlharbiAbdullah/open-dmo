@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4126"
+    name: Aisha Al-Zahrani
+    title: Data Sharing Manager
+    email: aisha.alzahrani@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4127"
+    name: Ibrahim Al-Mutairi
+    title: Data Sharing Agreement / Request Specialist
+    email: ibrahim.almutairi@dmo.gov.sa
+    authority: member
+    reports_to: ["4172"]
+    status: active
+  - id: "4128"
+    name: Norah Al-Juhani
+    title: API / Interoperability Specialist
+    email: norah.aljuhani@dmo.gov.sa
+    authority: member
+    reports_to: ["4172"]
+    status: active
+  - id: "4172"
+    name: Afnan Al-Rajhi
+    title: Data Sharing Lead
+    email: afnan.alrajhi@dmo.gov.sa
+    authority: lead
+    reports_to: ["4126"]
+    status: active
+  - id: "4173"
+    name: Marwan Al-Tuwaijri
+    title: Senior Data Sharing Agreement Specialist
+    email: marwan.altuwaijri@dmo.gov.sa
+    authority: member
+    reports_to: ["4172"]
+    status: active
+  - id: "4174"
+    name: Bushra Al-Qasim
+    title: Junior Data Sharing Analyst
+    email: bushra.alqasim@dmo.gov.sa
+    authority: member
+    reports_to: ["4173"]
+    status: active
+  - id: "4175"
+    name: Suhail Al-Zamil
+    title: Junior API Integration Analyst
+    email: suhail.alzamil@dmo.gov.sa
+    authority: member
+    reports_to: ["4173"]
+    status: active

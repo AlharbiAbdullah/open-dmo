@@ -1,0 +1,9 @@
+# Department roster — one row per person whose HOME is this department.
+employees:
+  - id: maha
+    name: Maha Alotaibi
+    title: Data Governance Manager
+    email: maha.alotaibi@dmo.gov.sa
+    authority: manager
+    reports_to: [salem]
+    status: active

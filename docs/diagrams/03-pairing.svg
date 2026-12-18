@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .nP   { font-size: 13px; font-weight: 700; fill: #faf9f6; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .dP   { font-size: 12px; fill: #cfccc2; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .term { font-size: 12px; fill: #e8e5dc; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="740" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 03 · PAIRING</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">One person, several hats</text>
+  <text x="48" y="150" class="sub">A pairing is a row in agents.yaml. /switch picks the active one. You lead; your agent helps when asked.</text>
+
+  <!-- the human -->
+  <rect x="48" y="196" width="320" height="216" rx="12" class="card"/>
+  <rect x="48" y="196" width="4" height="216" rx="2" fill="#2563eb"/>
+  <text x="66" y="226" class="n">Shatha Al-Anazi · 4132</text>
+  <text x="66" y="246" class="mut">BI / Analytics Manager</text>
+  <line x1="66" y1="264" x2="350" y2="264" class="hl"/>
+  <text x="66" y="288" class="code">~/.open-dmo/me.md</text>
+  <text x="66" y="312" class="d">employee_id: "4132"</text>
+  <text x="66" y="332" class="d">active_agent: 2100-ANYL-4132</text>
+  <text x="66" y="352" class="d">language: English</text>
+  <text x="66" y="386" class="blT">personal — never leaves her laptop</text>
+
+  <!-- pairing arrows -->
+  <line x1="368" y1="252" x2="428" y2="252" class="ar" marker-end="url(#a)"/>
+  <line x1="368" y1="356" x2="428" y2="356" class="ar" marker-end="url(#a)"/>
+
+  <!-- agent rows -->
+  <rect x="432" y="208" width="424" height="88" rx="12" class="card"/>
+  <rect x="432" y="208" width="4" height="88" rx="2" fill="#189a52"/>
+  <text x="452" y="236" class="n">2100-ANYL-4132</text>
+  <rect x="726" y="220" width="112" height="24" rx="12" fill="#e9f6ee"/>
+  <text x="782" y="237" text-anchor="middle" class="grT">ACTIVE ✔</text>
+  <text x="452" y="258" class="code">bi-analytics-manager</text>
+  <text x="452" y="278" class="mut">in bi-analytics-data-value</text>
+
+  <rect x="432" y="312" width="424" height="88" rx="12" fill="none" stroke="#b9b4a5" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="452" y="340" class="n" opacity="0.55">another row, another department</text>
+  <text x="452" y="362" class="d" opacity="0.55">same person, different hat —</text>
+  <text x="452" y="380" class="d" opacity="0.55">a person can hold several agents</text>
+
+  <!-- house rules -->
+  <rect x="880" y="196" width="272" height="216" rx="12" fill="#1c1a16"/>
+  <text x="900" y="226" class="nP">house rules</text>
+  <text x="900" y="256" class="dP">you talk only to YOUR</text>
+  <text x="900" y="274" class="dP">paired agent</text>
+  <text x="900" y="302" class="dP">no agent impersonates a</text>
+  <text x="900" y="320" class="dP">colleague or a department</text>
+  <text x="900" y="348" class="dP">every act is signed with</text>
+  <text x="900" y="366" class="dP">your name + the tier in force</text>
+
+  <!-- switch terminal -->
+  <rect x="48" y="452" width="808" height="150" rx="12" fill="#23211c"/>
+  <circle cx="72" cy="476" r="5" fill="#55524a"/>
+  <circle cx="90" cy="476" r="5" fill="#55524a"/>
+  <circle cx="108" cy="476" r="5" fill="#55524a"/>
+  <text x="72" y="512" class="term">&gt; /switch</text>
+  <text x="72" y="534" class="term" opacity="0.75">Your agents (✔ = active):</text>
+  <text x="72" y="556" class="term" opacity="0.75">  ✔ 2100-ANYL-4132   bi-analytics-manager        in bi-analytics-data-value</text>
+  <text x="72" y="578" class="term" opacity="0.75">    …                one row per pairing, office-wide</text>
+
+  <rect x="880" y="452" width="272" height="150" rx="12" class="card"/>
+  <text x="900" y="482" class="n">computed, not configured</text>
+  <text x="900" y="510" class="d">your agent list is derived from</text>
+  <text x="900" y="528" class="code">departments/*/agents.yaml</text>
+  <text x="900" y="556" class="d">the switch persists to me.md;</text>
+  <text x="900" y="574" class="d">the office files never change</text>
+
+  <!-- footer -->
+  <line x1="48" y1="644" x2="1152" y2="644" class="hl"/>
+  <g transform="translate(28,628) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="676" text-anchor="end" class="cap">the solid bowl and the open stem: the human is filled in, the agent is an outline beside them</text>
+</svg>

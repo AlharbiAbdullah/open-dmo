@@ -1,0 +1,14 @@
+# What this department owns; each asset has ONE owner (an employee id).
+assets:
+  - id: data-sharing-request
+    name: Data Sharing Request workflow
+    type: workflow
+    owner: omar
+  - id: collection-plan
+    name: Collection Plan workflow
+    type: workflow
+    owner: omar
+  - id: source-intake
+    name: Source Intake workflow
+    type: workflow
+    owner: omar

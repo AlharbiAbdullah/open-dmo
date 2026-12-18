@@ -1,0 +1,12 @@
+# Supporting-department contacts — Alpha Digital Authority.
+contacts:
+  - department: Information Technology
+    role: Infrastructure Lead
+    name: Fahad Alotaibi
+    email: f.alotaibi@alpha.gov.sa
+    ask_about: network segmentation, servers, environments
+  - department: Legal Affairs
+    role: Data Protection Officer
+    name: Noura Alqahtani
+    email: n.alqahtani@alpha.gov.sa
+    ask_about: PDPL interpretations, data sharing agreements

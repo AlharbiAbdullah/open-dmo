@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .viT  { font-size: 11px; font-weight: 700; fill: #6d28d9; }
+    .rdT  { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="740" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 06 · THE LOOP</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">The loop runs only when you prompt</text>
+  <text x="48" y="150" class="sub">Everything loads at prompt time. Between prompts, open-dmo is just files on disk.</text>
+
+  <!-- step 1: prompt -->
+  <text x="48" y="204" class="step">01 · YOU PROMPT</text>
+  <rect x="48" y="216" width="200" height="150" rx="12" class="card"/>
+  <rect x="48" y="216" width="4" height="150" rx="2" fill="#2563eb"/>
+  <text x="66" y="244" class="n">the human</text>
+  <text x="66" y="268" class="d">types in the TUI,</text>
+  <text x="66" y="288" class="d">or one-shot:</text>
+  <text x="66" y="312" class="code">opendmo</text>
+  <text x="66" y="330" class="code">employee ask …</text>
+
+  <line x1="248" y1="290" x2="292" y2="290" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 2: context -->
+  <text x="296" y="204" class="step">02 · CONTEXT ASSEMBLED</text>
+  <rect x="296" y="216" width="264" height="150" rx="12" class="card"/>
+  <rect x="296" y="216" width="4" height="150" rx="2" fill="#189a52"/>
+  <text x="314" y="244" class="n">loaded fresh, now</text>
+  <text x="314" y="268" class="code">me.md + the pairing</text>
+  <text x="314" y="288" class="code">capability + expertise</text>
+  <text x="314" y="308" class="code">office + your board slice</text>
+  <text x="314" y="328" class="code">activity, filtered to you</text>
+  <text x="314" y="352" class="grT">nothing cached, nothing stale</text>
+
+  <line x1="560" y1="290" x2="604" y2="290" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 3: llm -->
+  <text x="608" y="204" class="step">03 · THE MODEL</text>
+  <rect x="608" y="216" width="188" height="150" rx="12" class="card"/>
+  <rect x="608" y="216" width="4" height="150" rx="2" fill="#7c3aed"/>
+  <text x="626" y="244" class="n">local LLM</text>
+  <text x="626" y="268" class="d">vLLM or Ollama,</text>
+  <text x="626" y="288" class="d">inside the entity</text>
+  <text x="626" y="316" class="viT">drafts, reasons,</text>
+  <text x="626" y="332" class="viT">requests tools</text>
+
+  <line x1="796" y1="264" x2="840" y2="264" class="ar" marker-end="url(#a)"/>
+  <line x1="840" y1="316" x2="796" y2="316" class="ar" marker-end="url(#a)"/>
+  <text x="818" y="248" text-anchor="middle" class="mut">call</text>
+  <text x="818" y="336" text-anchor="middle" class="mut">result</text>
+
+  <!-- step 4: tools -->
+  <text x="844" y="204" class="step">04 · SANDBOXED TOOLS</text>
+  <rect x="844" y="216" width="308" height="150" rx="12" class="card"/>
+  <rect x="844" y="216" width="4" height="150" rx="2" fill="#189a52"/>
+  <text x="862" y="244" class="code">filesystem.read/write/list</text>
+  <text x="862" y="264" class="code">knowledge-base.lookup</text>
+  <text x="862" y="284" class="code">activity.read/append</text>
+  <text x="862" y="304" class="code">tasks.create/update</text>
+  <text x="862" y="330" class="d">writes confined to output/,</text>
+  <text x="862" y="348" class="d">activity/, scratch/</text>
+
+  <!-- loop annotation -->
+  <path d="M 998 366 C 998 420, 702 420, 702 370" class="ar" marker-end="url(#a)"/>
+  <text x="850" y="416" text-anchor="middle" class="mut">loop until the work is done</text>
+
+  <!-- bottom row -->
+  <rect x="48" y="470" width="540" height="130" rx="12" class="card"/>
+  <rect x="48" y="470" width="4" height="130" rx="2" fill="#d97706"/>
+  <text x="66" y="498" class="n">the gate, in /act</text>
+  <text x="66" y="524" class="d">every write passes the tier gate: Guarded asks each time,</text>
+  <text x="66" y="544" class="d">Balanced once per action-type, Autonomous once per session.</text>
+  <text x="66" y="572" class="rdT">destructive actions always confirm, whatever the tier</text>
+
+  <rect x="612" y="470" width="540" height="130" rx="12" class="card"/>
+  <rect x="612" y="470" width="4" height="130" rx="2" fill="#2563eb"/>
+  <text x="630" y="498" class="n">05 · the reply lands, the trail is written</text>
+  <text x="630" y="524" class="d">the draft, the answer, or the moved task comes back to you;</text>
+  <text x="630" y="544" class="code">activity.append records actor, human approver, tier</text>
+  <text x="630" y="572" class="blT">then the loop stops — no daemon stays behind</text>
+
+  <!-- footer -->
+  <line x1="48" y1="644" x2="1152" y2="644" class="hl"/>
+  <g transform="translate(28,628) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="676" text-anchor="end" class="cap">aware when prompted, never autonomous — the loop exists only between your prompt and its answer</text>
+</svg>

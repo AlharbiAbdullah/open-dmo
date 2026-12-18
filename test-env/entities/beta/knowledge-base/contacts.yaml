@@ -1,0 +1,7 @@
+# Supporting-department contacts — Beta Municipality.
+contacts:
+  - department: Information Technology
+    role: IT Manager
+    name: Salem Alharbi
+    email: s.alharbi@beta.gov.sa
+    ask_about: all systems, access, integrations

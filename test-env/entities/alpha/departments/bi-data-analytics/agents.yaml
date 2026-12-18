@@ -1,0 +1,17 @@
+# Agents = a pure work assignment (person × capability); the folder IS the department.
+agents:
+  - id: nora.bi-data-analytics.bi-analytics-manager
+    employee_id: nora
+    capability_id: bi-analytics-manager
+    capacity: 5
+    status: available
+  - id: abdullah.bi-data-analytics.dashboard-reporting-developer
+    employee_id: abdullah
+    capability_id: dashboard-reporting-developer
+    capacity: 2
+    status: available
+  - id: faisal.bi-data-analytics.dashboard-reporting-developer
+    employee_id: faisal
+    capability_id: dashboard-reporting-developer
+    capacity: 2
+    status: available

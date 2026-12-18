@@ -1,0 +1,14 @@
+@layer ui {
+	.kbd {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		line-height: 1;
+		color: var(--ink-soft);
+		background: var(--surface-raised);
+		border: 1px solid var(--hairline);
+		border-block-end-color: var(--hairline-strong);
+		border-radius: var(--radius-sm);
+		padding: 3px 5px;
+		display: inline-block;
+	}
+}

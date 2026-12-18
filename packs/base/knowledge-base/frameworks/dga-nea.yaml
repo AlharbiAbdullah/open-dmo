@@ -1,0 +1,5 @@
+# dga-nea — SKELETAL seed file.
+# status: incomplete — content arrives with the owning agent per the roadmap.
+framework:
+  id: DGA-NEA
+  status: incomplete

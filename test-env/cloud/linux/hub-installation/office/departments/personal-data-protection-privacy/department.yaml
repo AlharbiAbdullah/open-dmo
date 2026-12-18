@@ -1,0 +1,8 @@
+# A department = one folder under departments/. The folder name MUST equal
+# the id below. To add a department, copy a folder and edit these fields
+# plus its employees.yaml, agents.yaml, and assets.yaml. wip_limit is the
+# Board's work-in-progress pressure line — displayed, never enforced.
+id: personal-data-protection-privacy
+name: Personal Data Protection / Privacy
+purpose: 'Protect personal data: PDPL compliance, impact assessments, subject rights.'
+wip_limit: 7

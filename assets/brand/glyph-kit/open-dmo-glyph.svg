@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <title>Open-DMO compact terminal glyph</title>
+  <desc>One-cell monochrome approximation of the Open-DMO circle, outlined column, and falling rays.</desc>
+  <g fill="currentColor">
+    <circle cx="205" cy="635" r="170"/>
+    <path fill-rule="evenodd" d="
+      M 365 190 H 530 V 805 H 365 Z
+      M 420 245 V 750 H 475 V 245 Z
+    "/>
+    <polygon points="548.85,762.04 623.85,252.04 596.15,247.96 521.15,757.96"/><polygon points="556.43,768.64 701.43,313.64 678.57,306.36 533.57,761.36"/><polygon points="563.78,774.79 773.78,389.79 756.22,380.21 546.22,765.21"/><polygon points="570.99,780.30 840.99,475.30 829.01,464.70 559.01,769.70"/><polygon points="578.35,784.98 898.35,569.98 891.65,560.02 571.65,775.02"/><polygon points="586.51,789.24 936.51,664.24 933.49,655.76 583.49,780.76"/>
+  </g>
+</svg>

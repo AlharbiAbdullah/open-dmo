@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .term { font-size: 12px; fill: #e8e5dc; }
+    .tmut { font-size: 12px; fill: #98948a; }
+    .tok  { font-size: 12px; fill: #7fd6a4; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="800" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 07 · ZERO TO OFFICE</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">From zero to a working office</text>
+  <text x="48" y="150" class="sub">One server, every employee, then work. No sudo, no admin rights, no cloud account anywhere.</text>
+
+  <!-- step 1 -->
+  <text x="48" y="204" class="step">STEP 1 · THE OFFICE SERVER</text>
+  <rect x="48" y="216" width="336" height="440" rx="14" class="card"/>
+  <rect x="48" y="216" width="5" height="440" rx="2.5" fill="#d97706"/>
+  <text x="70" y="246" class="n">any Linux box the office</text>
+  <text x="70" y="264" class="n">reaches over ssh</text>
+
+  <rect x="70" y="284" width="292" height="176" rx="10" fill="#23211c"/>
+  <text x="88" y="312" class="term">$ curl -fsSL https://cdn.</text>
+  <text x="88" y="330" class="term">  jsdelivr.net/npm/opendmo/</text>
+  <text x="88" y="348" class="term">  install.sh | bash</text>
+  <text x="88" y="378" class="term">$ opendmo hub create \</text>
+  <text x="88" y="396" class="term">  --entity "Your DMO" \</text>
+  <text x="88" y="414" class="term">  --endpoint http://llm…/v1 \</text>
+  <text x="88" y="432" class="term">  --model deepseek-v4-pro:cloud</text>
+
+  <text x="70" y="492" class="d">creates the seeded hub (packs),</text>
+  <text x="70" y="512" class="d">the office key, and</text>
+  <text x="70" y="532" class="d" font-weight="700">office-join.yaml</text>
+  <text x="70" y="564" class="amT">send office-join.yaml</text>
+  <text x="70" y="580" class="amT">to every employee</text>
+  <text x="70" y="620" class="mut">verify: opendmo hub doctor</text>
+
+  <line x1="384" y1="436" x2="428" y2="436" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 2 -->
+  <text x="432" y="204" class="step">STEP 2 · EVERY EMPLOYEE</text>
+  <rect x="432" y="216" width="336" height="440" rx="14" class="card"/>
+  <rect x="432" y="216" width="5" height="440" rx="2.5" fill="#2563eb"/>
+  <text x="454" y="246" class="n">their own machine,</text>
+  <text x="454" y="264" class="n">Linux or Windows</text>
+
+  <rect x="454" y="284" width="292" height="140" rx="10" fill="#23211c"/>
+  <text x="472" y="312" class="term">$ npm i -g opendmo</text>
+  <text x="472" y="342" class="term">$ opendmo employee create</text>
+  <text x="472" y="362" class="tmut">  finds office-join.yaml,</text>
+  <text x="472" y="380" class="tmut">  asks name + employee id</text>
+
+  <rect x="454" y="444" width="292" height="124" rx="10" fill="#23211c"/>
+  <text x="472" y="472" class="term">$ opendmo employee doctor</text>
+  <text x="472" y="498" class="tok">  ✔ git     ✔ office</text>
+  <text x="472" y="518" class="tok">  ✔ hub     ✔ llm</text>
+  <text x="472" y="546" class="tmut">  green means go</text>
+
+  <text x="454" y="600" class="blT">the join file answers everything;</text>
+  <text x="454" y="616" class="blT">manual join asks three questions</text>
+
+  <line x1="768" y1="436" x2="812" y2="436" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 3 -->
+  <text x="816" y="204" class="step">STEP 3 · THE WORK</text>
+  <rect x="816" y="216" width="336" height="440" rx="14" class="card"/>
+  <rect x="816" y="216" width="5" height="440" rx="2.5" fill="#189a52"/>
+  <text x="838" y="246" class="n">every day after</text>
+
+  <rect x="838" y="284" width="292" height="196" rx="10" fill="#23211c"/>
+  <text x="856" y="312" class="term">$ opendmo</text>
+  <text x="856" y="332" class="tmut">  the TUI: /board /pending</text>
+  <text x="856" y="350" class="tmut">  /ask /act /handoff /sign</text>
+  <text x="856" y="380" class="term">$ opendmo board show</text>
+  <text x="856" y="400" class="tmut">  the office Board, colored</text>
+  <text x="856" y="430" class="term">$ opendmo office sync</text>
+  <text x="856" y="450" class="tmut">  share yours, pull theirs</text>
+
+  <text x="838" y="512" class="d">your agent reads the Board, the</text>
+  <text x="838" y="532" class="d">activity log, and the knowledge</text>
+  <text x="838" y="552" class="d">base — then helps you move work</text>
+  <text x="838" y="588" class="grT">humans sign everything;</text>
+  <text x="838" y="604" class="grT">agents never start work alone</text>
+
+  <!-- footer -->
+  <line x1="48" y1="704" x2="1152" y2="704" class="hl"/>
+  <g transform="translate(28,688) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="736" text-anchor="end" class="cap">minutes, not months — the install is the only step that needs the internet; the office runs entirely inside</text>
+</svg>

@@ -1,0 +1,106 @@
+/* Light theme overrides + base element styles. Dark is the default (:root in
+   tokens.css). color-scheme follows the APP theme, not the OS: otherwise UA
+   form-control colors (buttontext etc.) go dark-mode white inside our
+   forced-light UI, and vice versa. */
+
+@layer tokens {
+	:root {
+		color-scheme: dark;
+	}
+
+	:root[data-theme="light"] {
+		color-scheme: light;
+	}
+
+	:root[data-theme="light"] {
+		--paper: #fbfbfa;
+		--surface: #ffffff;
+		--surface-raised: #f4f4f2;
+		--surface-overlay: #ececea;
+		--ink: #1a1a19;
+		--ink-soft: #4c4c4a;
+		--ink-faint: #75756f;
+		--hairline: #e3e3e0;
+		--hairline-strong: #cfcfcb;
+
+		/* Olive pair of the brand green — same hue family, AA on paper. */
+		--accent: #5c6b21;
+		--accent-ink: #ffffff;
+		--accent-soft: #eef0dd;
+		--attention: #8a6620;
+		--attention-soft: #f8efdb;
+		--danger: #aa5555;
+		--danger-soft: #f9e9e9;
+
+		--bucket-teal: #5c6b21;
+		--bucket-blue: #547da7;
+		--bucket-red: #aa5555;
+		--bucket-amber: #8a6620;
+		--bucket-neutral: #75756f;
+
+		--paper-doc: #faf9f4;
+		--paper-doc-ink: #1c1a16;
+
+		--shadow-pop: 0 4px 16px rgb(12 12 12 / 10%);
+		--shadow-modal: 0 16px 48px rgb(12 12 12 / 18%);
+		--overlay-scrim: rgb(12 12 12 / 40%);
+	}
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		background: var(--paper);
+		color: var(--ink);
+		font-family: var(--font-sans);
+		font-size: var(--text-md);
+		line-height: var(--leading);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	code,
+	pre {
+		font-family: var(--font-mono);
+	}
+
+	/* Form controls inherit the app ink unless a component says otherwise —
+	   UA buttontext/fieldtext must never leak through the theme. */
+	button,
+	input,
+	select,
+	textarea {
+		color: inherit;
+	}
+
+	a {
+		color: var(--accent);
+	}
+
+	:focus-visible {
+		outline: none;
+		box-shadow: var(--focus-ring);
+		border-radius: var(--radius-control);
+	}
+}
+
+/* All animations/transitions in this app are ours and low-specificity, so
+   reduced-motion can win without !important (Biome bans it repo-wide). This
+   rule stays UNLAYERED so it beats every layered animation. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		transition-duration: 0.01ms;
+	}
+}

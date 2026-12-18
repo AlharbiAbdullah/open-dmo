@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .term { font-size: 11.5px; fill: #e8e5dc; }
+    .tmut { font-size: 11.5px; fill: #98948a; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .rdT  { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="860" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 09 · AWARENESS</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Awareness without daemons</text>
+  <text x="48" y="150" class="sub">Append-only JSONL, one file per person per day. Anyone writes. Agents read their slice when prompted, not before.</text>
+
+  <!-- writers -->
+  <text x="48" y="200" class="step">WRITERS · ANYONE CAN APPEND</text>
+  <rect x="48" y="212" width="296" height="104" rx="12" class="card"/>
+  <rect x="48" y="212" width="4" height="104" rx="2" fill="#2563eb"/>
+  <text x="66" y="240" class="n">humans</text>
+  <text x="66" y="262" class="code">opendmo employee log</text>
+  <text x="66" y="284" class="d">manual notes, sign-offs</text>
+
+  <rect x="368" y="212" width="296" height="104" rx="12" class="card"/>
+  <rect x="368" y="212" width="4" height="104" rx="2" fill="#189a52"/>
+  <text x="386" y="240" class="n">agents, in /act</text>
+  <text x="386" y="262" class="d">automatic on every write tool</text>
+  <text x="386" y="284" class="d">records tier + human approver</text>
+
+  <rect x="688" y="212" width="296" height="104" rx="12" class="card"/>
+  <rect x="688" y="212" width="4" height="104" rx="2" fill="#d97706"/>
+  <text x="706" y="240" class="n">external systems</text>
+  <text x="706" y="262" class="d">ETL platform · BI tools</text>
+  <text x="706" y="284" class="d">webhook → file append</text>
+
+  <rect x="1008" y="212" width="144" height="104" rx="12" class="card"/>
+  <rect x="1008" y="212" width="4" height="104" rx="2" fill="#dc2626"/>
+  <text x="1026" y="240" class="n">schema</text>
+  <text x="1026" y="260" class="n">check</text>
+  <text x="1026" y="284" class="mut">at write time</text>
+
+  <line x1="196" y1="316" x2="196" y2="360" class="ar" marker-end="url(#a)"/>
+  <line x1="516" y1="316" x2="516" y2="360" class="ar" marker-end="url(#a)"/>
+  <line x1="836" y1="316" x2="836" y2="360" class="ar" marker-end="url(#a)"/>
+
+  <!-- the store -->
+  <rect x="48" y="364" width="1104" height="240" rx="14" fill="#fdf7ec" stroke="#f0dfc0" stroke-width="1.5"/>
+  <text x="70" y="394" class="n">system/activity/</text>
+  <text x="1130" y="394" text-anchor="end" class="amT">append-only · per-user files · git merges cleanly</text>
+
+  <rect x="70" y="412" width="656" height="172" rx="10" fill="#23211c"/>
+  <text x="88" y="438" class="tmut">system/activity/2026-07-11-etl-platform.jsonl</text>
+  <text x="88" y="458" class="term">{"ts":"…02:14Z","actor":"etl-platform","action":"job_completed",</text>
+  <text x="88" y="476" class="term"> "subject":"finance_general_ledger","tags":["etl","finance"]}</text>
+  <text x="88" y="504" class="tmut">system/activity/2026-07-11-ziyad.jsonl</text>
+  <text x="88" y="524" class="term">{"ts":"…09:48Z","actor":"2100-ANYL-4133","action":"task_moved",</text>
+  <text x="88" y="542" class="term"> "subject":"task-0412 → review","tier":"guarded",</text>
+  <text x="88" y="560" class="term"> "human_approver":"Ziyad Al-Amri","destructive":false}</text>
+
+  <rect x="750" y="412" width="380" height="172" rx="10" fill="#ffffff" stroke="#dcd8cd" stroke-width="1.5"/>
+  <text x="768" y="438" class="n">the index (cache)</text>
+  <text x="768" y="464" class="code">by_actor:  ziyad.jsonl#L14 …</text>
+  <text x="768" y="486" class="code">by_tag:    pdpl, etl, finance …</text>
+  <text x="768" y="508" class="code">by_downstream: …</text>
+  <text x="768" y="540" class="d">updated on append; rebuilt on every</text>
+  <text x="768" y="558" class="code">opendmo office sync</text>
+
+  <line x1="600" y1="604" x2="600" y2="648" class="ar" marker-end="url(#a)"/>
+
+  <!-- readers -->
+  <text x="48" y="642" class="step">READERS · A SLICE, ON DEMAND</text>
+  <rect x="48" y="652" width="352" height="132" rx="12" class="card"/>
+  <rect x="48" y="652" width="4" height="132" rx="2" fill="#189a52"/>
+  <text x="66" y="680" class="n">the agent loads a slice</text>
+  <text x="66" y="704" class="d">your entries + your department's +</text>
+  <text x="66" y="722" class="d">anything routed downstream to you,</text>
+  <text x="66" y="740" class="d">capped to a recent window</text>
+  <text x="66" y="766" class="grT">composed into context at prompt time</text>
+
+  <rect x="424" y="652" width="352" height="132" rx="12" class="card"/>
+  <rect x="424" y="652" width="4" height="132" rx="2" fill="#2563eb"/>
+  <text x="442" y="680" class="n">/pending surfaces it</text>
+  <text x="442" y="704" class="d">"finance_general_ledger finished</text>
+  <text x="442" y="722" class="d">overnight — the executive dashboard</text>
+  <text x="442" y="740" class="d">probably needs refreshing."</text>
+  <text x="442" y="766" class="blT">awareness consulted, never pushed</text>
+
+  <rect x="800" y="652" width="352" height="132" rx="12" class="card"/>
+  <rect x="800" y="652" width="4" height="132" rx="2" fill="#dc2626"/>
+  <text x="818" y="680" class="n">what does NOT exist</text>
+  <text x="818" y="704" class="d">no daemon · no event bus · no</text>
+  <text x="818" y="722" class="d">broadcasts · no background work ·</text>
+  <text x="818" y="740" class="d">no agent running while you sleep</text>
+  <text x="818" y="766" class="rdT">the log is just files; git moves them</text>
+
+  <!-- footer -->
+  <line x1="48" y1="804" x2="1152" y2="804" class="hl"/>
+  <g transform="translate(28,788) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="836" text-anchor="end" class="cap">per-user files mean no write contention — the whole awareness layer is greppable plain text</text>
+</svg>

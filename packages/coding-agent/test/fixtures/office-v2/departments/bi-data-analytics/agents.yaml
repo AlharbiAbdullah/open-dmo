@@ -1,0 +1,16 @@
+agents:
+  - id: nora.bi-data-analytics.bi-manager
+    employee_id: nora
+    capability_id: bi-manager
+    capacity: 5
+    status: available
+  - id: abdullah.bi-data-analytics.bi-lead
+    employee_id: abdullah
+    capability_id: bi-lead
+    capacity: 2
+    status: available
+  - id: faisal.bi-data-analytics.bi-developer
+    employee_id: faisal
+    capability_id: bi-developer
+    capacity: 2
+    status: available

@@ -1,0 +1,6 @@
+# Office policy — Alpha Digital Authority.
+# Reviewed at hub setup: kernel defaults are acceptable for this office.
+# (Everything commented = no ceiling, no floor, nothing disabled.)
+#
+# tier_ceiling:
+#   "*": autonomous

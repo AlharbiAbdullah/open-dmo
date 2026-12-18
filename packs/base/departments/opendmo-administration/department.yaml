@@ -1,0 +1,9 @@
+# A department = one folder under departments/. The folder name MUST equal
+# the id below. This one is special: opendmo-administration is the hub's
+# admin department — ONLY people homed here can run `opendmo hub ...`
+# commands or work on the hub machine itself. `opendmo hub create` seeds
+# its roster interactively; it ships empty.
+id: opendmo-administration
+name: OpenDMO Administration
+purpose: Operate the office hub — join files, packs, roster edits, hub health.
+wip_limit: 3

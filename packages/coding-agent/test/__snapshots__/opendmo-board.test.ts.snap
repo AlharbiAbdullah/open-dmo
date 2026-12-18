@@ -1,0 +1,87 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderBoardView > manager view carries the four color groups at a glance (exit criterion) 1`] = `
+"── own (1) ──
+queued (0)
+assigned (0)
+in-progress (1)
+  [nora] Task t-own-nora (t-own-nora, bi-manager)
+review (0)
+done (0)
+
+[36m── upstream (headline) ──[0m
+[36mstrategy: in-progress 2[0m
+
+[34m── downstream (4) ──[0m
+· blockable
+queued (0)
+in-progress (0)
+blocked (1)
+  [31m[faisal] Task t-blocked (t-blocked, bi-developer) · blocked[0m
+done (0)
+· task
+queued (0)
+assigned (1)
+  [34m[faisal] Task t-bi-faisal (t-bi-faisal, bi-developer)[0m
+in-progress (2)
+  [34m[abdullah] Task t-bi-abdullah (t-bi-abdullah, bi-lead)[0m
+  [33m[faisal] Task t-overdue (t-overdue, bi-developer) · overdue[0m
+review (0)
+done (0)
+
+[31m── blocked (1) ──[0m
+· blockable
+queued (0)
+in-progress (0)
+blocked (1)
+  [31m[faisal] Task t-blocked (t-blocked, bi-developer) · blocked[0m
+done (0)
+
+── workload ──
+  nora.bi-data-analytics.bi-manager 1/5
+  abdullah.bi-data-analytics.bi-lead 1/2
+  faisal.bi-data-analytics.bi-developer 3/2"
+`;
+
+exports[`renderBoardView > the same render with color off contains zero escape sequences 1`] = `
+"── own (1) ──
+queued (0)
+assigned (0)
+in-progress (1)
+  [nora] Task t-own-nora (t-own-nora, bi-manager)
+review (0)
+done (0)
+
+── upstream (headline) ──
+strategy: in-progress 2
+
+── downstream (4) ──
+· blockable
+queued (0)
+in-progress (0)
+blocked (1)
+  [faisal] Task t-blocked (t-blocked, bi-developer) · blocked
+done (0)
+· task
+queued (0)
+assigned (1)
+  [faisal] Task t-bi-faisal (t-bi-faisal, bi-developer)
+in-progress (2)
+  [abdullah] Task t-bi-abdullah (t-bi-abdullah, bi-lead)
+  [faisal] Task t-overdue (t-overdue, bi-developer) · overdue
+review (0)
+done (0)
+
+── blocked (1) ──
+· blockable
+queued (0)
+in-progress (0)
+blocked (1)
+  [faisal] Task t-blocked (t-blocked, bi-developer) · blocked
+done (0)
+
+── workload ──
+  nora.bi-data-analytics.bi-manager 1/5
+  abdullah.bi-data-analytics.bi-lead 1/2
+  faisal.bi-data-analytics.bi-developer 3/2"
+`;

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .nP   { font-size: 13px; font-weight: 700; fill: #faf9f6; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .dP   { font-size: 12px; fill: #cfccc2; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .term { font-size: 12.5px; fill: #e8e5dc; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="800" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 13 · THE CROSS-MAP</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">One canonical id, every framework's number</text>
+  <text x="48" y="150" class="sub">The frameworks overlap, disagree, and share no vocabulary. knowledge-base/cross-map.yaml is the translator.</text>
+
+  <!-- left: frameworks say -->
+  <text x="48" y="200" class="step">THE FRAMEWORKS SAY</text>
+  <rect x="48" y="212" width="312" height="76" rx="12" class="card"/>
+  <rect x="48" y="212" width="4" height="76" rx="2" fill="#8a8578"/>
+  <text x="66" y="240" class="code">NDMO-DC.3.1</text>
+  <text x="66" y="262" class="d">"classification scheme, four levels"</text>
+
+  <rect x="48" y="304" width="312" height="76" rx="12" class="card"/>
+  <rect x="48" y="304" width="4" height="76" rx="2" fill="#8a8578"/>
+  <text x="66" y="332" class="code">NCA-ECC-2-3-1-1</text>
+  <text x="66" y="354" class="d">"classification levels — it counts five"</text>
+
+  <rect x="48" y="396" width="312" height="76" rx="12" class="card"/>
+  <rect x="48" y="396" width="4" height="76" rx="2" fill="#8a8578"/>
+  <text x="66" y="424" class="code">PDPL Art. 19</text>
+  <text x="66" y="446" class="d">"sensitive personal data, protected"</text>
+
+  <rect x="48" y="488" width="312" height="76" rx="12" class="card"/>
+  <rect x="48" y="488" width="4" height="76" rx="2" fill="#8a8578"/>
+  <text x="66" y="516" class="code">DGA EA policy</text>
+  <text x="66" y="538" class="d">"classify per the national scheme"</text>
+
+  <!-- converging ties -->
+  <line x1="360" y1="250" x2="428" y2="330" class="ar" marker-end="url(#a)"/>
+  <line x1="360" y1="342" x2="428" y2="372" class="ar" marker-end="url(#a)"/>
+  <line x1="360" y1="434" x2="428" y2="404" class="ar" marker-end="url(#a)"/>
+  <line x1="360" y1="526" x2="428" y2="446" class="ar" marker-end="url(#a)"/>
+
+  <!-- center: canonical -->
+  <text x="432" y="200" class="step">THE CANONICAL ENTRY</text>
+  <rect x="432" y="212" width="360" height="360" rx="14" fill="#1c1a16"/>
+  <text x="456" y="248" class="nP" font-size="16">OPEN-DMO-GOV-001</text>
+  <line x1="456" y1="266" x2="768" y2="266" stroke="#3a3830" stroke-width="1.5"/>
+  <text x="456" y="296" class="dP" font-weight="700">CONCEPT · for drafters</text>
+  <text x="456" y="318" class="dP">"a data classification</text>
+  <text x="456" y="336" class="dP">scheme exists"</text>
+  <text x="456" y="372" class="dP" font-weight="700">SPECS · for auditors</text>
+  <text x="456" y="394" class="dP">levels defined and named</text>
+  <text x="456" y="412" class="dP">owners assigned per dataset</text>
+  <text x="456" y="430" class="dP">applied to new sources</text>
+  <text x="456" y="466" class="dP" font-weight="700">MAPS TO</text>
+  <text x="456" y="488" class="dP">NDMO-DC.3.1 · NCA-ECC-2-3-1-1</text>
+  <text x="456" y="506" class="dP">PDPL Art. 19 · DGA EA policy</text>
+  <text x="456" y="542" class="cap" fill="#98948a">knowledge-base/cross-map.yaml</text>
+
+  <!-- right: rulings -->
+  <text x="840" y="200" class="step">WHEN THEY DISAGREE</text>
+  <rect x="840" y="212" width="312" height="200" rx="12" class="card"/>
+  <rect x="840" y="212" width="4" height="200" rx="2" fill="#d97706"/>
+  <text x="858" y="240" class="n">entity-rulings.yaml</text>
+  <text x="858" y="268" class="d">NDMO counts four levels,</text>
+  <text x="858" y="286" class="d">NCA counts five.</text>
+  <text x="858" y="314" class="code">ruling: four levels</text>
+  <text x="858" y="342" class="d">the cross-map merges baseline +</text>
+  <text x="858" y="360" class="d">rulings; rulings win</text>
+  <text x="858" y="390" class="amT">the DMO commits to a stance;</text>
+  <text x="858" y="406" class="amT">the system records it</text>
+
+  <line x1="840" y1="312" x2="796" y2="312" class="ar" marker-end="url(#a)"/>
+
+  <rect x="840" y="436" width="312" height="136" rx="12" class="card"/>
+  <rect x="840" y="436" width="4" height="136" rx="2" fill="#189a52"/>
+  <text x="858" y="464" class="n">cite or abstain</text>
+  <text x="858" y="490" class="d">agents may only cite ids that exist</text>
+  <text x="858" y="508" class="d">in the hand-curated knowledge base —</text>
+  <text x="858" y="526" class="d">no id, no claim</text>
+  <text x="858" y="554" class="grT">hallucinated control ids die here</text>
+
+  <!-- bottom: the citation -->
+  <line x1="612" y1="572" x2="612" y2="608" class="ar" marker-end="url(#a)"/>
+  <rect x="48" y="612" width="1104" height="84" rx="12" fill="#23211c"/>
+  <text x="72" y="644" class="term">This policy implements OPEN-DMO-GOV-001</text>
+  <text x="72" y="668" class="term">(NDMO-DC.3.1 / NCA-ECC-2-3-1-1 / PDPL Art. 19)</text>
+  <text x="1128" y="668" text-anchor="end" class="cap" fill="#98948a">— every deliverable, footnoted like this</text>
+
+  <!-- footer -->
+  <line x1="48" y1="724" x2="1152" y2="724" class="hl"/>
+  <g transform="translate(28,708) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="756" text-anchor="end" class="cap">canonical for internal traceability, framework ids for the auditor — this map is the moat</text>
+</svg>

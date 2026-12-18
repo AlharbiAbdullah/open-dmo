@@ -1,0 +1,16 @@
+agents:
+  - id: sara.strategy.cdo
+    employee_id: sara
+    capability_id: cdo
+    capacity: 5
+    status: available
+  - id: salem.strategy.dmo-manager
+    employee_id: salem
+    capability_id: dmo-manager
+    capacity: 5
+    status: available
+  - id: omar.strategy.data-strategy-specialist
+    employee_id: omar
+    capability_id: data-strategy-specialist
+    capacity: 3
+    status: available

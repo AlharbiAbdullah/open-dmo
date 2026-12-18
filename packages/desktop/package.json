@@ -1,0 +1,51 @@
+{
+	"name": "opendmo-desktop",
+	"version": "0.3.1",
+	"private": true,
+	"type": "module",
+	"description": "open-dmo desktop app — the employee office as an app on the employee machine",
+	"license": "AGPL-3.0-only",
+	"main": "dist/main.mjs",
+	"appConfig": {
+		"name": "opendmo",
+		"configDir": ".open-dmo"
+	},
+	"scripts": {
+		"build": "npm run build:main && npm run build:renderer",
+		"build:main": "node scripts/build-main.mjs",
+		"build:renderer": "cd renderer && vite build",
+		"dev": "npm run build:main && electron .",
+		"dev:renderer": "cd renderer && vite",
+		"dist": "npm run build && node scripts/stage-engine.mjs && electron-builder --linux",
+		"icon": "electron scripts/render-icon.mjs",
+		"test": "vitest --run && cd renderer && vitest --run",
+		"clean": "shx rm -rf dist renderer/dist dist-app"
+	},
+	"dependencies": {
+		"@floating-ui/react": "0.27.20",
+		"@fontsource/ibm-plex-mono": "5.2.7",
+		"@fontsource/ibm-plex-sans": "5.2.8",
+		"@fontsource/ibm-plex-sans-arabic": "5.2.9",
+		"@tanstack/react-virtual": "3.14.6",
+		"diff": "8.0.4",
+		"dompurify": "3.4.12",
+		"lucide-react": "1.25.0",
+		"marked": "18.0.6",
+		"react": "19.2.7",
+		"react-dom": "19.2.7",
+		"react-router-dom": "7.18.1",
+		"zustand": "5.0.14"
+	},
+	"devDependencies": {
+		"@types/react": "19.2.17",
+		"@types/react-dom": "19.2.3",
+		"@vitejs/plugin-react": "6.0.3",
+		"electron": "43.1.1",
+		"electron-builder": "26.15.3",
+		"esbuild": "0.28.1",
+		"jsdom": "29.1.1",
+		"shx": "0.4.0",
+		"vite": "8.1.5",
+		"vitest": "4.1.9"
+	}
+}

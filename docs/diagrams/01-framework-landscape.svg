@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .amT  { font-size: 12px; font-weight: 700; fill: #b45309; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .tie  { stroke: #c9c4b6; stroke-width: 1.5; fill: none; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="780" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 01 · THE LOAD</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Every entity carries the same load</text>
+  <text x="48" y="150" class="sub">A Saudi government DMO must align to 300+ specifications across seven frameworks, with uneven specialist capability.</text>
+
+  <!-- top framework row -->
+  <rect x="48" y="196" width="256" height="92" rx="12" class="card"/>
+  <rect x="48" y="196" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="66" y="224" class="n">NDMO</text>
+  <text x="66" y="246" class="d">Data Management &amp; PDP Standards</text>
+  <text x="66" y="266" class="mut">77 controls · 15 domains</text>
+
+  <rect x="330" y="196" width="256" height="92" rx="12" class="card"/>
+  <rect x="330" y="196" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="348" y="224" class="n">NCA</text>
+  <text x="348" y="246" class="d">Cybersecurity controls</text>
+  <text x="348" y="266" class="mut">ECC · CCC · CSCC · OTCC</text>
+
+  <rect x="612" y="196" width="256" height="92" rx="12" class="card"/>
+  <rect x="612" y="196" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="630" y="224" class="n">PDPL</text>
+  <text x="630" y="246" class="d">Personal Data Protection Law</text>
+  <text x="630" y="266" class="mut">32 articles</text>
+
+  <rect x="894" y="196" width="258" height="92" rx="12" class="card"/>
+  <rect x="894" y="196" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="912" y="224" class="n">DGA</text>
+  <text x="912" y="246" class="d">Policies + National Enterprise</text>
+  <text x="912" y="264" class="d">Architecture</text>
+
+  <!-- bottom framework row -->
+  <rect x="168" y="522" width="256" height="92" rx="12" class="card"/>
+  <rect x="168" y="522" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="186" y="550" class="n">NDI</text>
+  <text x="186" y="572" class="d">National Data Index</text>
+  <text x="186" y="592" class="mut">indicators · maturity</text>
+
+  <rect x="472" y="522" width="256" height="92" rx="12" class="card"/>
+  <rect x="472" y="522" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="490" y="550" class="n">SDAIA AI ETHICS</text>
+  <text x="490" y="572" class="d">AI Ethics Principles</text>
+  <text x="490" y="592" class="mut">applies to every agent output</text>
+
+  <rect x="776" y="522" width="256" height="92" rx="12" class="card"/>
+  <rect x="776" y="522" width="4" height="92" rx="2" fill="#8a8578"/>
+  <text x="794" y="550" class="n">DAMA DMBOK</text>
+  <text x="794" y="572" class="d">International baseline</text>
+  <text x="794" y="592" class="mut">11 knowledge areas</text>
+
+  <!-- ties -->
+  <line x1="176" y1="288" x2="480" y2="358" class="tie"/>
+  <line x1="458" y1="288" x2="560" y2="352" class="tie"/>
+  <line x1="740" y1="288" x2="660" y2="352" class="tie"/>
+  <line x1="1023" y1="288" x2="720" y2="358" class="tie"/>
+  <line x1="296" y1="522" x2="500" y2="462" class="tie"/>
+  <line x1="600" y1="522" x2="600" y2="466" class="tie"/>
+  <line x1="904" y1="522" x2="700" y2="462" class="tie"/>
+
+  <!-- center: the DMO -->
+  <rect x="430" y="352" width="340" height="112" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="430" y="352" width="5" height="112" rx="2.5" fill="#d97706"/>
+  <text x="600" y="384" text-anchor="middle" class="n">ONE ENTITY'S DATA MANAGEMENT OFFICE</text>
+  <text x="600" y="408" text-anchor="middle" class="d">a handful of specialists</text>
+  <text x="600" y="428" text-anchor="middle" class="d">each control wants mapping + evidence</text>
+  <text x="600" y="450" text-anchor="middle" class="amT">the same work, in every entity, every year</text>
+
+  <!-- chips -->
+  <rect x="152" y="648" width="248" height="32" rx="16" fill="#fdf3e3"/>
+  <text x="276" y="669" text-anchor="middle" class="amT">300+ specifications</text>
+  <rect x="424" y="648" width="352" height="32" rx="16" fill="#fdf3e3"/>
+  <text x="600" y="669" text-anchor="middle" class="amT">capability is uneven across entities</text>
+  <rect x="800" y="648" width="248" height="32" rx="16" fill="#fdf3e3"/>
+  <text x="924" y="669" text-anchor="middle" class="amT">the frameworks disagree</text>
+
+  <!-- footer -->
+  <line x1="48" y1="716" x2="1152" y2="716" class="hl"/>
+  <g transform="translate(28,700) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="748" text-anchor="end" class="cap">structured, repetitive, expertise-bound — exactly the load a paired-agent office can carry</text>
+</svg>

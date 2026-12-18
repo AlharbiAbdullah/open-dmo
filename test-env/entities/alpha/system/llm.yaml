@@ -1,0 +1,4 @@
+# Alpha's office LLM — filled by the entity, synced to every employee.
+llm:
+  endpoint: http://llm.alpha.internal:11434/v1
+  model: deepseek-v4-pro:cloud

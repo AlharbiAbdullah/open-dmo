@@ -364,7 +364,7 @@ function printSelfUpdateUnavailable(
 	const entrypoint = process.argv[1];
 	if (entrypoint) {
 		console.error("");
-		console.error(`Location of pi executable: ${entrypoint}`);
+		console.error(`Location of ${APP_NAME} executable: ${entrypoint}`);
 	}
 }
 
@@ -406,6 +406,14 @@ interface SelfUpdatePlan {
 }
 
 async function getSelfUpdatePlan(force: boolean): Promise<SelfUpdatePlan> {
+	// open-dmo fork: self-update would fetch pi's release feed and overwrite
+	// the fork. Guard on APP_NAME (piConfig.name) — PACKAGE_NAME differs per
+	// distribution channel (the npm platform package is opendmo-linux-x64).
+	if (APP_NAME === "opendmo") {
+		throw new Error(
+			"opendmo does not self-update: run `npm i -g opendmo@latest`, re-run the curl installer, or update through your organization's internal distribution.",
+		);
+	}
 	let latestRelease: Awaited<ReturnType<typeof getLatestPiRelease>>;
 	try {
 		latestRelease = await getLatestPiRelease(VERSION);

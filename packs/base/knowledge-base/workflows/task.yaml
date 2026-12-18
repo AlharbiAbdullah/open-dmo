@@ -1,0 +1,21 @@
+# The default task pipeline behind the Board (/board and `opendmo board`).
+# Offices edit freely: states and transitions are data, the kernel only
+# executes them. `by:` is resolved against the task's OWNING DEPARTMENT
+# (the task's department_id):
+#   assignee    the task's owner employee
+#   department  any member of the owning department (an agent row there)
+#   lead+       authority lead or above in the owning department
+#   manager     the owning department's manager
+# `human: true` transitions are stamped by a human, never an agent tool.
+# `review_states` marks the states the /review command targets.
+name: task
+states: [queued, assigned, in-progress, review, done]
+initial: queued
+transitions:
+  - { from: queued, to: assigned, action: assign, by: lead+ }
+  - { from: queued, to: assigned, action: pickup, by: department }
+  - { from: assigned, to: in-progress, action: start, by: assignee }
+  - { from: in-progress, to: review, action: submit, by: assignee }
+  - { from: review, to: done, action: approve, by: lead+, human: true }
+  - { from: review, to: in-progress, action: rework, by: lead+ }
+review_states: [review]

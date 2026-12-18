@@ -1,0 +1,16 @@
+# Department roster — one row per person whose HOME is this department.
+employees:
+  - id: omar
+    name: Omar Alzahrani
+    title: Data Sharing Manager
+    email: omar.alzahrani@dmo.gov.sa
+    authority: manager
+    reports_to: [salem]
+    status: active
+  - id: khalid
+    name: Khalid Alghamdi
+    title: Data Sharing Specialist
+    email: khalid.alghamdi@dmo.gov.sa
+    authority: member
+    reports_to: [omar]
+    status: active

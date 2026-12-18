@@ -34,8 +34,10 @@ out.jsonl
 pi-*.html
 out.html
 packages/coding-agent/binaries/
+packages/coding-agent/binaries-win/
 todo.md
 plans/
 .pi/hf-sessions/
 .pi/hf-sessions-backup/
-collect.sh
+# root-level scratch artifact only — the test-env collect.sh scripts are real
+/collect.sh

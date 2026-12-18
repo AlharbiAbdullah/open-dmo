@@ -92,6 +92,8 @@ export interface ExtensionUIDialogOptions {
 	signal?: AbortSignal;
 	/** Timeout in milliseconds. Dialog auto-dismisses with live countdown display. */
 	timeout?: number;
+	/** Option to preselect in select dialogs. Ignored if not in the options list. */
+	initialSelection?: string;
 }
 
 /** Placement for extension widgets. */
@@ -369,6 +371,15 @@ export interface ExtensionCommandContext extends ExtensionContext {
 		options?: { withSession?: (ctx: ReplacedSessionContext) => Promise<void> },
 	): Promise<{ cancelled: boolean }>;
 
+	/** Reload extensions, skills, prompts, and themes. */
+	reload(): Promise<void>;
+}
+
+/**
+ * Context for keyboard-shortcut handlers. Shortcuts are user-initiated like
+ * commands, so they may reload, but they don't get session-replacement methods.
+ */
+export interface ExtensionShortcutContext extends ExtensionContext {
 	/** Reload extensions, skills, prompts, and themes. */
 	reload(): Promise<void>;
 }
@@ -1211,7 +1222,7 @@ export interface ExtensionAPI {
 		shortcut: KeyId,
 		options: {
 			description?: string;
-			handler: (ctx: ExtensionContext) => Promise<void> | void;
+			handler: (ctx: ExtensionShortcutContext) => Promise<void> | void;
 		},
 	): void;
 
@@ -1466,7 +1477,7 @@ export interface ExtensionFlag {
 export interface ExtensionShortcut {
 	shortcut: KeyId;
 	description?: string;
-	handler: (ctx: ExtensionContext) => Promise<void> | void;
+	handler: (ctx: ExtensionShortcutContext) => Promise<void> | void;
 	extensionPath: string;
 }
 

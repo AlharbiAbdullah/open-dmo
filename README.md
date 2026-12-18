@@ -1,99 +1,108 @@
-<p align="center">
-  <a href="https://pi.dev">
-    <img alt="pi logo" src="https://pi.dev/logo-auto.svg" width="128">
-  </a>
-</p>
-<p align="center">
-  <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@earendil-works/pi-coding-agent?style=flat-square" /></a>
-</p>
+# open-dmo
 
-> New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Runs a Saudi government Data Management Office as software: each employee paired with a framework-aware AI agent.
 
-# Pi Agent Harness
+Status: early version · source only, open source (AGPL-3.0-only) · no release published yet · 2026-12
 
-This is the home of the Pi agent harness project including our self extensible coding agent.
+> **Early version:** This is an early version and no release is published yet. Sharing an office hub is not safe for real keys and private sessions yet; see the open blockers in [TODO.md](TODO.md#before-the-first-release).
 
-* **[@earendil-works/pi-coding-agent](packages/coding-agent)**: Interactive coding agent CLI
-* **[@earendil-works/pi-agent-core](packages/agent)**: Agent runtime with tool calling and state management
-* **[@earendil-works/pi-ai](packages/ai)**: Unified multi-provider LLM API (OpenAI, Anthropic, Google, …)
+![Packs compose a git knowledge hub holding the office structure, knowledge base, tasks and deliverables. Each employee machine pulls the shared layer from the hub, pushes work and activity back, and prompts one OpenAI-compatible LLM endpoint. CI/CD builds, checks and tests the project and releases a binary on each tag.](docs/diagrams/architecture.excalidraw.svg)
 
-To learn more about Pi:
+## What it does
 
-* [Visit pi.dev](https://pi.dev), the project website with demos
-* [Read the documentation](https://pi.dev/docs/latest), but you can also ask the agent to explain itself
+Runs a DMO's work on a task Board. Each person in the office gets an AI agent that drafts
+the deliverables a DMO owns. The agents know NDMO, NDI, NCA, PDPL, DGA, SDAIA AI Ethics and
+DAMA DMBOK. Humans own the work and sign off; agents help only when asked and never start
+work on their own. Every action is logged with the approving human.
 
-## All Packages
+## How it works
 
-| Package | Description |
-|---------|-------------|
-| **[@earendil-works/pi-ai](packages/ai)** | Unified multi-provider LLM API (OpenAI, Anthropic, Google, etc.) |
-| **[@earendil-works/pi-agent-core](packages/agent)** | Agent runtime with tool calling and state management |
-| **[@earendil-works/pi-coding-agent](packages/coding-agent)** | Interactive coding agent CLI |
-| **[@earendil-works/pi-tui](packages/tui)** | Terminal UI library with differential rendering |
+`employee + capability + department = agent`: a human, a blueprint (prompt, tools,
+frameworks) and the department they work in make one agent.
 
-For Slack/chat automation and workflows see [earendil-works/pi-chat](https://github.com/earendil-works/pi-chat).
+1. **Packs.** `packs/base` ships the capabilities, framework knowledge base, templates and
+   workflows. `opendmo hub create` composes them into a new hub.
+2. **Knowledge hub.** A git repo on any box employees reach over ssh: departments, knowledge
+   base, tasks, activity and deliverables. Storage, not a service: no daemon.
+3. **Employee machine.** The `opendmo` terminal UI or the desktop app. `/ask` reads, `/act`
+   writes behind approval gates, and `opendmo office sync` pulls and pushes the shared layer.
+4. **LLM endpoint.** One OpenAI-compatible endpoint per office, in `system/llm.yaml`. A local
+   vLLM, Ollama or llama.cpp server keeps prompts inside the entity; a hosted one sends them out.
+5. **CI/CD.** GitHub Actions builds, lints, type-checks and tests on Linux and Windows,
+   and each version tag builds the release binary.
 
-## Permissions & Containerization
+## Tech stack
 
-Pi does not include a built-in permission system for restricting filesystem, process, network, or credential access. By default, it runs with the permissions of the user and process that launched it.
+![Tech stack: Node.js, npm; Git; pi, Bun, Electron, React; vLLM, Ollama; Markdown; GitHub Actions, Biome, TypeScript, Vitest](docs/diagrams/tech-stack.excalidraw.svg)
 
-If you need stronger boundaries, containerize or sandbox Pi. See [packages/coding-agent/docs/containerization.md](packages/coding-agent/docs/containerization.md) for three patterns:
+## Decisions
 
-- **Gondolin extension**: keep `pi` and provider auth on the host while routing built-in tools and `!` commands into a local Linux micro-VM.
-- **Plain Docker**: run the whole `pi` process in a local container for simple isolation.
-- **OpenShell**: run the whole `pi` process in a policy-controlled sandbox.
+- **A vendored fork of pi over an npm dependency:** the engine is readable source. No
+  runtime npm supply chain, which suits air gaps and government audit. Cost: the fork
+  diverges by design, and upstream fixes arrive only as deliberate cherry-picks.
+- **An office-blind kernel over per-office code:** one build serves every Saudi DMO office,
+  and the differences live in packs and hub data. Two fictional entities run the same suite
+  on identical binaries. Cost: extension points are a closed list, and a new one needs a
+  recorded architecture decision.
+- **A git repo as the hub over a server:** no daemons, just files loaded at prompt time.
+  Cost: authority is git-level (push access and commit authorship are the record), and
+  cryptographic signing is a later phase.
+- **Staged tools over a full shell:** agents get sandboxed, classifiable tools that write
+  only to `output/`, `activity/` and `scratch/`. Cost: no shell, database or email today.
 
-## Contributing
+## Run it
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [AGENTS.md](AGENTS.md) for project-specific rules (for both humans and agents).  Longer term plans for Pi can also be found in [RFCs](https://rfc.earendil.com/keyword/pi/).
+Needs Node.js 22.19+, git and an OpenAI-compatible LLM endpoint. No binary or npm release is
+published yet; build and run from source (planned release install steps are in
+[docs/install.md](docs/install.md)).
 
-## Development
+```sh
+npm ci --ignore-scripts && npm run build
+alias opendmo="node $(pwd)/packages/coding-agent/dist/cli.js"
 
-```bash
-npm install --ignore-scripts  # Install all dependencies without running lifecycle scripts
-npm run build        # Build all packages
-npm run check        # Lint, format, and type check
-./test.sh            # Run tests (skips LLM-dependent tests without API keys)
-./pi-test.sh         # Run pi from sources (can be run from any directory)
+# :cloud models run on Ollama's servers; name a local model to keep prompts in the entity
+opendmo hub create --entity "Your DMO" --admin-id 1001 --admin-name "Your Name" \
+  --endpoint http://llm.internal:11434/v1 --model deepseek-v4-pro:cloud
+opendmo    # on the hub box: type your admin id to join, then the terminal UI
 ```
 
-## Supply-chain hardening
+## Checks
 
-We treat npm dependency changes as reviewed code changes.
+```sh
+npm run build
+npm run check   # Biome, pinned deps, relative imports, shrinkwrap, types, browser smoke
+npm test        # every workspace's tests (locally: ./scripts/test.sh skips the e2e tests)
+(cd packages/coding-agent && npx vitest --run opendmo-)   # the DMO layer, on Windows
+npm audit --omit=dev --audit-level=moderate && npm audit signatures --omit=dev
+```
 
-- Direct external dependencies are pinned to exact versions. Internal workspace packages remain version-ranged.
-- `.npmrc` sets `save-exact=true` and `min-release-age=2` to avoid same-day dependency releases during npm resolution.
-- `package-lock.json` is the dependency ground truth. Pre-commit blocks accidental lockfile commits unless `PI_ALLOW_LOCKFILE_CHANGE=1` is set.
-- `npm run check` verifies pinned direct deps, native TypeScript import compatibility, and the generated coding-agent shrinkwrap.
-- The published CLI package includes `packages/coding-agent/npm-shrinkwrap.json`, generated from the root lockfile, to pin transitive deps for npm users.
-- Release smoke tests use `npm run release:local` to build, pack, and create isolated npm and Bun installs outside the repo before tagging a release.
-- Local release installs, documented npm installs, and `pi update --self` use `--ignore-scripts` where supported.
-- CI installs with `npm ci --ignore-scripts`, and a scheduled GitHub workflow runs `npm audit --omit=dev` plus `npm audit signatures --omit=dev`.
-- Shrinkwrap generation has an explicit allowlist for dependency lifecycle scripts; new lifecycle-script deps fail checks until reviewed.
+CI runs build, check and test, plus the DMO-layer tests on Windows, on every push and pull
+request to main. The audit runs daily. Each tagged release runs build and test again.
 
-## Share your OSS coding agent sessions
+## Layout
 
-If you use Pi or other coding agents for open source work, please share your sessions.
+```
+packages/   coding-agent (the opendmo app, DMO layer in src/opendmo/), agent, ai, tui, desktop
+packs/      the base pack every hub is composed from
+scripts/    build, release, install and check scripts
+test-env/   throwaway offices for end-to-end runs
+site/       the website
+assets/     brand marks
+docs/       install, guide, reference, architecture, diagrams
+```
 
-Public OSS session data helps improve coding agents with real-world tasks, tool use, failures, and fixes instead of toy benchmarks.
+## Docs
 
-For the full explanation, see [this post on X](https://x.com/badlogicgames/status/2037811643774652911).
-
-To publish sessions, use [`badlogic/pi-share-hf`](https://github.com/badlogic/pi-share-hf). Read its README.md for setup instructions. All you need is a Hugging Face account, the Hugging Face CLI, and `pi-share-hf`.
-
-You can also watch [this video](https://x.com/badlogicgames/status/2041151967695634619), where I show how I publish my `pi-mono` sessions.
-
-I regularly publish my own `pi-mono` work sessions here:
-
-- [badlogicgames/pi-mono on Hugging Face](https://huggingface.co/datasets/badlogicgames/pi-mono)
+- [docs/install.md](docs/install.md): installing the hub, employee machines and the desktop app.
+- [docs/guide.md](docs/guide.md): the commands the hub admin and each employee run, in order.
+- [docs/reference.md](docs/reference.md): the office model, slash commands, agent tools and the `.open-dmo` tree.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the kernel stays office-blind while every office differs.
+- [docs/project.md](docs/project.md): why it exists, design principles, distribution, origin and brand.
 
 ## License
 
-MIT
+Copyright (C) 2026 Abdullah Alharbi.
 
-<p align="center">
-  <a href="https://pi.dev">pi.dev</a> domain graciously donated by
-  <br /><br />
-  <a href="https://exe.dev"><img src="packages/coding-agent/docs/images/exy.png" alt="Exy mascot" width="48" /><br />exe.dev</a>
-</p>
+open-dmo is free software under the GNU Affero General Public License, version 3 only ([LICENSE](LICENSE)), without any warranty. You may use, change and share it. Whoever shares a changed version, or lets people use one over a network, gives them its source under the same license.
+
+Built on a fork of [pi](https://github.com/badlogic/pi-mono), Copyright (c) 2025 Mario Zechner, MIT. That notice and those of the bundled components are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

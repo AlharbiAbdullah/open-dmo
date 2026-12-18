@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4138"
+    name: Nada Al-Asmari
+    title: Data Owner
+    email: nada.alasmari@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4139"
+    name: Mishal Al-Ruwaili
+    title: Business / Technical Data Steward
+    email: mishal.alruwaili@dmo.gov.sa
+    authority: lead
+    reports_to: ["4138"]
+    status: active
+  - id: "4140"
+    name: Arwa Al-Harbi
+    title: Data Custodian / SME
+    email: arwa.alharbi@dmo.gov.sa
+    authority: member
+    reports_to: ["4139", "4138"]
+    status: active
+  - id: "4188"
+    name: Sameer Al-Jasser
+    title: Senior Business Data Steward
+    email: sameer.aljasser@dmo.gov.sa
+    authority: member
+    reports_to: ["4139"]
+    status: active
+  - id: "4189"
+    name: Ruba Al-Madani
+    title: Technical Data Steward
+    email: ruba.almadani@dmo.gov.sa
+    authority: member
+    reports_to: ["4139"]
+    status: active
+  - id: "4190"
+    name: Dhai Al-Rumayyan
+    title: Junior Data Custodian
+    email: dhai.alrumayyan@dmo.gov.sa
+    authority: member
+    reports_to: ["4188"]
+    status: active
+  - id: "4191"
+    name: Hamzah Al-Juraid
+    title: Junior Data Steward
+    email: hamzah.aljuraid@dmo.gov.sa
+    authority: member
+    reports_to: ["4188"]
+    status: active

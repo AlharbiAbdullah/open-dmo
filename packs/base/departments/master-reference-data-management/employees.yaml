@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4117"
+    name: Dana Al-Salem
+    title: MDM Manager
+    email: dana.alsalem@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4118"
+    name: Bandar Al-Asmari
+    title: Master Data Specialist
+    email: bandar.alasmari@dmo.gov.sa
+    authority: member
+    reports_to: ["4160"]
+    status: active
+  - id: "4119"
+    name: Lama Al-Ruwaili
+    title: Reference Data / Domain Analyst
+    email: lama.alruwaili@dmo.gov.sa
+    authority: member
+    reports_to: ["4160"]
+    status: active
+  - id: "4160"
+    name: Dalal Al-Fawzan
+    title: Master Data Lead
+    email: dalal.alfawzan@dmo.gov.sa
+    authority: lead
+    reports_to: ["4117"]
+    status: active
+  - id: "4161"
+    name: Meshari Al-Muhanna
+    title: Senior Master Data Specialist
+    email: meshari.almuhanna@dmo.gov.sa
+    authority: member
+    reports_to: ["4160"]
+    status: active
+  - id: "4162"
+    name: Basma Al-Shalhoub
+    title: Junior Master Data Analyst
+    email: basma.alshalhoub@dmo.gov.sa
+    authority: member
+    reports_to: ["4161"]
+    status: active
+  - id: "4163"
+    name: Saud Al-Buainain
+    title: Junior Reference Data Analyst
+    email: saud.albuainain@dmo.gov.sa
+    authority: member
+    reports_to: ["4161"]
+    status: active

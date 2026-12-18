@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .nP   { font-size: 13px; font-weight: 700; fill: #faf9f6; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .rdT  { font-size: 12px; font-weight: 700; fill: #b91c1c; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 10 · MODES &amp; TIERS</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Two modes, three tiers, one hard rule</text>
+  <text x="48" y="150" class="sub">/ask is the default and read-only. /act is explicit. Your tier sets the friction. Destructive actions always confirm.</text>
+
+  <!-- modes -->
+  <text x="48" y="200" class="step">MODES · EVERY SESSION IS IN EXACTLY ONE</text>
+
+  <rect x="48" y="212" width="540" height="212" rx="14" class="card"/>
+  <rect x="48" y="212" width="5" height="212" rx="2.5" fill="#189a52"/>
+  <text x="70" y="242" class="n">/ask</text>
+  <rect x="120" y="226" width="86" height="24" rx="12" fill="#e9f6ee"/>
+  <text x="163" y="243" text-anchor="middle" class="grT">DEFAULT</text>
+  <text x="566" y="242" text-anchor="end" class="grT">read-only</text>
+  <line x1="70" y1="260" x2="566" y2="260" class="hl"/>
+  <text x="70" y="288" class="code">filesystem.read/list</text>
+  <text x="70" y="308" class="code">knowledge-base.lookup</text>
+  <text x="70" y="328" class="code">activity.read</text>
+  <text x="330" y="288" class="d">"draft a governance policy"</text>
+  <text x="330" y="308" class="d">"what's in my /pending?"</text>
+  <text x="330" y="328" class="d">"explain NDMO-DC.3"</text>
+  <text x="70" y="366" class="d">observe, surface, draft — the agent can never touch office state</text>
+  <text x="70" y="398" class="grT">where most of the day happens</text>
+
+  <rect x="612" y="212" width="540" height="212" rx="14" class="card"/>
+  <rect x="612" y="212" width="5" height="212" rx="2.5" fill="#d97706"/>
+  <text x="634" y="242" class="n">/act</text>
+  <rect x="684" y="226" width="150" height="24" rx="12" fill="#fdf3e3"/>
+  <text x="759" y="243" text-anchor="middle" class="amT">EXPLICIT OPT-IN</text>
+  <text x="1130" y="242" text-anchor="end" class="amT">writes, sandboxed</text>
+  <line x1="634" y1="260" x2="1130" y2="260" class="hl"/>
+  <text x="634" y="288" class="code">filesystem.write</text>
+  <text x="634" y="308" class="code">activity.append</text>
+  <text x="634" y="328" class="code">tasks.create/update</text>
+  <text x="894" y="288" class="d">write a draft to output/</text>
+  <text x="894" y="308" class="d">create a task on the Board</text>
+  <text x="894" y="328" class="d">log an activity entry</text>
+  <text x="634" y="366" class="d">writes confined to output/, activity/, scratch/ — task state moves</text>
+  <text x="634" y="384" class="d">only through the validated task tools</text>
+  <text x="634" y="410" class="amT">act, then log it — with your name on it</text>
+
+  <!-- tiers -->
+  <text x="48" y="478" class="step">TIERS · INSIDE /ACT, FRICTION IS SET PER PERSON</text>
+
+  <rect x="48" y="490" width="352" height="180" rx="14" class="card"/>
+  <rect x="48" y="490" width="5" height="180" rx="2.5" fill="#2563eb"/>
+  <text x="70" y="520" class="n">guarded</text>
+  <g fill="#2563eb"><circle cx="352" cy="515" r="5"/><circle cx="368" cy="515" r="5"/><circle cx="384" cy="515" r="5"/></g>
+  <text x="70" y="546" class="d">asks before EVERY single write.</text>
+  <text x="70" y="564" class="d">No carry-over between actions.</text>
+  <text x="70" y="592" class="mut">default for new installs</text>
+  <text x="70" y="644" class="d" font-weight="700">cautious users · sensitive roles</text>
+
+  <rect x="424" y="490" width="352" height="180" rx="14" class="card"/>
+  <rect x="424" y="490" width="5" height="180" rx="2.5" fill="#2563eb"/>
+  <text x="446" y="520" class="n">balanced</text>
+  <g><circle cx="728" cy="515" r="5" fill="#2563eb"/><circle cx="744" cy="515" r="5" fill="#2563eb"/><circle cx="760" cy="515" r="5" fill="none" stroke="#2563eb" stroke-width="1.5"/></g>
+  <text x="446" y="546" class="d">asks ONCE per action-type per</text>
+  <text x="446" y="564" class="d">session; same-type repeats proceed.</text>
+  <text x="446" y="592" class="mut">first write to output/ asks, the rest flow</text>
+  <text x="446" y="644" class="d" font-weight="700">the middle ground · most users</text>
+
+  <rect x="800" y="490" width="352" height="180" rx="14" class="card"/>
+  <rect x="800" y="490" width="5" height="180" rx="2.5" fill="#2563eb"/>
+  <text x="822" y="520" class="n">autonomous</text>
+  <g><circle cx="1104" cy="515" r="5" fill="#2563eb"/><circle cx="1120" cy="515" r="5" fill="none" stroke="#2563eb" stroke-width="1.5"/><circle cx="1136" cy="515" r="5" fill="none" stroke="#2563eb" stroke-width="1.5"/></g>
+  <text x="822" y="546" class="d">one session-level handshake,</text>
+  <text x="822" y="564" class="d">then the agent acts freely.</text>
+  <text x="822" y="592" class="mut">type /act, confirm once, work flows</text>
+  <text x="822" y="644" class="d" font-weight="700">power users · trusted roles</text>
+
+  <!-- hard rule -->
+  <rect x="48" y="694" width="1104" height="56" rx="14" fill="#1c1a16"/>
+  <text x="70" y="728" class="nP">HARD RULE</text>
+  <text x="200" y="720" class="cap" fill="#e8a9a3">destructive actions always confirm, whatever the tier</text>
+  <text x="200" y="740" class="cap" fill="#98948a">the tool declares destructive (the floor) — an agent can add flags, never subtract</text>
+
+  <!-- footer -->
+  <line x1="48" y1="774" x2="1152" y2="774" class="hl"/>
+  <g transform="translate(28,758) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="806" text-anchor="end" class="cap">no shell ships today — DB read-only connectors, a DQ profiler, and email drafts land as later, tier-gated stages</text>
+</svg>

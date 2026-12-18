@@ -1,0 +1,16 @@
+# Department roster — one row per person whose HOME is this department.
+employees:
+  - id: nora
+    name: Nora Almutairi
+    title: BI Manager
+    email: nora.almutairi@dmo.gov.sa
+    authority: manager
+    reports_to: [salem]
+    status: active
+  - id: faisal
+    name: Faisal Aldossari
+    title: BI Developer
+    email: faisal.aldossari@dmo.gov.sa
+    authority: member
+    reports_to: [nora]
+    status: active

@@ -1,0 +1,15 @@
+# Data domains and ownership — who owns and who stewards each data domain.
+# SKELETON (FILL-ME): the CDO or DMO Manager fills this at hub setup; it is
+# the entity's data ownership model. Agents cite it when a deliverable or
+# question touches a domain ("who owns customer data?").
+# `opendmo doctor` flags this file until no FILL-ME remains.
+#
+# owner:   the capability accountable for the domain (decisions, quality targets)
+# steward: the capability doing day-to-day definitions, quality, and access work
+domains:
+  - name: FILL-ME (e.g. Human Resources)
+    description: FILL-ME (what data lives here)
+    owner: FILL-ME (a capability id from capabilities/, e.g. data-steward)
+    steward: FILL-ME
+    systems: FILL-ME (source systems, brief list)
+    classification: FILL-ME (public | internal | confidential | secret)

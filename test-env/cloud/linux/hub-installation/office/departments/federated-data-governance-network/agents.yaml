@@ -1,0 +1,43 @@
+# Agents = a pure work assignment: one person doing one capability in this
+# department (the folder IS the department). The org chart — authority,
+# reports_to — lives on the employee in employees.yaml, not here.
+#
+# Id scheme (edit to your own convention): <dept-code>-<DEPT-TAG>-<employee-number>,
+# e.g. 2100-ANYL-4132. The id is any unique string. capability_id names a
+# blueprint in knowledge-base/capabilities/; run `opendmo hub doctor .`.
+agents:
+  - id: 2300-FDGN-4138
+    employee_id: "4138"
+    capability_id: data-owner
+    capacity: 5
+    status: available
+  - id: 2300-FDGN-4139
+    employee_id: "4139"
+    capability_id: data-steward
+    capacity: 4
+    status: available
+  - id: 2300-FDGN-4140
+    employee_id: "4140"
+    capability_id: data-custodian
+    capacity: 4
+    status: available
+  - id: 2300-FDGN-4188
+    employee_id: "4188"
+    capability_id: data-steward
+    capacity: 4
+    status: available
+  - id: 2300-FDGN-4189
+    employee_id: "4189"
+    capability_id: data-steward
+    capacity: 4
+    status: available
+  - id: 2300-FDGN-4190
+    employee_id: "4190"
+    capability_id: data-custodian
+    capacity: 2
+    status: available
+  - id: 2300-FDGN-4191
+    employee_id: "4191"
+    capability_id: data-steward
+    capacity: 2
+    status: available

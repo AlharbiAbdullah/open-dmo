@@ -1,0 +1,5 @@
+# Agents = a pure work assignment: one person doing one capability in this
+# department (the folder IS the department). Hub administration is human
+# work — admins usually need no agent rows here; add them only if this
+# department takes on office work of its own.
+agents: []

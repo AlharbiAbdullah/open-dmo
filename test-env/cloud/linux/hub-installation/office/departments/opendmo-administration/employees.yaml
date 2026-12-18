@@ -1,0 +1,7 @@
+# The hub's administrators — seeded by `opendmo hub create` (it prompts for
+# each admin's id and name; the first becomes this department's manager,
+# reporting to the office's root manager). People homed HERE are the only
+# ones who can run `opendmo hub ...` commands. Add or remove admins like any
+# other roster edit: change this file on the hub, commit, run
+# `opendmo hub doctor`.
+employees: []

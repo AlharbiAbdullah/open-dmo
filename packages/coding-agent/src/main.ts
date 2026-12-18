@@ -15,7 +15,17 @@ import { listModels } from "./cli/list-models.ts";
 import { createProjectTrustContext } from "./cli/project-trust.ts";
 import { selectSession } from "./cli/session-picker.ts";
 import { shouldRunFirstTimeSetup, showFirstTimeSetup, showStartupSelector } from "./cli/startup-ui.ts";
-import { ENV_SESSION_DIR, expandTildePath, getAgentDir, getPackageDir, VERSION } from "./config.ts";
+import {
+	APP_NAME,
+	ENV_OFFLINE,
+	ENV_SESSION_DIR,
+	ENV_SKIP_VERSION_CHECK,
+	ENV_STARTUP_BENCHMARK,
+	expandTildePath,
+	getAgentDir,
+	getPackageDir,
+	VERSION,
+} from "./config.ts";
 import { type CreateAgentSessionRuntimeFactory, createAgentSessionRuntime } from "./core/agent-session-runtime.ts";
 import {
 	type AgentSessionRuntimeDiagnostic,
@@ -45,11 +55,24 @@ import { hasTrustRequiringProjectResources, ProjectTrustStore } from "./core/tru
 import { runMigrations, showDeprecationWarnings } from "./migrations.ts";
 import { InteractiveMode, runPrintMode, runRpcMode } from "./modes/index.ts";
 import { initTheme, stopThemeWatcher } from "./modes/interactive/theme/theme.ts";
+import {
+	handleOpendmoCommand,
+	joinOffice,
+	renderHubStatus,
+	requireHubAdmin,
+	resolveJoinSource,
+	welcomeLine,
+} from "./opendmo/cli.ts";
+import { getOpendmoDir, officeJoined, renderProviderConfig } from "./opendmo/config.ts";
+import { currentSystemPrompt } from "./opendmo/extension.ts";
+import { hubPresence } from "./opendmo/hub.ts";
+import { askField, tilde } from "./opendmo/term.ts";
+import { STRIPPED_BUILTIN_TOOLS } from "./opendmo/tools/registry.ts";
 import { handleConfigCommand, handlePackageCommand } from "./package-manager-cli.ts";
 import { isLocalPath, normalizePath, resolvePath } from "./utils/paths.ts";
 import { cleanupWindowsSelfUpdateQuarantine } from "./utils/windows-self-update.ts";
 
-const EXTENSION_LOAD_FAILURE_HINT = 'Hint: Start without extensions using "pi -ne".';
+const EXTENSION_LOAD_FAILURE_HINT = `Hint: Start without extensions using "${APP_NAME} -ne".`;
 
 /**
  * Read all content from piped stdin.
@@ -431,18 +454,11 @@ function buildSessionOptions(
 	// API key from CLI - set in authStorage
 	// (handled by caller before createAgentSession)
 
-	// Tools
-	if (parsed.noTools) {
-		options.noTools = "all";
-	} else if (parsed.noBuiltinTools) {
-		options.noTools = "builtin";
-	}
-	if (parsed.tools) {
-		options.tools = [...parsed.tools];
-	}
-	if (parsed.excludeTools) {
-		options.excludeTools = [...parsed.excludeTools];
-	}
+	// Tools — open-dmo: the engine's coding tools never reach the DMO agent
+	// surface (v0.1 hard constraint; see .agent/decisions.md). CLI tool flags
+	// cannot re-enable them.
+	options.noTools = "builtin";
+	options.excludeTools = [...STRIPPED_BUILTIN_TOOLS];
 
 	return { options, cliThinkingFromModel, diagnostics };
 }
@@ -467,10 +483,10 @@ export interface MainOptions {
 
 export async function main(args: string[], options?: MainOptions) {
 	resetTimings();
-	const offlineMode = args.includes("--offline") || isTruthyEnvFlag(process.env.PI_OFFLINE);
+	const offlineMode = args.includes("--offline") || isTruthyEnvFlag(process.env[ENV_OFFLINE]);
 	if (offlineMode) {
-		process.env.PI_OFFLINE = "1";
-		process.env.PI_SKIP_VERSION_CHECK = "1";
+		process.env[ENV_OFFLINE] = "1";
+		process.env[ENV_SKIP_VERSION_CHECK] = "1";
 	}
 
 	if (process.platform === "win32") {
@@ -482,6 +498,12 @@ export async function main(args: string[], options?: MainOptions) {
 	const bootstrapSettingsManager = SettingsManager.create(cwd, agentDir, { projectTrusted: false });
 	applyHttpProxySettings(bootstrapSettingsManager.getGlobalSettings().httpProxy);
 	configureHttpDispatcher();
+
+	// open-dmo namespaces (hub, employee, office, board, task) — src/opendmo/cli.ts
+	if (await handleOpendmoCommand(args)) {
+		process.exit(process.exitCode ?? 0);
+		return;
+	}
 
 	if (await handlePackageCommand(args, { extensionFactories: options?.extensionFactories })) {
 		const exitCode = process.exitCode ?? 0;
@@ -666,7 +688,11 @@ export async function main(args: string[], options?: MainOptions) {
 				noPromptTemplates: parsed.noPromptTemplates,
 				noThemes: parsed.noThemes,
 				noContextFiles: parsed.noContextFiles,
-				systemPrompt: parsed.systemPrompt,
+				// open-dmo: the DMO prompt replaces the coding prompt; composed in
+				// one place (src/opendmo/prompt.ts) from the extension's session
+				// state (mode, active agent, me/entity) — /ask //act //switch
+				// trigger ctx.reload() which re-runs this closure.
+				systemPromptOverride: () => currentSystemPrompt(),
 				appendSystemPrompt: parsed.appendSystemPrompt,
 				extensionFactories: options?.extensionFactories,
 			},
@@ -733,6 +759,94 @@ export async function main(args: string[], options?: MainOptions) {
 		};
 	};
 	time("createRuntime");
+
+	// Re-render the provider registry from the RESOLVED LLM config (personal
+	// override > synced system/llm.yaml > defaults) on every start, all modes —
+	// an office edit to the model or key propagates on the next launch, no
+	// rejoin. Failures degrade to the existing models.json, never block.
+	if (officeJoined()) {
+		try {
+			renderProviderConfig(getOpendmoDir());
+		} catch (error) {
+			console.error(chalk.yellow(`office LLM config: ${error instanceof Error ? error.message : String(error)}`));
+		}
+	}
+
+	// First TUI run with no office joined: the hub machine gets the admin status
+	// banner; everyone else is offered the join flow BEFORE the runtime composes,
+	// so this very session sees the office (files + agent/models.json).
+	// Gated on the interactive mode decision + a TTY — print/rpc/headless runs can
+	// never reach this prompt.
+	// Metadata commands (--help, --list-models) must answer and exit — never
+	// interrogate an unjoined machine (same guard as first-time setup above).
+	if (appMode === "interactive" && process.stdin.isTTY && !parsed.help && parsed.listModels === undefined) {
+		if (officeJoined()) {
+			// A joined layer on the hub machine is re-checked against the CURRENT
+			// admin roster on every startup — a join made during the empty-admin
+			// bootstrap (or via an explicit --join around the badge-in flow) must
+			// not outlive the seeding of real admins. Layers joined to a different
+			// office pass: working here against another hub is documented.
+			const ownHub = hubPresence();
+			if (ownHub) {
+				try {
+					requireHubAdmin(ownHub, "work");
+				} catch (error) {
+					console.error(error instanceof Error ? error.message : String(error));
+					process.exit(1);
+				}
+			}
+		} else {
+			// The hub machine: status page, then badge in. The roster is the identity
+			// authority — the account types ONLY an employee id; joinOffice resolves
+			// the name from the seat and refuses anyone not homed in
+			// opendmo-administration (only admins work on the hub box). Enter skips:
+			// the status page alone stays useful. A joined admin gets the normal TUI
+			// without any of this.
+			const hub = hubPresence();
+			if (hub) {
+				console.log(`${renderHubStatus(hub)}\n`);
+				const answer = await askField("Employee id", { note: "Enter to exit" });
+				if (!answer) {
+					process.exit(0);
+				}
+				try {
+					const joined = await joinOffice(hub.joinFile, { employee: answer, localHub: hub });
+					console.log(`${welcomeLine(joined, undefined, { launchHint: false })}\n`);
+				} catch (error) {
+					console.error(error instanceof Error ? error.message : String(error));
+					process.exit(1);
+				}
+			} else {
+				// A join file sitting in the working dir becomes the offered default
+				// (same discovery as `opendmo employee create`).
+				const discovered = resolveJoinSource(cwd);
+				console.log(chalk.dim("No office joined yet."));
+				const answer =
+					discovered.kind === "join"
+						? await askField("Join office", {
+								hint: `found ${tilde(discovered.path)}`,
+								note: 'Enter = join · a path · "skip"',
+							})
+						: await askField("Path to office-join.yaml", {
+								hint: "CLI: opendmo employee create",
+								note: "Enter = skip",
+							});
+				const joinPath =
+					discovered.kind === "join" && answer === "" ? discovered.path : answer === "skip" ? "" : answer;
+				if (joinPath) {
+					try {
+						const joined = await joinOffice(joinPath);
+						console.log(`${welcomeLine(joined, undefined, { launchHint: false })}`);
+						console.log(chalk.dim("Office joined · starting opendmo..."));
+					} catch (error) {
+						console.error(error instanceof Error ? error.message : String(error));
+						process.exit(1);
+					}
+				}
+			}
+		}
+	}
+
 	const runtime = await createAgentSessionRuntime(createRuntime, {
 		cwd: sessionManager.getCwd(),
 		agentDir,
@@ -797,9 +911,9 @@ export async function main(args: string[], options?: MainOptions) {
 		process.exit(1);
 	}
 
-	const startupBenchmark = isTruthyEnvFlag(process.env.PI_STARTUP_BENCHMARK);
+	const startupBenchmark = isTruthyEnvFlag(process.env[ENV_STARTUP_BENCHMARK]);
 	if (startupBenchmark && appMode !== "interactive") {
-		console.error(chalk.red("Error: PI_STARTUP_BENCHMARK only supports interactive mode"));
+		console.error(chalk.red(`Error: ${ENV_STARTUP_BENCHMARK} only supports interactive mode`));
 		process.exit(1);
 	}
 

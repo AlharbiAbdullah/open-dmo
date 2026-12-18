@@ -1,0 +1,5 @@
+# dama-dmbok — SKELETAL seed file.
+# status: incomplete — content arrives with the owning agent per the roadmap.
+framework:
+  id: DAMA-DMBOK
+  status: incomplete

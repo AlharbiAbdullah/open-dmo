@@ -1,0 +1,35 @@
+@layer ui {
+	.group {
+		display: inline-flex;
+		border: 1px solid var(--hairline-strong);
+		border-radius: var(--radius-control);
+		overflow: hidden;
+	}
+
+	.segment {
+		font: inherit;
+		font-size: var(--text-sm);
+		background: var(--surface);
+		color: var(--ink-soft);
+		border: none;
+		padding: var(--space-1) var(--space-4);
+		min-block-size: 34px;
+		cursor: pointer;
+		transition: background-color var(--dur-1) var(--ease-out);
+	}
+
+	.segment + .segment {
+		border-inline-start: 1px solid var(--hairline);
+	}
+
+	.segment:disabled {
+		opacity: 0.55;
+		cursor: default;
+	}
+
+	.active {
+		background: var(--accent);
+		color: var(--accent-ink);
+		font-weight: 600;
+	}
+}

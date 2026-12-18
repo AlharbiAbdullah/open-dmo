@@ -1,0 +1,105 @@
+# NDMO — National Data Management and Personal Data Protection Standards
+# SEED SLICE: deep on governance-relevant domains only (v0.1 vertical slice).
+# status: draft — control text paraphrased; REQUIRES SME VERIFICATION against
+# the official published standard before any real entity submission.
+framework:
+  id: NDMO
+  name: National Data Management Standards
+  authority: SDAIA / NDMO
+  version: "1.5"
+  total_controls: 77
+  total_specifications: 191
+  seed_coverage: "Data Governance + Data Classification domains (deep); other domains skeletal"
+
+domains:
+  - id: DG
+    name: Data Governance
+    controls:
+      - id: NDMO-DG.1
+        title: Data Management Office establishment
+        description: >
+          The entity shall establish a Data Management Office with a formally
+          chartered mandate, endorsed by executive leadership, owning the
+          entity's data management program.
+        specifications:
+          - id: NDMO-DG.1.1
+            priority: P1
+            text: >
+              The DMO is formally chartered with a published mandate, reporting
+              line, and executive sponsor.
+          - id: NDMO-DG.1.2
+            priority: P1
+            text: >
+              DMO roles and responsibilities are defined and staffed, covering
+              governance, quality, architecture, security liaison, and
+              stewardship functions.
+      - id: NDMO-DG.2
+        title: Data governance policies
+        description: >
+          The entity shall define, approve, and maintain data governance
+          policies covering the data lifecycle.
+        specifications:
+          - id: NDMO-DG.2.1
+            priority: P1
+            text: >
+              A data governance policy exists, is approved by the entity's data
+              governance council or equivalent authority, and is reviewed on a
+              defined cycle.
+          - id: NDMO-DG.2.2
+            priority: P2
+            text: >
+              Policy statements assign accountability via a RACI covering data
+              owners, stewards, custodians, and consumers.
+      - id: NDMO-DG.3
+        title: Data governance council
+        description: >
+          The entity shall operate a data governance council that ratifies
+          policies, arbitrates cross-domain conflicts, and tracks compliance.
+        specifications:
+          - id: NDMO-DG.3.1
+            priority: P1
+            text: >
+              A council charter defines membership, quorum, cadence, and
+              decision authority; minutes and decisions are recorded.
+  - id: DC
+    name: Data Classification
+    controls:
+      - id: NDMO-DC.1
+        title: Classification scheme
+        description: >
+          The entity shall adopt a data classification scheme aligned to the
+          national framework and apply it across data assets.
+        specifications:
+          - id: NDMO-DC.1.1
+            priority: P1
+            text: >
+              A documented classification scheme with defined levels is
+              approved by governance and published to all data handlers.
+          - id: NDMO-DC.1.2
+            priority: P1
+            text: >
+              Classification ownership and escalation paths are defined; every
+              data asset in the catalog carries a classification label.
+      - id: NDMO-DC.2
+        title: Handling requirements per level
+        description: >
+          The entity shall define handling, sharing, and retention
+          requirements for each classification level.
+        specifications:
+          - id: NDMO-DC.2.1
+            priority: P2
+            text: >
+              Handling rules per level cover storage, transmission, sharing,
+              masking, and disposal.
+  - id: DQ
+    name: Data Quality
+    status: skeletal — deep content arrives with the Quality agent (v0.4)
+    controls: []
+  - id: MD
+    name: Data Catalog and Metadata
+    status: skeletal
+    controls: []
+  - id: PDP
+    name: Personal Data Protection
+    status: skeletal — PDPL specifics live in pdpl.yaml
+    controls: []

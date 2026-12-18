@@ -1,0 +1,111 @@
+.screen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* Real columns: each bucket is a column in a horizontally scrolling row.
+   RTL order comes free from flex direction. */
+.columns {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-4);
+	overflow-x: auto;
+	padding-block-end: var(--space-2);
+}
+
+.emptyState {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	color: var(--ink-faint);
+	text-align: center;
+	margin-block-start: var(--space-12);
+}
+
+.emptyState p {
+	margin: 0;
+}
+
+.emptyAction {
+	color: var(--accent);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.emptyAction:hover {
+	text-decoration: underline;
+}
+
+.error {
+	display: block;
+	background: var(--danger-soft);
+	color: var(--danger);
+	border-radius: var(--radius-control);
+	padding: var(--space-3) var(--space-4);
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	flex: 0 0 300px;
+	max-inline-size: 340px;
+}
+
+.heading {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-2);
+	font-size: var(--text-md);
+	font-weight: 600;
+	margin: 0;
+	color: var(--ink-soft);
+}
+
+.colorRed {
+	color: var(--bucket-red);
+}
+
+.colorAmber {
+	color: var(--bucket-amber);
+}
+
+.count {
+	font-size: var(--text-sm);
+	color: var(--ink-faint);
+	font-weight: 400;
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.note {
+	font-size: var(--text-xs);
+	color: var(--ink-faint);
+	font-weight: 400;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.upstreamRow {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-2) var(--space-4);
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-control);
+	font-size: var(--text-sm);
+}
+
+.upstreamCounts {
+	color: var(--ink-soft);
+}

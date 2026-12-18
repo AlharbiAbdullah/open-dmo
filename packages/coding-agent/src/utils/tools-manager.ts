@@ -5,14 +5,14 @@ import { arch, platform } from "os";
 import { join } from "path";
 import { Readable } from "stream";
 import { pipeline } from "stream/promises";
-import { APP_NAME, getBinDir } from "../config.ts";
+import { APP_NAME, ENV_OFFLINE, getBinDir, getPackageDir } from "../config.ts";
 
 const TOOLS_DIR = getBinDir();
 const NETWORK_TIMEOUT_MS = 10_000;
 const DOWNLOAD_TIMEOUT_MS = 120_000;
 
 function isOfflineModeEnabled(): boolean {
-	const value = process.env.PI_OFFLINE;
+	const value = process.env[ENV_OFFLINE];
 	if (!value) return false;
 	return value === "1" || value.toLowerCase() === "true" || value.toLowerCase() === "yes";
 }
@@ -86,8 +86,19 @@ export function getToolPath(tool: "fd" | "rg"): string | null {
 	const config = TOOLS[tool];
 	if (!config) return null;
 
-	// Check our tools directory first
-	const localPath = join(TOOLS_DIR, config.binaryName + (platform() === "win32" ? ".exe" : ""));
+	const exe = config.binaryName + (platform() === "win32" ? ".exe" : "");
+
+	// Bundled with the release payload (bin/ next to the binary): lets first run
+	// work fully offline, so an air-gapped office never needs the GitHub
+	// download below. getPackageDir() is the install dir for the compiled
+	// binary; a dev checkout simply has no bin/ here and falls through.
+	const bundledPath = join(getPackageDir(), "bin", exe);
+	if (existsSync(bundledPath)) {
+		return bundledPath;
+	}
+
+	// Then the runtime download cache (a previously downloaded copy).
+	const localPath = join(TOOLS_DIR, exe);
 	if (existsSync(localPath)) {
 		return localPath;
 	}
@@ -351,13 +362,13 @@ export async function ensureTool(tool: "fd" | "rg", silent: boolean = false): Pr
 
 	// Tool not found - download it
 	if (!silent) {
-		console.log(chalk.dim(`${config.name} not found. Downloading...`));
+		console.log(chalk.dim(`▸ downloading ${config.name} (first run)`));
 	}
 
 	try {
 		const path = await downloadTool(tool);
 		if (!silent) {
-			console.log(chalk.dim(`${config.name} installed to ${path}`));
+			console.log(chalk.dim(`✓ ${config.name} ready`));
 		}
 		return path;
 	} catch (e) {

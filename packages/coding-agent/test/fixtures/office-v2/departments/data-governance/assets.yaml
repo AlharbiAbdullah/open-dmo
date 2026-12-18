@@ -1,0 +1,5 @@
+assets:
+  - id: policy-register
+    name: Policy Register
+    type: register
+    owner: maha

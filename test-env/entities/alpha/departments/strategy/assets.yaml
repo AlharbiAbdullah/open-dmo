@@ -1,0 +1,22 @@
+# What this department owns; each asset has ONE owner (an employee id).
+assets:
+  - id: strategy-initiative
+    name: Strategy Initiative workflow
+    type: workflow
+    owner: sara
+  - id: executive-report
+    name: Executive Report workflow
+    type: workflow
+    owner: sara
+  - id: cross-branch-decision
+    name: Cross Branch Decision workflow
+    type: workflow
+    owner: sara
+  - id: final-signoff
+    name: Final Signoff workflow
+    type: workflow
+    owner: sara
+  - id: executive-escalation
+    name: Executive Escalation workflow
+    type: workflow
+    owner: sara

@@ -1,0 +1,10 @@
+# This department's people — the org chart lives on the humans:
+#   authority manager|lead|member (exactly one manager per department),
+#   reports_to = employee ids. Escalation is derived from the manager's reports_to.
+employees:
+  - id: abdullah
+    name: Abdullah Alharbi
+    title: Data Management Manager
+    authority: manager
+    reports_to: [salem]
+    status: active

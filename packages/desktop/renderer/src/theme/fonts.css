@@ -1,0 +1,12 @@
+/* Font stacks are defined in tokens.css (--font-sans / --font-mono).
+   The actual woff2 @font-face rules come from @fontsource imports in
+   main.tsx (bundled, self-hosted: the air gap allows no font CDN).
+   IBM Plex Sans carries Latin; Arabic glyphs fall through to
+   IBM Plex Sans Arabic. No italics anywhere: Arabic has none, so
+   emphasis is weight + color across both scripts. */
+
+em,
+i {
+	font-style: normal;
+	font-weight: 600;
+}

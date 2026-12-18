@@ -1,0 +1,109 @@
+.list {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+	max-inline-size: 860px;
+	margin-inline: auto;
+	inline-size: 100%;
+}
+
+.emptyState {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	color: var(--ink-faint);
+	text-align: center;
+	margin-block-start: var(--space-12);
+}
+
+.emptyState p {
+	margin: 0;
+}
+
+.emptyAction {
+	color: var(--accent);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.emptyAction:hover {
+	text-decoration: underline;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-2) var(--space-3);
+	min-block-size: 40px;
+	line-height: var(--leading-tight);
+	color: inherit;
+	text-decoration: none;
+	transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.row + .row {
+	border-block-start: 1px solid var(--hairline);
+}
+
+.row:hover {
+	background: var(--surface-raised);
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.id {
+	font-weight: 500;
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+}
+
+.reviews {
+	color: var(--attention);
+	font-size: var(--text-xs);
+}
+
+.side {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.version {
+	color: var(--ink-faint);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+}
+
+.status {
+	font-size: var(--text-xs);
+	background: var(--surface-raised);
+	color: var(--ink-soft);
+	border-radius: var(--radius-sm);
+	padding: 2px var(--space-3);
+}
+
+.signed {
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.notDrafted {
+	color: var(--ink-faint);
+	font-size: var(--text-sm);
+}
+
+.approvers {
+	color: var(--ink-faint);
+	font-size: var(--text-xs);
+}

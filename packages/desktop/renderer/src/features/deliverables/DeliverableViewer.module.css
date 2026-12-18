@@ -1,0 +1,283 @@
+.screen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	max-inline-size: 760px;
+	margin-inline: auto;
+}
+
+.missing {
+	color: var(--ink-faint);
+	text-align: center;
+	margin-block-start: var(--space-12);
+}
+
+.header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.title {
+	font-size: var(--text-2xl);
+	font-weight: 600;
+	margin: 0;
+}
+
+.banner {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-4);
+	background: var(--surface-raised);
+	color: var(--ink-soft);
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-4);
+	font-size: var(--text-sm);
+}
+
+.bannerSigned {
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.failure {
+	display: block;
+	background: var(--danger-soft);
+	color: var(--danger);
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-4);
+	font-size: var(--text-sm);
+}
+
+.versionRail {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+
+.railLabel {
+	color: var(--ink-faint);
+	font-size: var(--text-sm);
+}
+
+.versionChip {
+	font: inherit;
+	font-size: var(--text-sm);
+	background: var(--surface);
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-sm);
+	padding: 2px var(--space-3);
+	cursor: pointer;
+}
+
+.versionActive {
+	background: var(--accent);
+	color: var(--accent-ink);
+	border-color: var(--accent);
+	font-weight: 600;
+}
+
+.diffToggle {
+	font: inherit;
+	font-size: var(--text-xs);
+	background: none;
+	border: none;
+	color: var(--accent);
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+/* Reading mode: warm paper inside the dark chassis — the one surface with
+   its own ink. Document typography, comfortable measure. */
+.body {
+	background: var(--paper-doc);
+	color: var(--paper-doc-ink);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	padding: var(--space-8);
+}
+
+.body > * {
+	max-inline-size: 68ch;
+	margin-inline: auto;
+}
+
+.body h1 {
+	font-size: var(--text-xl);
+	font-weight: 600;
+}
+
+.body h2 {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+
+.body h3 {
+	font-size: var(--text-md);
+	font-weight: 600;
+}
+
+.body a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.sectionTitle {
+	font-size: var(--text-md);
+	font-weight: 600;
+	margin: 0 0 var(--space-2);
+	color: var(--ink-soft);
+}
+
+.citations {
+	margin: 0;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-control);
+	padding: var(--space-3);
+	font-size: var(--text-xs);
+	direction: ltr;
+	text-align: start;
+	overflow-x: auto;
+}
+
+.actions {
+	display: flex;
+	gap: var(--space-2);
+}
+
+.signButton {
+	font: inherit;
+	font-weight: 600;
+	background: var(--accent);
+	color: var(--accent-ink);
+	border: none;
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-6);
+	min-block-size: 40px;
+	cursor: pointer;
+}
+
+.signButton:disabled,
+.secondary:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.secondary {
+	font: inherit;
+	background: var(--surface);
+	color: var(--ink);
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-4);
+	min-block-size: 40px;
+	cursor: pointer;
+}
+
+.diff {
+	margin: 0;
+	white-space: pre-wrap;
+	font-family: inherit;
+	line-height: var(--leading);
+}
+
+.diffAdded {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.diffRemoved {
+	background: var(--danger-soft);
+	color: var(--danger);
+	text-decoration: line-through;
+}
+
+.modalBody {
+	margin: 0;
+	color: var(--ink-soft);
+}
+
+.textarea {
+	font: inherit;
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-3);
+}
+
+.stampMark {
+	color: var(--accent);
+	flex-shrink: 0;
+}
+
+.stampIn {
+	animation: stamp-in var(--dur-3) var(--ease-out);
+}
+
+@keyframes stamp-in {
+	from {
+		transform: scale(1.6);
+		opacity: 0;
+	}
+
+	60% {
+		transform: scale(0.94);
+	}
+}
+
+.attest {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--space-1) var(--space-4);
+	margin: 0;
+	font-size: var(--text-sm);
+	background: var(--surface-raised);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-control);
+	padding: var(--space-3) var(--space-4);
+}
+
+.attest dt {
+	color: var(--ink-faint);
+}
+
+.attest dd {
+	margin: 0;
+	font-weight: 500;
+}
+
+.citationList {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.citationRow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+	padding: var(--space-2) var(--space-3);
+	font-size: var(--text-xs);
+}
+
+.citationRow + .citationRow {
+	border-block-start: 1px solid var(--hairline);
+}
+
+.citationKey {
+	color: var(--ink-faint);
+	font-family: var(--font-mono);
+}
+
+.citationField {
+	display: inline-flex;
+	gap: var(--space-1);
+	align-items: baseline;
+}

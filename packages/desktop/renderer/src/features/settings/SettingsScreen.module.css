@@ -1,0 +1,128 @@
+.screen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	max-inline-size: 560px;
+	margin-inline: auto;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.title {
+	font-size: var(--text-md);
+	font-weight: 600;
+	margin: 0;
+	color: var(--ink-soft);
+}
+
+.choices {
+	display: flex;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+
+.choice {
+	font: inherit;
+	background: var(--surface);
+	border: 1px solid var(--hairline-strong);
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-4);
+	min-block-size: 40px;
+	cursor: pointer;
+	color: var(--ink);
+	transition:
+		background-color var(--dur-1) var(--ease-out),
+		border-color var(--dur-1) var(--ease-out);
+}
+
+.choiceActive {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
+	font-weight: 600;
+}
+
+.note {
+	margin: 0;
+	color: var(--ink-soft);
+	font-size: var(--text-sm);
+}
+
+.button {
+	font: inherit;
+	font-weight: 600;
+	background: var(--accent);
+	color: var(--accent-ink);
+	border: none;
+	border-radius: var(--radius-control);
+	padding: var(--space-2) var(--space-4);
+	min-block-size: 40px;
+	cursor: pointer;
+	align-self: flex-start;
+}
+
+.agents {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.agentRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-2) var(--space-3);
+	min-block-size: 40px;
+	line-height: var(--leading-tight);
+	font-size: var(--text-sm);
+}
+
+.agentRow + .agentRow {
+	border-block-start: 1px solid var(--hairline);
+}
+
+.agentStatus {
+	color: var(--ink-faint);
+}
+
+.advancedToggle {
+	font: inherit;
+	font-size: var(--text-sm);
+	background: none;
+	border: none;
+	color: var(--ink-faint);
+	cursor: pointer;
+	text-align: start;
+	padding: 0;
+}
+
+.advanced {
+	margin: 0;
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--space-1) var(--space-4);
+	font-size: var(--text-sm);
+}
+
+.advanced dt {
+	color: var(--ink-faint);
+}
+
+.advanced dd {
+	margin: 0;
+}
+
+.insecure {
+	color: var(--attention);
+}

@@ -1,0 +1,32 @@
+# NCA ECC — Essential Cybersecurity Controls (ECC-2)
+# status: draft — governance/data-relevant subset only; REQUIRES SME
+# VERIFICATION against the official NCA publication.
+framework:
+  id: NCA-ECC
+  name: Essential Cybersecurity Controls
+  authority: National Cybersecurity Authority
+  version: ECC-2
+  seed_coverage: "data classification + protection controls relevant to DMO governance work"
+
+domains:
+  - id: ECC-2-3
+    name: Information System and Information Processing Facilities Protection
+    controls:
+      - id: ECC-2-3-1-1
+        title: Data classification levels
+        text: >
+          Data and information shall be classified per the entity's adopted
+          scheme; cybersecurity requirements apply per classification level.
+      - id: ECC-2-3-2-1
+        title: Classification ownership
+        text: >
+          Ownership and responsibilities for classified data, including
+          escalation on misclassification, shall be defined.
+  - id: ECC-2-8
+    name: Data and Information Protection
+    controls:
+      - id: ECC-2-8-1
+        title: Protection of data in transit and at rest
+        text: >
+          Data shall be protected in transit and at rest using approved
+          cryptographic and access-control measures per classification level.

@@ -1,0 +1,4 @@
+id: data-management
+name: Data Management
+purpose: Own data architecture, data engineering, pipelines, models, and source onboarding.
+wip_limit: 12

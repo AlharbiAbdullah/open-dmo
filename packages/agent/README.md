@@ -485,4 +485,4 @@ These low-level streams are observational. They preserve event order, but they d
 
 ## License
 
-MIT
+AGPL-3.0-only ([LICENSE](../../LICENSE)). Built on [pi](https://github.com/badlogic/pi-mono) by Mario Zechner, MIT ([notice](../../THIRD-PARTY-NOTICES.md)).

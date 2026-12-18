@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family='"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace'>
+  <style>
+    .w    { font-size: 20px; font-weight: 700; fill: #1c1a16; letter-spacing: 0.5px; }
+    .fig  { font-size: 12px; font-weight: 700; fill: #8a8578; letter-spacing: 3px; }
+    .h1   { font-size: 30px; font-weight: 700; fill: #1c1a16; }
+    .sub  { font-size: 14px; fill: #6d6a60; }
+    .n    { font-size: 13px; font-weight: 700; fill: #1c1a16; }
+    .nP   { font-size: 13px; font-weight: 700; fill: #faf9f6; }
+    .d    { font-size: 12px; fill: #4d4a42; }
+    .dP   { font-size: 12px; fill: #cfccc2; }
+    .mut  { font-size: 11px; fill: #8a8578; }
+    .cap  { font-size: 12px; fill: #8a8578; }
+    .code { font-size: 12px; fill: #1c1a16; }
+    .term { font-size: 12px; fill: #e8e5dc; }
+    .step { font-size: 11px; font-weight: 700; fill: #8a8578; letter-spacing: 2px; }
+    .blT  { font-size: 11px; font-weight: 700; fill: #1d4ed8; }
+    .grT  { font-size: 11px; font-weight: 700; fill: #157a43; }
+    .amT  { font-size: 11px; font-weight: 700; fill: #b45309; }
+    .rdT  { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+    .hl   { stroke: #dcd8cd; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #dcd8cd; stroke-width: 1.5; }
+    .ar   { stroke: #55524a; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#55524a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="900" fill="#faf9f6"/>
+
+  <!-- header -->
+  <g transform="translate(46,18) scale(0.72)">
+    <g fill="none" stroke="#1c1a16" stroke-linecap="round">
+      <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+      <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.422"/>
+      <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.344"/>
+      <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.266"/>
+      <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.188"/>
+      <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+    </g>
+    <rect x="29" y="6" width="6" height="36" fill="none" stroke="#1c1a16" stroke-width="2.8"/>
+    <circle cx="17" cy="32.8" r="10.6" fill="#1c1a16"/>
+  </g>
+  <text x="110" y="51" class="w">open-dmo</text>
+  <text x="1152" y="49" text-anchor="end" class="fig">FIG 11 · THE HANDOFF</text>
+  <line x1="48" y1="80" x2="1152" y2="80" class="hl"/>
+
+  <text x="48" y="124" class="h1">Cross-department work is a linked task</text>
+  <text x="48" y="150" class="sub">No shared chats, no impersonation. Work for another department lands on their Board, owned by one of their people.</text>
+
+  <!-- step 1 -->
+  <text x="48" y="200" class="step">01 · THE BOUNDARY</text>
+  <rect x="48" y="212" width="700" height="96" rx="12" class="card"/>
+  <rect x="48" y="212" width="4" height="96" rx="2" fill="#2563eb"/>
+  <text x="66" y="240" class="n">Ziyad Al-Amri · Dashboard Developer · BI &amp; Analytics</text>
+  <text x="66" y="264" class="d">Building the Q2 executive dashboard (task-0412). One KPI sums payroll.basic —</text>
+  <text x="66" y="284" class="d">a PDPL classification ruling his department does not own.</text>
+
+  <line x1="396" y1="308" x2="396" y2="336" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 2: command -->
+  <rect x="48" y="340" width="700" height="76" rx="12" fill="#23211c"/>
+  <text x="72" y="370" class="term">&gt; /handoff task-0412 employee:4120 --department data-classification-protection</text>
+  <text x="72" y="392" class="term">    --capability data-classification-manager</text>
+
+  <line x1="396" y1="416" x2="396" y2="444" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 3: linked task -->
+  <text x="48" y="440" class="step">02 · A NEW LINKED TASK</text>
+  <rect x="48" y="448" width="700" height="110" rx="12" class="card"/>
+  <rect x="48" y="448" width="4" height="110" rx="2" fill="#d97706"/>
+  <text x="66" y="476" class="code">task-0418 · owner 4120 · data-classification-protection / data-classification-manager</text>
+  <text x="66" y="500" class="d">the link is recorded on both tasks; the handoff is authority-checked at creation and</text>
+  <text x="66" y="518" class="d">logged with Ziyad's name — nothing moves in his department, the work now lives on theirs</text>
+  <text x="66" y="542" class="amT">no routing table: the department + capability name the destination</text>
+
+  <line x1="396" y1="558" x2="396" y2="586" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 4 -->
+  <text x="48" y="582" class="step">03 · THE OTHER SIDE</text>
+  <rect x="48" y="590" width="700" height="104" rx="12" class="card"/>
+  <rect x="48" y="590" width="4" height="104" rx="2" fill="#189a52"/>
+  <text x="66" y="618" class="n">Majed Al-Harbi (Data Classification Manager) sees it in /pending</text>
+  <text x="66" y="642" class="d">his agent (1700-CLSF-4120) drafts the ruling in /ask, citing the cross-map:</text>
+  <text x="66" y="662" class="d">"payroll.basic is Confidential — OPEN-DMO-GOV-001 (NDMO-DC.3 / PDPL Art. 19)"</text>
+  <text x="66" y="682" class="grT">the agent only drafted — it moved nothing</text>
+
+  <line x1="396" y1="694" x2="396" y2="722" class="ar" marker-end="url(#a)"/>
+
+  <!-- step 5 -->
+  <text x="48" y="718" class="step">04 · THE HUMAN STAMP</text>
+  <rect x="48" y="726" width="700" height="96" rx="12" class="card"/>
+  <rect x="48" y="726" width="4" height="96" rx="2" fill="#d97706"/>
+  <text x="66" y="754" class="d">Majed reviews and moves task-0418 → done. review → done is a human-stamped,</text>
+  <text x="66" y="772" class="d">authority-gated transition (lead+ in the owning department).</text>
+  <text x="66" y="798" class="code" font-size="11">{"action":"task_moved","human_approver":"Majed Al-Harbi","tier":"guarded"}</text>
+
+  <!-- right rail: why -->
+  <rect x="788" y="212" width="364" height="330" rx="14" fill="#1c1a16"/>
+  <text x="810" y="244" class="nP">why handoffs</text>
+  <text x="810" y="274" class="dP">real offices route work as work,</text>
+  <text x="810" y="292" class="dP">not as chats — a ruling for another</text>
+  <text x="810" y="310" class="dP">department is a task on their Board</text>
+  <text x="810" y="340" class="dP">strict boundaries: each person</text>
+  <text x="810" y="358" class="dP">talks only to their own agent</text>
+  <text x="810" y="388" class="dP">the audit chain is unambiguous:</text>
+  <text x="810" y="406" class="dP">linked tasks + gated moves +</text>
+  <text x="810" y="424" class="dP">a signed activity entry per hop</text>
+  <text x="810" y="454" class="dP">escalation needs no routing</text>
+  <text x="810" y="472" class="dP">table — it walks reports_to</text>
+  <text x="810" y="514" class="cap" fill="#98948a">→ FIG 04 for the authority model</text>
+
+  <!-- right rail: loop closes -->
+  <text x="788" y="582" class="step">05 · THE LOOP CLOSES</text>
+  <rect x="788" y="590" width="364" height="232" rx="12" class="card"/>
+  <rect x="788" y="590" width="4" height="232" rx="2" fill="#2563eb"/>
+  <text x="808" y="618" class="n">Ziyad's next /pending</text>
+  <text x="808" y="646" class="code" font-size="11">[task-0418 ← 1700-CLSF] done:</text>
+  <text x="808" y="668" class="d">"payroll.basic Confidential under</text>
+  <text x="808" y="686" class="d">NDMO-DC.3 + PDPL Art. 19"</text>
+  <text x="808" y="714" class="d">he masks the column and moves</text>
+  <text x="808" y="732" class="d">task-0412 into review</text>
+  <text x="808" y="768" class="blT">the link surfaced the answer —</text>
+  <text x="808" y="784" class="blT">no email, no lost context</text>
+  <text x="808" y="806" class="grT">audit trail closed · every hop signed</text>
+
+  <!-- footer -->
+  <line x1="48" y1="846" x2="1152" y2="846" class="hl"/>
+  <g transform="translate(28,830) scale(0.62)" fill="none" stroke="#8a8578" stroke-linecap="round">
+    <line x1="35" y1="42" x2="42.28" y2="7.76" stroke-width="1.2" opacity="0.5"/>
+    <line x1="35" y1="42" x2="49.24" y2="10.03" stroke-width="1.13" opacity="0.42"/>
+    <line x1="35" y1="42" x2="55.57" y2="13.68" stroke-width="1.06" opacity="0.34"/>
+    <line x1="35" y1="42" x2="61.01" y2="18.58" stroke-width="0.99" opacity="0.27"/>
+    <line x1="35" y1="42" x2="65.31" y2="24.5" stroke-width="0.92" opacity="0.19"/>
+    <line x1="35" y1="42" x2="68.29" y2="31.18" stroke-width="0.85" opacity="0.11"/>
+  </g>
+  <text x="1152" y="878" text-anchor="end" class="cap">the same mechanic from the CLI: opendmo task handoff &lt;id&gt; --employee --department --capability</text>
+</svg>

@@ -1,0 +1,27 @@
+/* Fall-line animations. --i (line index) and --len (line length) are set
+   inline per line by Mark.tsx. The global reduced-motion rule in themes.css
+   flattens both animations to their settled state. */
+
+.topple .line {
+	stroke-dasharray: var(--len);
+	stroke-dashoffset: var(--len);
+	animation: topple 600ms cubic-bezier(0.2, 0, 0, 1) forwards;
+	animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes topple {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+.metronome .line {
+	animation: pulse 1.4s ease-in-out infinite;
+	animation-delay: calc(var(--i) * 120ms);
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 1;
+	}
+}

@@ -4,6 +4,20 @@
 
 ### Fixed
 
+- Fixed the build against fresh model lists: a provider may list models for only some of its APIs, OpenCode Go accepts OpenAI Responses and Google models, and Kimi For Coding reads the renamed `kimi-code-plan-cn` list.
+- Fixed OpenCode Grok Build on the OpenAI Responses API to send no reasoning effort, which it rejects (`supportsReasoningEffort` in `OpenAIResponsesCompat`).
+- Fixed the model list generators to exit with an error and keep the existing catalogs when a list cannot be fetched or a provider has no models left, instead of writing the rest and exiting 0. Model names from the lists are now escaped.
+
+## [0.3.1] - 2026-07-18
+
+## [0.3.0] - 2026-07-18
+
+### Breaking Changes
+
+- Renamed env vars `PI_CACHE_RETENTION` → `OPENDMO_CACHE_RETENTION` and `PI_OAUTH_CALLBACK_HOST` → `OPENDMO_OAUTH_CALLBACK_HOST` (opendmo identity separation; the `PI_*` names are ignored).
+
+### Fixed
+
 - Fixed GitHub Copilot device-code login polling to wait before the first token poll, avoiding incorrect device-code failures for some users after browser authorization ([#6187](https://github.com/earendil-works/pi/issues/6187)).
 - Fixed OpenAI Codex user-agent construction to synchronously load Node OS metadata, avoiding a startup race that could report `pi (browser)` in Node/Bun.
 - Fixed Fireworks GLM 5.2 Fast to use the OpenAI-compatible endpoint and `thinkingLevelMap`, aligning it with GLM 5.2 ([#6195](https://github.com/earendil-works/pi/issues/6195)).

@@ -1,0 +1,20 @@
+@layer ui {
+	.tip {
+		background: var(--surface-overlay);
+		color: var(--ink);
+		border: 1px solid var(--hairline-strong);
+		border-radius: var(--radius-control);
+		box-shadow: var(--shadow-pop);
+		padding: var(--space-1) var(--space-3);
+		font-size: var(--text-xs);
+		max-inline-size: 280px;
+		z-index: 20;
+		animation: tip-in var(--dur-2) var(--ease-out);
+	}
+
+	@keyframes tip-in {
+		from {
+			opacity: 0;
+		}
+	}
+}

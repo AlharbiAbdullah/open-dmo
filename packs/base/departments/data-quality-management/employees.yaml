@@ -1,0 +1,60 @@
+# This department's people — one row per person whose HOME is this
+# department (one home department per person; ids are office-wide unique).
+# The org chart lives HERE, on the humans:
+#   authority    manager | lead | member — exactly ONE manager per department
+#   reports_to   employee ids this person reports to (a senior, a lead, and/or
+#                the manager; more than one is fine). [] only at the very top.
+# Escalation is derived, never stored: this department escalates to wherever
+# its manager's reports_to points. Names below are generic placeholders —
+# replace them with your real people (numbers, names, titles, emails), then
+# run `opendmo hub doctor .`.
+employees:
+  - id: "4111"
+    name: Fahad Al-Mutairi
+    title: Data Quality Manager
+    email: fahad.almutairi@dmo.gov.sa
+    authority: manager
+    reports_to: ["4102"]
+    status: active
+  - id: "4112"
+    name: Layla Al-Subaie
+    title: Data Quality Analyst
+    email: layla.alsubaie@dmo.gov.sa
+    authority: member
+    reports_to: ["4152"]
+    status: active
+  - id: "4113"
+    name: Turki Al-Malki
+    title: Data Quality Engineer
+    email: turki.almalki@dmo.gov.sa
+    authority: member
+    reports_to: ["4152"]
+    status: active
+  - id: "4152"
+    name: Bader Al-Aqeel
+    title: Data Quality Lead
+    email: bader.alaqeel@dmo.gov.sa
+    authority: lead
+    reports_to: ["4111"]
+    status: active
+  - id: "4153"
+    name: Rana Al-Sheikh
+    title: Senior Data Quality Engineer
+    email: rana.alsheikh@dmo.gov.sa
+    authority: member
+    reports_to: ["4152"]
+    status: active
+  - id: "4154"
+    name: Shahad Al-Meshal
+    title: Junior Data Quality Analyst
+    email: shahad.almeshal@dmo.gov.sa
+    authority: member
+    reports_to: ["4153"]
+    status: active
+  - id: "4155"
+    name: Muath Al-Dakhil
+    title: Junior Data Quality Engineer
+    email: muath.aldakhil@dmo.gov.sa
+    authority: member
+    reports_to: ["4153"]
+    status: active

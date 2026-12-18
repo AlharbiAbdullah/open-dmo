@@ -1,0 +1,14 @@
+# Data domains and ownership — Beta Municipality.
+domains:
+  - name: Human Resources
+    description: employee records and payroll
+    owner: data-governance-manager
+    steward: data-steward
+    systems: municipal ERP
+    classification: confidential
+  - name: Municipal Services
+    description: permits, inspections, service requests
+    owner: data-governance-manager
+    steward: data-steward
+    systems: municipal ERP, GIS platform
+    classification: internal

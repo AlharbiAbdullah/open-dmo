@@ -1,33 +1,42 @@
 #!/usr/bin/env node
 /**
- * Release script for pi-mono
+ * Release preparation script for open-dmo.
+ *
+ * Strictly prepares working-tree changes and stops before any git commit,
+ * tag, or push so version/lockfile/shrinkwrap diffs can be reviewed through
+ * a pull request and tagged/published as separate explicit actions.
  *
  * Usage:
- *   node scripts/release.mjs <major|minor|patch>
- *   node scripts/release.mjs <x.y.z>
+ *   node scripts/release.mjs <major|minor|patch|x.y.z>
+ *   node scripts/release.mjs next-cycle
  *
- * Steps:
+ * Release prep steps (<major|minor|patch|x.y.z>):
  * 1. Check for uncommitted changes
  * 2. Bump version via npm run version:xxx or set an explicit version
  * 3. Update CHANGELOG.md files: [Unreleased] -> [version] - date
  * 4. Regenerate release artifacts
  * 5. Run checks
- * 6. Commit and tag the release
- * 7. Add new [Unreleased] section to changelogs
- * 8. Commit next-cycle changelog updates
- * 9. Push main and the tag to trigger CI publishing
+ * 6. Stop with uncommitted working-tree changes for review and PR
+ *
+ * Next-cycle prep (next-cycle):
+ * 1. Check for uncommitted changes
+ * 2. Add a fresh [Unreleased] section to each CHANGELOG.md that lacks one
+ * 3. Stop with uncommitted working-tree changes for review and PR
  */
 
-import { execSync } from "child_process";
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
-import { join } from "path";
+import { execSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const RELEASE_TARGET = process.argv[2];
 const BUMP_TYPES = new Set(["major", "minor", "patch"]);
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
 
-if (!RELEASE_TARGET || (!BUMP_TYPES.has(RELEASE_TARGET) && !SEMVER_RE.test(RELEASE_TARGET))) {
-	console.error("Usage: node scripts/release.mjs <major|minor|patch|x.y.z>");
+if (
+	!RELEASE_TARGET ||
+	(RELEASE_TARGET !== "next-cycle" && !BUMP_TYPES.has(RELEASE_TARGET) && !SEMVER_RE.test(RELEASE_TARGET))
+) {
+	console.error("Usage: node scripts/release.mjs <major|minor|patch|x.y.z|next-cycle>");
 	process.exit(1);
 }
 
@@ -35,7 +44,7 @@ function run(cmd, options = {}) {
 	console.log(`$ ${cmd}`);
 	try {
 		return execSync(cmd, { encoding: "utf-8", stdio: options.silent ? "pipe" : "inherit", ...options });
-	} catch (e) {
+	} catch {
 		if (!options.ignoreError) {
 			console.error(`Command failed: ${cmd}`);
 			process.exit(1);
@@ -63,18 +72,15 @@ function compareVersions(a, b) {
 	return 0;
 }
 
-function shellQuote(value) {
-	return `'${value.replace(/'/g, `'\\''`)}'`;
-}
-
-function stageChangedFiles() {
-	const output = run("git ls-files -m -o -d --exclude-standard", { silent: true });
-	const paths = [...new Set((output || "").split("\n").map((line) => line.trim()).filter(Boolean))];
-	if (paths.length === 0) {
-		return;
+function assertCleanTree() {
+	console.log("Checking for uncommitted changes...");
+	const status = run("git status --porcelain", { silent: true });
+	if (status?.trim()) {
+		console.error("Error: Uncommitted changes detected. Commit or stash first.");
+		console.error(status);
+		process.exit(1);
 	}
-
-	run(`git add -- ${paths.map(shellQuote).join(" ")}`);
+	console.log("  Working directory clean\n");
 }
 
 function bumpOrSetVersion(target) {
@@ -92,16 +98,16 @@ function bumpOrSetVersion(target) {
 	}
 
 	console.log(`Setting explicit version (${target})...`);
-	run(`npm version ${target} -ws --no-git-tag-version && node scripts/sync-versions.js && npm install --package-lock-only --ignore-scripts`);
+	run(
+		`npm version ${target} -ws --no-git-tag-version && node scripts/sync-versions.js && npm install --package-lock-only --ignore-scripts`,
+	);
 	return getVersion();
 }
 
 function getChangelogs() {
 	const packagesDir = "packages";
 	const packages = readdirSync(packagesDir);
-	return packages
-		.map((pkg) => join(packagesDir, pkg, "CHANGELOG.md"))
-		.filter((path) => existsSync(path));
+	return packages.map((pkg) => join(packagesDir, pkg, "CHANGELOG.md")).filter((path) => existsSync(path));
 }
 
 function updateChangelogsForRelease(version) {
@@ -116,10 +122,7 @@ function updateChangelogsForRelease(version) {
 			continue;
 		}
 
-		const updated = content.replace(
-			"## [Unreleased]",
-			`## [${version}] - ${date}`
-		);
+		const updated = content.replace("## [Unreleased]", `## [${version}] - ${date}`);
 		writeFileSync(changelog, updated);
 		console.log(`  Updated ${changelog}`);
 	}
@@ -131,29 +134,31 @@ function addUnreleasedSection() {
 
 	for (const changelog of changelogs) {
 		const content = readFileSync(changelog, "utf-8");
+		if (content.includes("## [Unreleased]")) {
+			console.log(`  Skipping ${changelog}: already has [Unreleased] section`);
+			continue;
+		}
 
 		// Insert after "# Changelog\n\n"
-		const updated = content.replace(
-			/^(# Changelog\n\n)/,
-			`$1${unreleasedSection}`
-		);
+		const updated = content.replace(/^(# Changelog\n\n)/, `$1${unreleasedSection}`);
 		writeFileSync(changelog, updated);
 		console.log(`  Added [Unreleased] to ${changelog}`);
 	}
 }
 
-// Main flow
-console.log("\n=== Release Script ===\n");
+console.log("\n=== Release Preparation Script ===\n");
+assertCleanTree();
 
-// 1. Check for uncommitted changes
-console.log("Checking for uncommitted changes...");
-const status = run("git status --porcelain", { silent: true });
-if (status && status.trim()) {
-	console.error("Error: Uncommitted changes detected. Commit or stash first.");
-	console.error(status);
-	process.exit(1);
+if (RELEASE_TARGET === "next-cycle") {
+	console.log("Adding [Unreleased] sections for next cycle...");
+	addUnreleasedSection();
+	console.log();
+	console.log("=== Prepared [Unreleased] changelog sections in the working tree ===");
+	console.log("Next steps (nothing was committed, tagged, or pushed):");
+	console.log("  1. Review git diff");
+	console.log("  2. Commit on a branch and open a PR into main");
+	process.exit(0);
 }
-console.log("  Working directory clean\n");
 
 // 2. Bump or set version
 const version = bumpOrSetVersion(RELEASE_TARGET);
@@ -169,7 +174,6 @@ console.log("Regenerating release artifacts...");
 run("npm --prefix packages/ai run generate-models");
 run("npm --prefix packages/ai run generate-image-models");
 run("npm run shrinkwrap:coding-agent");
-run("npm run install-lock:coding-agent");
 console.log();
 
 // 5. Run checks
@@ -177,28 +181,10 @@ console.log("Running checks...");
 run("npm run check");
 console.log();
 
-// 6. Commit and tag
-console.log("Committing and tagging...");
-stageChangedFiles();
-run(`git commit -m "Release v${version}"`);
-run(`git tag v${version}`);
-console.log();
-
-// 7. Add new [Unreleased] sections
-console.log("Adding [Unreleased] sections for next cycle...");
-addUnreleasedSection();
-console.log();
-
-// 8. Commit
-console.log("Committing changelog updates...");
-stageChangedFiles();
-run(`git commit -m "Add [Unreleased] section for next cycle"`);
-console.log();
-
-// 9. Push
-console.log("Pushing to remote...");
-run("git push origin main");
-run(`git push origin v${version}`);
-console.log();
-
-console.log(`=== Prepared release v${version}; CI publishing starts after the tag push ===`);
+console.log(`=== Prepared release v${version} in the working tree ===`);
+console.log("Next steps (nothing was committed, tagged, or pushed):");
+console.log("  1. Review git status and git diff (including package-lock.json and npm-shrinkwrap.json)");
+console.log(`  2. Commit on a release branch (e.g. release/v${version}) and open a PR into main`);
+console.log(`  3. After merge, tag the merged main commit and push the tag explicitly:`);
+console.log(`       git tag v${version} <merged-main-sha> && git push origin v${version}`);
+console.log("  4. Open a follow-up PR prepared with: node scripts/release.mjs next-cycle");

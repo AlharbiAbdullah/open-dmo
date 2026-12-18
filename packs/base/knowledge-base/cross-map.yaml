@@ -1,0 +1,143 @@
+# The cross-framework canonical map — open-dmo's intellectual moat.
+# Two tiers: concepts (for drafters) hold specs (for auditors); each spec maps
+# to every framework's own ID. Deliverables cite canonical + framework IDs.
+# status: draft seed (12 concepts) — grows with each agent's domain.
+concepts:
+  - canonical: OPEN-DMO-GOV-001
+    title: Data Management Office is chartered and staffed
+    summary: >
+      The entity runs a formally chartered DMO with executive sponsorship and
+      staffed core roles.
+    specs:
+      - canonical: OPEN-DMO-GOV-001.1
+        title: Formal charter with mandate and sponsor
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.1.1
+      - canonical: OPEN-DMO-GOV-001.2
+        title: Core roles defined and staffed
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.1.2
+
+  - canonical: OPEN-DMO-GOV-002
+    title: Data governance policy exists and is ratified
+    summary: >
+      An approved, maintained data governance policy with clear accountability.
+    specs:
+      - canonical: OPEN-DMO-GOV-002.1
+        title: Approved policy on a review cycle
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.2.1
+      - canonical: OPEN-DMO-GOV-002.2
+        title: Accountability assigned (RACI)
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.2.2
+
+  - canonical: OPEN-DMO-GOV-003
+    title: Governance council operates with decision authority
+    specs:
+      - canonical: OPEN-DMO-GOV-003.1
+        title: Council charter, cadence, recorded decisions
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.3.1
+
+  - canonical: OPEN-DMO-GOV-004
+    title: Data classification scheme exists
+    summary: >
+      A documented, governance-approved classification scheme covering all
+      data domains.
+    specs:
+      - canonical: OPEN-DMO-GOV-004.1
+        title: Classification levels defined and published
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DC.1.1
+          - framework: NCA-ECC
+            id: ECC-2-3-1-1
+      - canonical: OPEN-DMO-GOV-004.2
+        title: Classification ownership and escalation defined
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DC.1.2
+          - framework: NCA-ECC
+            id: ECC-2-3-2-1
+
+  - canonical: OPEN-DMO-GOV-005
+    title: Handling requirements per classification level
+    specs:
+      - canonical: OPEN-DMO-GOV-005.1
+        title: Storage/transmission/sharing/disposal rules per level
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DC.2.1
+          - framework: NCA-ECC
+            id: ECC-2-8-1
+
+  - canonical: OPEN-DMO-PDP-001
+    title: Personal data processed on a lawful basis
+    specs:
+      - canonical: OPEN-DMO-PDP-001.1
+        title: Consent or named legal basis before processing
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 5"
+
+  - canonical: OPEN-DMO-PDP-002
+    title: Collection limited to declared purpose
+    specs:
+      - canonical: OPEN-DMO-PDP-002.1
+        title: Minimum-necessary collection
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 11"
+
+  - canonical: OPEN-DMO-PDP-003
+    title: Data subjects informed before collection
+    specs:
+      - canonical: OPEN-DMO-PDP-003.1
+        title: Privacy notice covers basis, purpose, rights
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 13"
+
+  - canonical: OPEN-DMO-PDP-004
+    title: Personal data protected by defined measures
+    specs:
+      - canonical: OPEN-DMO-PDP-004.1
+        title: Organizational + technical protection measures
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 19"
+          - framework: NCA-ECC
+            id: ECC-2-8-1
+
+  - canonical: OPEN-DMO-PDP-005
+    title: Breaches notified to the competent authority
+    specs:
+      - canonical: OPEN-DMO-PDP-005.1
+        title: Breach notification per regulation timelines
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 20"
+
+  - canonical: OPEN-DMO-PDP-006
+    title: Data subject rights are honored
+    specs:
+      - canonical: OPEN-DMO-PDP-006.1
+        title: Access/correction/destruction request handling
+        framework_maps:
+          - framework: PDPL
+            article: "Art. 4"
+
+  - canonical: OPEN-DMO-GOV-006
+    title: Governance evidence is maintained for audit
+    specs:
+      - canonical: OPEN-DMO-GOV-006.1
+        title: Evidence ledger maps artifacts to specifications
+        framework_maps:
+          - framework: NDMO
+            id: NDMO-DG.2.1

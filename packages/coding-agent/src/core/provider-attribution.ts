@@ -1,4 +1,5 @@
 import type { Api, Model, ProviderHeaders } from "@earendil-works/pi-ai";
+import { APP_NAME } from "../config.ts";
 import type { SettingsManager } from "./settings-manager.ts";
 import { isInstallTelemetryEnabled } from "./telemetry.ts";
 
@@ -73,7 +74,7 @@ function getSessionHeaders(model: Model<Api>, sessionId: string | undefined): Re
 	) {
 		return undefined;
 	}
-	return { "x-opencode-session": sessionId, "x-opencode-client": "pi" };
+	return { "x-opencode-session": sessionId, "x-opencode-client": APP_NAME };
 }
 
 export function mergeProviderAttributionHeaders(

@@ -1,0 +1,18 @@
+# Personal layer — never leaves the laptop
+me.md
+config.yaml
+scratch/
+
+# Office credentials and join bundle — never synced to the hub
+office_key
+office_key.pub
+office-join.yaml
+
+# Engine state (sessions, models.json, settings) — local only
+agent/
+sessions/
+logs/
+
+# Derived cache, rebuilt locally after every sync (never synced — the one
+# file every user's sync would otherwise conflict on)
+system/activity/index.yaml
