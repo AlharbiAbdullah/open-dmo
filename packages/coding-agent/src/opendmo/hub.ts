@@ -578,11 +578,8 @@ export function createHub(options: CreateHubOptions): CreateHubResult {
 	// scp-style URL. Home-relative when the hub lives under $HOME (the normal
 	// case — `user@host:opendmo-hub/office`), absolute otherwise. An IPv6
 	// literal must be bracketed or ssh parses its colons as the path split.
-	const home = homedir();
-	const rel = relative(home, repoDir);
-	const pathPart = rel === "" || rel.startsWith("..") || isAbsolute(rel) ? repoDir : rel;
 	const hostPart = options.host.includes(":") ? `[${options.host}]` : options.host;
-	const hubUrl = `${userInfo().username}@${hostPart}:${toPosixSlashes(pathPart)}`;
+	const hubUrl = `${userInfo().username}@${hostPart}:${formatHubPath(homedir(), repoDir)}`;
 
 	const comments: string[] = ["# open-dmo office join file — send this to every employee."];
 	if (options.sharedKey) {
@@ -612,4 +609,19 @@ export function createHub(options: CreateHubOptions): CreateHubResult {
 	writePrivate(joinFile, `${comments.join("\n")}\n${stringify(joinDoc)}`);
 
 	return { hubDir, repoDir, joinFile, hubUrl, seeded, llmConfigured, keyGenerated, keyRevoked };
+}
+
+/**
+ * Format a hub repository path for an scp-style SSH URL: home-relative when
+ * strictly inside `home`, absolute otherwise (including cross-drive Windows
+ * paths where `relative()` returns an absolute path), always using POSIX `/`.
+ */
+export function formatHubPath(
+	home: string,
+	repoDir: string,
+	pathApi: { relative: typeof relative; isAbsolute: typeof isAbsolute } = { relative, isAbsolute },
+): string {
+	const rel = pathApi.relative(home, repoDir);
+	const pathPart = rel === "" || rel.startsWith("..") || pathApi.isAbsolute(rel) ? repoDir : rel;
+	return toPosixSlashes(pathPart);
 }

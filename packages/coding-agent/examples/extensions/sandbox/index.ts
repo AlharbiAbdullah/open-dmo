@@ -44,12 +44,16 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { SandboxManager } from "@anthropic-ai/sandbox-runtime";
+import { SandboxManager, SandboxRuntimeConfigSchema } from "@anthropic-ai/sandbox-runtime";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { type BashOperations, CONFIG_DIR_NAME, createBashTool, getAgentDir } from "@earendil-works/pi-coding-agent";
 
-// Explicit mirror of @anthropic-ai/sandbox-runtime's SandboxRuntimeConfig so
-// typechecking stays intact when zod is overridden to v4 (>=4.6.7 for GHSA-mrhx-c7xc-m3w5).
+// Scoped local config contract for the fields this example merges and forwards
+// to SandboxManager.initialize (upstream @anthropic-ai/sandbox-runtime@0.0.26
+// declares zod ^3.24.1, so its inferred SandboxRuntimeConfig type degrades under
+// zod v4 >=4.6.7; unused optional fields such as ripgrep, mandatoryDenySearchDepth,
+// allowPty, and seccomp are intentionally omitted here). Runtime enforcement
+// runs through SandboxRuntimeConfigSchema.parse() at the initialize boundary.
 interface SandboxNetworkConfig {
 	allowedDomains: string[];
 	deniedDomains: string[];
@@ -279,17 +283,19 @@ export default function (pi: ExtensionAPI) {
 		}
 
 		try {
-			const configExt = config as unknown as {
-				ignoreViolations?: Record<string, string[]>;
-				enableWeakerNestedSandbox?: boolean;
-			};
-
-			await SandboxManager.initialize({
+			// SandboxManager.initialize stores the config without validating it;
+			// validate at this boundary so malformed JSON fails explicitly even
+			// though upstream SandboxRuntimeConfig types degrade under zod v4.
+			const runtimeConfig = SandboxRuntimeConfigSchema.parse({
 				network: config.network,
 				filesystem: config.filesystem,
-				ignoreViolations: configExt.ignoreViolations,
-				enableWeakerNestedSandbox: configExt.enableWeakerNestedSandbox,
+				...(config.ignoreViolations !== undefined ? { ignoreViolations: config.ignoreViolations } : {}),
+				...(config.enableWeakerNestedSandbox !== undefined
+					? { enableWeakerNestedSandbox: config.enableWeakerNestedSandbox }
+					: {}),
 			});
+
+			await SandboxManager.initialize(runtimeConfig);
 
 			sandboxEnabled = true;
 			sandboxInitialized = true;

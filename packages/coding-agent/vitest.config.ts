@@ -32,7 +32,6 @@ export default defineConfig({
 		globals: true,
 		environment: "node",
 		testTimeout: 30000,
-		hookTimeout: 60000,
 		exclude: ["**/node_modules/**", "**/dist/**", ...brandCoupledUpstreamTests],
 		server: {
 			deps: {

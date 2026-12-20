@@ -1,14 +1,39 @@
-import { existsSync, mkdtempSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
-import { isAbsolute, join, relative } from "node:path";
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	renameSync,
+	rmdirSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, win32 } from "node:path";
 import spawn from "cross-spawn";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadJoinFile } from "../src/opendmo/config.ts";
-import { createHub, seedHubAdmins } from "../src/opendmo/hub.ts";
+import { createHub, formatHubPath, seedHubAdmins } from "../src/opendmo/hub.ts";
 import { ADMIN_DEPARTMENT, loadOffice } from "../src/opendmo/office.ts";
-import { toPosixSlashes } from "../src/opendmo/platform.ts";
 
 const root = mkdtempSync(join(tmpdir(), "opendmo-hub-create-"));
+
+function withControlledHome<T>(homeDir: string, fn: () => T): T {
+	mkdirSync(homeDir, { recursive: true });
+	const prevHome = process.env.HOME;
+	const prevUserProfile = process.env.USERPROFILE;
+	process.env.HOME = homeDir;
+	process.env.USERPROFILE = homeDir;
+	try {
+		return fn();
+	} finally {
+		if (prevHome === undefined) delete process.env.HOME;
+		else process.env.HOME = prevHome;
+		if (prevUserProfile === undefined) delete process.env.USERPROFILE;
+		else process.env.USERPROFILE = prevUserProfile;
+	}
+}
 
 // The office LLM every fixture office points at (same shape the shipped
 // office uses — see test-env hub-installation).
@@ -31,7 +56,9 @@ afterAll(() => {
 describe("opendmo hub create", () => {
 	it("creates a seeded working-tree hub with a keyless join file", () => {
 		const dir = join(root, "keyless-hub");
-		const result = createHub({ ...OFFICE, dir, sshDir: join(root, "keyless-ssh") });
+		const result = withControlledHome(join(root, "keyless-home"), () =>
+			createHub({ ...OFFICE, dir, sshDir: join(root, "keyless-ssh") }),
+		);
 
 		expect(gitIn(result.repoDir, "config", "core.bare")).toBe("false");
 		expect(gitIn(result.repoDir, "config", "receive.denyCurrentBranch")).toBe("updateInstead");
@@ -42,9 +69,11 @@ describe("opendmo hub create", () => {
 
 		const joinFile = loadJoinFile(result.joinFile);
 		expect(joinFile.hub_url).toBe(result.hubUrl);
-		const rel = relative(homedir(), result.repoDir);
-		const expectedPath = toPosixSlashes(rel === "" || rel.startsWith("..") || isAbsolute(rel) ? result.repoDir : rel);
-		expect(joinFile.hub_url.endsWith(`:${expectedPath}`)).toBe(true);
+		// Outside controlled $HOME/$USERPROFILE → literal absolute path (POSIX slashes on Windows).
+		const expectedAbsolutePath =
+			process.platform === "win32" ? join(dir, "office").replace(/\\/g, "/") : join(dir, "office");
+		expect(joinFile.hub_url.endsWith(`:${expectedAbsolutePath}`)).toBe(true);
+		expect(joinFile.hub_url).not.toContain("\\");
 		expect(joinFile.entity).toBe(OFFICE.entity);
 		expect(joinFile.llm?.endpoint).toBe(OFFICE.endpoint);
 		expect(joinFile.llm?.model).toBe(OFFICE.model);
@@ -53,6 +82,31 @@ describe("opendmo hub create", () => {
 		// No key was generated or authorized.
 		expect(existsSync(join(dir, "system", "office-key"))).toBe(false);
 		expect(existsSync(join(root, "keyless-ssh", "authorized_keys"))).toBe(false);
+	});
+
+	it("writes a home-relative hub_url inside HOME and formats Windows cross-drive paths as absolute POSIX paths", () => {
+		const controlledHome = join(root, "inside-home");
+		const dir = join(controlledHome, "opendmo-hub");
+		const result = withControlledHome(controlledHome, () =>
+			createHub({ ...OFFICE, dir, sshDir: join(controlledHome, ".ssh"), seed: false }),
+		);
+
+		const joinFile = loadJoinFile(result.joinFile);
+		expect(joinFile.hub_url).toBe(result.hubUrl);
+		expect(joinFile.hub_url.endsWith(":opendmo-hub/office")).toBe(true);
+		expect(joinFile.hub_url).not.toContain("\\");
+
+		// Independent Win32 path semantics (cross-drive, descendant, outside-home, equal-to-home).
+		expect(formatHubPath("C:\\Users\\admin", "D:\\hubs\\opendmo-hub\\office", win32)).toBe(
+			"D:/hubs/opendmo-hub/office",
+		);
+		expect(formatHubPath("C:\\Users\\admin", "C:\\Users\\admin\\opendmo-hub\\office", win32)).toBe(
+			"opendmo-hub/office",
+		);
+		expect(formatHubPath("C:\\Users\\admin", "C:\\ProgramData\\opendmo-hub\\office", win32)).toBe(
+			"C:/ProgramData/opendmo-hub/office",
+		);
+		expect(formatHubPath("C:\\Users\\admin", "C:\\Users\\admin", win32)).toBe("C:/Users/admin");
 	});
 
 	it("--shared-key generates a git-only key, embeds it, and stays idempotent", () => {

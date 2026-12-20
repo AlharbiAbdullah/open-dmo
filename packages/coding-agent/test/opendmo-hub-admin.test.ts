@@ -302,7 +302,7 @@ describe("the opendmo-administration admin gate (level 3)", () => {
 		spawn.sync("git", ["-c", "user.name=hub", "-c", "user.email=hub@test", "commit", "-m", "office: gate cast"], {
 			cwd: join(dir, "office"),
 		});
-	});
+	}, 60_000);
 	afterAll(() => {
 		if (realHome === undefined) delete process.env.HOME;
 		else process.env.HOME = realHome;
@@ -367,7 +367,14 @@ describe("the opendmo-administration admin gate (level 3)", () => {
 		joinAs("majed");
 		const { failed, output } = await runCli(["hub", "create"]);
 		expect(failed).toBe(true);
-		expect(output).toContain("opendmo-administration department");
+		if (process.platform === "win32") {
+			// cli.ts refuses native `hub create` on Windows before the admin check;
+			// Windows hubs use scripts/setup-hub.ps1.
+			expect(output).toContain("not available on Windows yet");
+			expect(output).toContain("scripts/setup-hub.ps1");
+		} else {
+			expect(output).toContain("opendmo-administration department");
+		}
 	});
 
 	it("a layer joined to a DIFFERENT office is refused, even on an id collision", async () => {
