@@ -79,6 +79,71 @@ interface SandboxConfig {
 	enableWeakerNestedSandbox?: boolean;
 }
 
+type SandboxState =
+	| { status: "uninitialized" }
+	| { status: "disabled"; reason: string }
+	| { status: "active"; config: SandboxConfig }
+	| { status: "failed"; reason: string };
+
+const SINGLE_LABEL_HOSTNAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isSingleLabelHostname(value: unknown): value is string {
+	return typeof value === "string" && SINGLE_LABEL_HOSTNAME_RE.test(value);
+}
+
+function replaceSingleLabelHostnamesForSchema(domains: unknown): unknown {
+	if (!Array.isArray(domains)) return domains;
+	return domains.map((entry) => (isSingleLabelHostname(entry) ? "localhost" : entry));
+}
+
+function validateRuntimeConfig(config: SandboxConfig) {
+	if (config.enabled !== undefined && typeof config.enabled !== "boolean") {
+		throw new Error("Invalid sandbox config: enabled must be a boolean");
+	}
+
+	// Upstream domainPatternSchema rejects single-label hostnames other than
+	// "localhost", even though SandboxManager's runtime matcher accepts them
+	// (e.g. deniedDomains: ["intranet"]). Substitute only RFC-1123 single-label
+	// hostnames during Zod schema validation, then restore the original values
+	// so invalid patterns ("*", "*.com", URLs, ports, non-strings) still fail.
+	const schemaNetwork = isPlainObject(config.network)
+		? {
+				...config.network,
+				allowedDomains: replaceSingleLabelHostnamesForSchema(config.network.allowedDomains),
+				deniedDomains: replaceSingleLabelHostnamesForSchema(config.network.deniedDomains),
+			}
+		: config.network;
+
+	const parsed = SandboxRuntimeConfigSchema.parse({
+		network: schemaNetwork,
+		filesystem: config.filesystem,
+		...(config.ignoreViolations !== undefined ? { ignoreViolations: config.ignoreViolations } : {}),
+		...(config.enableWeakerNestedSandbox !== undefined
+			? { enableWeakerNestedSandbox: config.enableWeakerNestedSandbox }
+			: {}),
+	});
+
+	return {
+		...parsed,
+		network: {
+			...parsed.network,
+			allowedDomains: [...config.network.allowedDomains],
+			deniedDomains: [...config.network.deniedDomains],
+		},
+	};
+}
+
+function formatBlockedMessage(state: SandboxState): string {
+	if (state.status === "failed") {
+		return `Sandbox unavailable (bash blocked): ${state.reason}`;
+	}
+	return "Sandbox not initialized (bash blocked)";
+}
+
 const DEFAULT_CONFIG: SandboxConfig = {
 	enabled: true,
 	network: {
@@ -103,28 +168,25 @@ const DEFAULT_CONFIG: SandboxConfig = {
 	},
 };
 
+function parseConfigFile(configPath: string): Partial<SandboxConfig> {
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(readFileSync(configPath, "utf-8"));
+	} catch (e) {
+		throw new Error(`Could not parse ${configPath}: ${e instanceof Error ? e.message : String(e)}`);
+	}
+	if (!isPlainObject(parsed)) {
+		throw new Error(`Invalid sandbox config in ${configPath}: expected a JSON object`);
+	}
+	return parsed as Partial<SandboxConfig>;
+}
+
 function loadConfig(cwd: string): SandboxConfig {
 	const projectConfigPath = join(cwd, CONFIG_DIR_NAME, "sandbox.json");
 	const globalConfigPath = join(getAgentDir(), "extensions", "sandbox.json");
 
-	let globalConfig: Partial<SandboxConfig> = {};
-	let projectConfig: Partial<SandboxConfig> = {};
-
-	if (existsSync(globalConfigPath)) {
-		try {
-			globalConfig = JSON.parse(readFileSync(globalConfigPath, "utf-8"));
-		} catch (e) {
-			console.error(`Warning: Could not parse ${globalConfigPath}: ${e}`);
-		}
-	}
-
-	if (existsSync(projectConfigPath)) {
-		try {
-			projectConfig = JSON.parse(readFileSync(projectConfigPath, "utf-8"));
-		} catch (e) {
-			console.error(`Warning: Could not parse ${projectConfigPath}: ${e}`);
-		}
-	}
+	const globalConfig = existsSync(globalConfigPath) ? parseConfigFile(globalConfigPath) : {};
+	const projectConfig = existsSync(projectConfigPath) ? parseConfigFile(projectConfigPath) : {};
 
 	return deepMerge(deepMerge(DEFAULT_CONFIG, globalConfig), projectConfig);
 }
@@ -133,11 +195,15 @@ function deepMerge(base: SandboxConfig, overrides: Partial<SandboxConfig>): Sand
 	const result: SandboxConfig = { ...base };
 
 	if (overrides.enabled !== undefined) result.enabled = overrides.enabled;
-	if (overrides.network) {
-		result.network = { ...base.network, ...overrides.network };
+	if (overrides.network !== undefined) {
+		result.network = isPlainObject(overrides.network)
+			? { ...base.network, ...overrides.network }
+			: (overrides.network as SandboxNetworkConfig);
 	}
-	if (overrides.filesystem) {
-		result.filesystem = { ...base.filesystem, ...overrides.filesystem };
+	if (overrides.filesystem !== undefined) {
+		result.filesystem = isPlainObject(overrides.filesystem)
+			? { ...base.filesystem, ...overrides.filesystem }
+			: (overrides.filesystem as SandboxFilesystemConfig);
 	}
 
 	const extOverrides = overrides as {
@@ -146,7 +212,7 @@ function deepMerge(base: SandboxConfig, overrides: Partial<SandboxConfig>): Sand
 	};
 	const extResult = result as { ignoreViolations?: Record<string, string[]>; enableWeakerNestedSandbox?: boolean };
 
-	if (extOverrides.ignoreViolations) {
+	if (extOverrides.ignoreViolations !== undefined) {
 		extResult.ignoreViolations = extOverrides.ignoreViolations;
 	}
 	if (extOverrides.enableWeakerNestedSandbox !== undefined) {
@@ -235,15 +301,18 @@ export default function (pi: ExtensionAPI) {
 	const localCwd = process.cwd();
 	const localBash = createBashTool(localCwd);
 
-	let sandboxEnabled = false;
-	let sandboxInitialized = false;
+	let sandboxState: SandboxState = { status: "uninitialized" };
 
 	pi.registerTool({
 		...localBash,
 		label: "bash (sandboxed)",
 		async execute(id, params, signal, onUpdate, _ctx) {
-			if (!sandboxEnabled || !sandboxInitialized) {
+			if (sandboxState.status === "disabled") {
 				return localBash.execute(id, params, signal, onUpdate);
+			}
+
+			if (sandboxState.status !== "active") {
+				throw new Error(formatBlockedMessage(sandboxState));
 			}
 
 			const sandboxedBash = createBashTool(localCwd, {
@@ -254,7 +323,20 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.on("user_bash", () => {
-		if (!sandboxEnabled || !sandboxInitialized) return;
+		if (sandboxState.status === "disabled") return;
+		if (sandboxState.status !== "active") {
+			// Return a terminal result rather than throwing or returning undefined:
+			// ExtensionRunner swallows user_bash exceptions into undefined, which
+			// causes InteractiveMode to fall through to unsandboxed local bash.
+			return {
+				result: {
+					output: formatBlockedMessage(sandboxState),
+					exitCode: 1,
+					cancelled: false,
+					truncated: false,
+				},
+			};
+		}
 		return { operations: createSandboxedBashOps() };
 	});
 
@@ -262,76 +344,76 @@ export default function (pi: ExtensionAPI) {
 		const noSandbox = pi.getFlag("no-sandbox") as boolean;
 
 		if (noSandbox) {
-			sandboxEnabled = false;
+			sandboxState = { status: "disabled", reason: "Sandbox disabled via --no-sandbox" };
 			ctx.ui.notify("Sandbox disabled via --no-sandbox", "warning");
 			return;
 		}
 
-		const config = loadConfig(ctx.cwd);
-
-		if (!config.enabled) {
-			sandboxEnabled = false;
-			ctx.ui.notify("Sandbox disabled via config", "info");
-			return;
-		}
-
-		const platform = process.platform;
-		if (platform !== "darwin" && platform !== "linux") {
-			sandboxEnabled = false;
-			ctx.ui.notify(`Sandbox not supported on ${platform}`, "warning");
-			return;
-		}
-
 		try {
+			const config = loadConfig(ctx.cwd);
+
+			if (config.enabled === false) {
+				sandboxState = { status: "disabled", reason: "Sandbox disabled via config" };
+				ctx.ui.notify("Sandbox disabled via config", "info");
+				return;
+			}
+
+			const platform = process.platform;
+			if (platform !== "darwin" && platform !== "linux") {
+				sandboxState = { status: "disabled", reason: `Sandbox not supported on ${platform}` };
+				ctx.ui.notify(`Sandbox not supported on ${platform}`, "warning");
+				return;
+			}
+
 			// SandboxManager.initialize stores the config without validating it;
 			// validate at this boundary so malformed JSON fails explicitly even
 			// though upstream SandboxRuntimeConfig types degrade under zod v4.
-			const runtimeConfig = SandboxRuntimeConfigSchema.parse({
-				network: config.network,
-				filesystem: config.filesystem,
-				...(config.ignoreViolations !== undefined ? { ignoreViolations: config.ignoreViolations } : {}),
-				...(config.enableWeakerNestedSandbox !== undefined
-					? { enableWeakerNestedSandbox: config.enableWeakerNestedSandbox }
-					: {}),
-			});
+			const runtimeConfig = validateRuntimeConfig(config);
 
 			await SandboxManager.initialize(runtimeConfig);
 
-			sandboxEnabled = true;
-			sandboxInitialized = true;
+			sandboxState = { status: "active", config: runtimeConfig };
 
-			const networkCount = config.network?.allowedDomains?.length ?? 0;
-			const writeCount = config.filesystem?.allowWrite?.length ?? 0;
+			const networkCount = runtimeConfig.network.allowedDomains.length;
+			const writeCount = runtimeConfig.filesystem.allowWrite.length;
 			ctx.ui.setStatus(
 				"sandbox",
 				ctx.ui.theme.fg("accent", `🔒 Sandbox: ${networkCount} domains, ${writeCount} write paths`),
 			);
 			ctx.ui.notify("Sandbox initialized", "info");
 		} catch (err) {
-			sandboxEnabled = false;
-			ctx.ui.notify(`Sandbox initialization failed: ${err instanceof Error ? err.message : err}`, "error");
+			const reason = err instanceof Error ? err.message : String(err);
+			sandboxState = { status: "failed", reason };
+			ctx.ui.setStatus("sandbox", ctx.ui.theme.fg("error", "🔒 Sandbox unavailable (bash blocked)"));
+			ctx.ui.notify(`Sandbox initialization failed (bash blocked): ${reason}`, "error");
 		}
 	});
 
 	pi.on("session_shutdown", async () => {
-		if (sandboxInitialized) {
+		if (sandboxState.status === "active") {
 			try {
 				await SandboxManager.reset();
 			} catch {
 				// Ignore cleanup errors
 			}
+			sandboxState = { status: "uninitialized" };
 		}
 	});
 
 	pi.registerCommand("sandbox", {
 		description: "Show sandbox configuration",
 		handler: async (_args, ctx) => {
-			if (!sandboxEnabled) {
+			if (sandboxState.status === "disabled") {
 				ctx.ui.notify("Sandbox is disabled", "info");
 				return;
 			}
 
-			const config = loadConfig(ctx.cwd);
+			if (sandboxState.status !== "active") {
+				ctx.ui.notify(formatBlockedMessage(sandboxState), "error");
+				return;
+			}
+
+			const config = sandboxState.config;
 			const lines = [
 				"Sandbox Configuration:",
 				"",
