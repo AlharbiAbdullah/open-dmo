@@ -7,12 +7,13 @@ import { fileURLToPath } from "node:url";
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "..");
 const codingAgentDir = join(repoRoot, "packages/coding-agent");
+const codingAgentLockPath = "packages/coding-agent";
 const rootLockfilePath = join(repoRoot, "package-lock.json");
 const shrinkwrapPath = join(codingAgentDir, "npm-shrinkwrap.json");
 const internalPackagePrefix = "@earendil-works/pi-";
 const allowedInstallScriptPackages = new Map([
 	["@google/genai@1.52.0", "preinstall is a no-op in the published package"],
-	["protobufjs@7.6.4", "postinstall only warns about protobufjs version scheme mismatches"],
+	["protobufjs@7.6.6", "postinstall only warns about protobufjs version scheme mismatches"],
 ]);
 
 const args = new Set(process.argv.slice(2));
@@ -202,19 +203,35 @@ function addInternalWorkspace(shrinkwrapPackages, addedPaths, queue, name, works
 	addedPaths.add(outputPath);
 
 	for (const dependencyName of Object.keys(packageDependencies(packageJson))) {
-		queue.push({ name: dependencyName, from: outputPath });
+		queue.push({ name: dependencyName, from: workspace.lockPath });
 	}
 }
 
-function addExternalPackage(lockPackages, shrinkwrapPackages, addedPaths, queue, name, from) {
+function shrinkwrapPackagePath(lockPath, internalWorkspaces) {
+	if (lockPath.startsWith(`${codingAgentLockPath}/node_modules/`)) {
+		return lockPath.slice(codingAgentLockPath.length + 1);
+	}
+	for (const [name, workspace] of internalWorkspaces) {
+		if (lockPath.startsWith(`${workspace.lockPath}/node_modules/`)) {
+			return `node_modules/${name}/${lockPath.slice(workspace.lockPath.length + 1)}`;
+		}
+	}
+	return lockPath;
+}
+
+function addExternalPackage(lockPackages, shrinkwrapPackages, addedPaths, queue, name, from, internalWorkspaces) {
 	const lockPath = resolveExternalDependency(lockPackages, name, from);
-	if (addedPaths.has(lockPath)) {
+	const outputPath = shrinkwrapPackagePath(lockPath, internalWorkspaces);
+	const entry = lockPackages[lockPath];
+	if (addedPaths.has(outputPath)) {
+		if (shrinkwrapPackages[outputPath].version !== entry.version) {
+			throw new Error(`Conflicting versions for ${outputPath} from ${lockPath}.`);
+		}
 		return;
 	}
 
-	const entry = lockPackages[lockPath];
-	shrinkwrapPackages[lockPath] = copyLockEntry(entry);
-	addedPaths.add(lockPath);
+	shrinkwrapPackages[outputPath] = copyLockEntry(entry);
+	addedPaths.add(outputPath);
 
 	for (const dependencyName of Object.keys(packageDependencies(entry))) {
 		queue.push({ name: dependencyName, from: lockPath });
@@ -266,6 +283,12 @@ function validateShrinkwrap(shrinkwrap, internalNames) {
 		}
 	}
 
+	for (const [name, version] of Object.entries(packageDependencies(shrinkwrap.packages[""]))) {
+		if (!internalNames.has(name) && shrinkwrap.packages[`node_modules/${name}`]?.version !== version) {
+			errors.push(`root dependency ${name} must resolve to pinned version ${version}`);
+		}
+	}
+
 	for (const [lockPath, entry] of Object.entries(shrinkwrap.packages)) {
 		for (const dependencyName of Object.keys(packageDependencies(entry))) {
 			const dependencyIncluded = [...includedPaths].some(
@@ -301,7 +324,7 @@ function generateShrinkwrap() {
 	};
 	const addedPaths = new Set([""]);
 	const internalNames = new Set();
-	const queue = Object.keys(packageDependencies(codingAgentPackage)).map((name) => ({ name, from: "" }));
+	const queue = Object.keys(packageDependencies(codingAgentPackage)).map((name) => ({ name, from: codingAgentLockPath }));
 
 	while (queue.length > 0) {
 		const item = queue.shift();
@@ -319,7 +342,7 @@ function generateShrinkwrap() {
 			continue;
 		}
 
-		addExternalPackage(lockPackages, shrinkwrapPackages, addedPaths, queue, item.name, item.from);
+		addExternalPackage(lockPackages, shrinkwrapPackages, addedPaths, queue, item.name, item.from, internalWorkspaces);
 	}
 
 	const shrinkwrap = {
