@@ -43,7 +43,7 @@ export function TaskDetailScreen({ taskId }: { taskId: string }) {
 		}
 	};
 
-	// Reload per task id.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: reload per task id
 	useEffect(() => {
 		void load();
 	}, [taskId]);

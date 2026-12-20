@@ -236,7 +236,7 @@ function WriteDiff({ before, after }: { before?: string; after: string }) {
 		<pre className={styles.diff} dir="ltr">
 			{parts.map((part, index) => (
 				<span
-					// Diff parts have no stable identity.
+					// biome-ignore lint/suspicious/noArrayIndexKey: diff parts have no stable identity
 					key={index}
 					className={part.added ? styles.diffAdded : part.removed ? styles.diffRemoved : undefined}
 				>

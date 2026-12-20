@@ -16,6 +16,6 @@ export function Markdown({ text }: { text: string }) {
 			ALLOWED_URI_REGEXP: /^(?:#|\/(?![/\\])|\.\/|mailto:)/i,
 		});
 	}, [text]);
-	// Only sanitized HTML is rendered here.
+	// biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via DOMPurify above
 	return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }

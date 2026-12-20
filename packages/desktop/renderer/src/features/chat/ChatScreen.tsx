@@ -79,7 +79,7 @@ export function ChatScreen() {
 		setShowJump(!pinned.current);
 	};
 
-	// Scroll follows new content.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: scroll follows new content
 	useEffect(() => {
 		if (pinned.current) bottom.current?.scrollIntoView({ block: "end" });
 	}, [slice.items, slice.live, dialogs.queue]);
