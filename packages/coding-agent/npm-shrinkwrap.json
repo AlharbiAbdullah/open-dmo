@@ -1063,22 +1063,6 @@
 				"url": "https://github.com/sponsors/isaacs"
 			}
 		},
-		"node_modules/glob/node_modules/minimatch": {
-			"version": "11.0.18",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.18.tgz",
-			"integrity": "sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==",
-			"license": "BlueOak-1.0.0",
-			"dependencies": {
-				"@isaacs/nonrecursive-glob-match": "^1.1.8",
-				"brace-expansion": "^5.0.12"
-			},
-			"engines": {
-				"node": "20 || >=22"
-			},
-			"funding": {
-				"url": "https://github.com/sponsors/isaacs"
-			}
-		},
 		"node_modules/google-auth-library": {
 			"version": "10.6.2",
 			"license": "Apache-2.0",

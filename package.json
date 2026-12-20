@@ -45,12 +45,18 @@
 	},
 	"version": "0.0.3",
 	"overrides": {
-		"rimraf": "6.1.2",
-		"gaxios": {
-			"rimraf": "6.1.2"
+		"@electron/asar": "4.3.4",
+		"app-builder-lib": {
+			"semver": "7.8.6"
 		},
-		"@anthropic-ai/sandbox-runtime": {
-			"zod": "3.25.76"
+		"gaxios": {
+			"rimraf": "6.1.5"
+		},
+		"minimatch": "11.0.18",
+		"rimraf": "6.1.5",
+		"tar": "8.1.9",
+		"temp": {
+			"rimraf": "6.1.5"
 		},
 		"zod": "4.6.7"
 	}

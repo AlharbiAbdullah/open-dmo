@@ -44,12 +44,35 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { SandboxManager, type SandboxRuntimeConfig } from "@anthropic-ai/sandbox-runtime";
+import { SandboxManager } from "@anthropic-ai/sandbox-runtime";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { type BashOperations, CONFIG_DIR_NAME, createBashTool, getAgentDir } from "@earendil-works/pi-coding-agent";
 
-interface SandboxConfig extends SandboxRuntimeConfig {
+// Explicit mirror of @anthropic-ai/sandbox-runtime's SandboxRuntimeConfig so
+// typechecking stays intact when zod is overridden to v4 (>=4.6.7 for GHSA-mrhx-c7xc-m3w5).
+interface SandboxNetworkConfig {
+	allowedDomains: string[];
+	deniedDomains: string[];
+	allowUnixSockets?: string[];
+	allowAllUnixSockets?: boolean;
+	allowLocalBinding?: boolean;
+	httpProxyPort?: number;
+	socksProxyPort?: number;
+}
+
+interface SandboxFilesystemConfig {
+	denyRead: string[];
+	allowWrite: string[];
+	denyWrite: string[];
+	allowGitConfig?: boolean;
+}
+
+interface SandboxConfig {
 	enabled?: boolean;
+	network: SandboxNetworkConfig;
+	filesystem: SandboxFilesystemConfig;
+	ignoreViolations?: Record<string, string[]>;
+	enableWeakerNestedSandbox?: boolean;
 }
 
 const DEFAULT_CONFIG: SandboxConfig = {
