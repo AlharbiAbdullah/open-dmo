@@ -20,7 +20,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir, userInfo } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import spawn from "cross-spawn";
 import { stringify } from "yaml";
 import { ENV_REF_RE, loadOfficeLlm, resolvePacksDir } from "./config.ts";
@@ -580,7 +580,7 @@ export function createHub(options: CreateHubOptions): CreateHubResult {
 	// literal must be bracketed or ssh parses its colons as the path split.
 	const home = homedir();
 	const rel = relative(home, repoDir);
-	const pathPart = rel.startsWith("..") ? repoDir : rel;
+	const pathPart = rel === "" || rel.startsWith("..") || isAbsolute(rel) ? repoDir : rel;
 	const hostPart = options.host.includes(":") ? `[${options.host}]` : options.host;
 	const hubUrl = `${userInfo().username}@${hostPart}:${toPosixSlashes(pathPart)}`;
 

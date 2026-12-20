@@ -1,11 +1,12 @@
 import { existsSync, mkdtempSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { isAbsolute, join, relative } from "node:path";
 import spawn from "cross-spawn";
 import { afterAll, describe, expect, it } from "vitest";
 import { loadJoinFile } from "../src/opendmo/config.ts";
 import { createHub, seedHubAdmins } from "../src/opendmo/hub.ts";
 import { ADMIN_DEPARTMENT, loadOffice } from "../src/opendmo/office.ts";
+import { toPosixSlashes } from "../src/opendmo/platform.ts";
 
 const root = mkdtempSync(join(tmpdir(), "opendmo-hub-create-"));
 
@@ -41,7 +42,9 @@ describe("opendmo hub create", () => {
 
 		const joinFile = loadJoinFile(result.joinFile);
 		expect(joinFile.hub_url).toBe(result.hubUrl);
-		expect(joinFile.hub_url.endsWith(`:${join(dir, "office")}`)).toBe(true); // outside $HOME → absolute path
+		const rel = relative(homedir(), result.repoDir);
+		const expectedPath = toPosixSlashes(rel === "" || rel.startsWith("..") || isAbsolute(rel) ? result.repoDir : rel);
+		expect(joinFile.hub_url.endsWith(`:${expectedPath}`)).toBe(true);
 		expect(joinFile.entity).toBe(OFFICE.entity);
 		expect(joinFile.llm?.endpoint).toBe(OFFICE.endpoint);
 		expect(joinFile.llm?.model).toBe(OFFICE.model);
@@ -75,7 +78,9 @@ describe("opendmo hub create", () => {
 		const wrapper = readFileSync(join(dir, "system", "office-git"), "utf8");
 		expect(wrapper).toContain("git-shell -c");
 		expect(wrapper).toContain("git-receive-pack ");
-		expect(statSync(join(dir, "system", "office-git")).mode & 0o111).not.toBe(0);
+		if (process.platform !== "win32") {
+			expect(statSync(join(dir, "system", "office-git")).mode & 0o111).not.toBe(0);
+		}
 
 		// Rerun: same key (no regeneration), still exactly one authorized line.
 		const second = createHub({ ...OFFICE, apiKey: "sk-office-internal", dir, sshDir, sharedKey: true });
@@ -125,7 +130,9 @@ describe("opendmo hub create", () => {
 		expect(joinFile.entity).toBe("DMO Office: Data & AI #1");
 		expect(joinFile.llm?.api_key).toBe("sk-office #not-a-comment: really");
 		expect(joinFile.ssh_key).toBe(readFileSync(join(dir, "system", "office-key"), "utf8"));
-		expect(statSync(result.joinFile).mode & 0o777).toBe(0o600);
+		if (process.platform !== "win32") {
+			expect(statSync(result.joinFile).mode & 0o777).toBe(0o600);
+		}
 	});
 
 	it("a rerun WITHOUT --shared-key revokes the previously authorized key", () => {

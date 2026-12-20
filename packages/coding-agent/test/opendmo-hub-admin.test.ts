@@ -304,7 +304,8 @@ describe("the opendmo-administration admin gate (level 3)", () => {
 		});
 	});
 	afterAll(() => {
-		process.env.HOME = realHome;
+		if (realHome === undefined) delete process.env.HOME;
+		else process.env.HOME = realHome;
 		if (realUserProfile === undefined) delete process.env.USERPROFILE;
 		else process.env.USERPROFILE = realUserProfile;
 	});

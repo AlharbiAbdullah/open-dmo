@@ -9,6 +9,7 @@ import { scaffoldOfficeV2 } from "./opendmo-fixtures.ts";
 let root: string;
 let layerDir: string;
 let savedHome: string | undefined;
+let savedUserProfile: string | undefined;
 let savedMode: string | undefined;
 let savedAutoApprove: string | undefined;
 
@@ -87,9 +88,11 @@ beforeAll(() => {
 		name: "Sara Alharbi",
 	});
 	savedHome = process.env.HOME;
+	savedUserProfile = process.env.USERPROFILE;
 	savedMode = process.env.OPENDMO_MODE;
 	savedAutoApprove = process.env.OPENDMO_AUTO_APPROVE;
 	process.env.HOME = root;
+	process.env.USERPROFILE = root;
 	process.env.OPENDMO_MODE = "act";
 	delete process.env.OPENDMO_AUTO_APPROVE;
 });
@@ -97,6 +100,8 @@ beforeAll(() => {
 afterAll(() => {
 	if (savedHome === undefined) delete process.env.HOME;
 	else process.env.HOME = savedHome;
+	if (savedUserProfile === undefined) delete process.env.USERPROFILE;
+	else process.env.USERPROFILE = savedUserProfile;
 	if (savedMode === undefined) delete process.env.OPENDMO_MODE;
 	else process.env.OPENDMO_MODE = savedMode;
 	if (savedAutoApprove === undefined) delete process.env.OPENDMO_AUTO_APPROVE;

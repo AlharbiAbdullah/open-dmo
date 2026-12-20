@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import spawn from "cross-spawn";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createHub } from "../src/opendmo/hub.ts";
 
 // B2 regression (2026-07-12 live walk): concurrent pushes to the updateInstead
@@ -15,7 +15,7 @@ import { createHub } from "../src/opendmo/hub.ts";
 // The tests drive real `git push` through the wrapper with git's ext::
 // transport — the same stdio contract sshd's forced command gets.
 
-const root = mkdtempSync(join(tmpdir(), "opendmo-hub-race-"));
+let root = "";
 
 const OFFICE = {
 	entity: "DMO Office",
@@ -72,11 +72,16 @@ function hubStatus(repoDir: string): string {
 	return run(repoDir, "git", "status", "--porcelain").out.trim();
 }
 
-afterAll(() => {
-	rmSync(root, { recursive: true, force: true });
-});
+// office-git is a POSIX /bin/sh forced command relying on flock + git-shell
+// (Linux/macOS hub servers); Windows hub servers use scripts/setup-hub.ps1.
+describe.runIf(process.platform !== "win32")("hub receive under concurrency (B2)", () => {
+	beforeAll(() => {
+		root = mkdtempSync(join(tmpdir(), "opendmo-hub-race-"));
+	});
 
-describe("hub receive under concurrency (B2)", () => {
+	afterAll(() => {
+		if (root) rmSync(root, { recursive: true, force: true });
+	});
 	it("heals a receive that moved the ref but died before the index update (marker present)", () => {
 		const dir = join(root, "heal-hub");
 		const hub = createHub({ ...OFFICE, dir, sshDir: join(root, "heal-ssh"), sharedKey: true });

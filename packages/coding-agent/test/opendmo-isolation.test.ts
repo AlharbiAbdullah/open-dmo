@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,11 +15,15 @@ describe("opendmo state isolation", () => {
 
 	it("never touches ~/.pi when the CLI runs", () => {
 		const home = mkdtempSync(join(tmpdir(), "opendmo-home-"));
-		const out = execFileSync(process.execPath, [join(pkgRoot, "dist", "cli.js"), "--version"], {
-			env: { ...process.env, HOME: home },
-			encoding: "utf8",
-		});
-		expect(out.trim()).not.toBe("");
-		expect(existsSync(join(home, ".pi"))).toBe(false);
+		try {
+			const out = execFileSync(process.execPath, [join(pkgRoot, "dist", "cli.js"), "--version"], {
+				env: { ...process.env, HOME: home, USERPROFILE: home },
+				encoding: "utf8",
+			});
+			expect(out.trim()).not.toBe("");
+			expect(existsSync(join(home, ".pi"))).toBe(false);
+		} finally {
+			rmSync(home, { recursive: true, force: true });
+		}
 	});
 });
