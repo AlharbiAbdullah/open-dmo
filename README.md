@@ -1,4 +1,9 @@
-# open-dmo
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/open-dmo-logo-dark.svg">
+    <img src="assets/brand/open-dmo-logo-light.svg" alt="open-dmo" width="360">
+  </picture>
+</h1>
 
 Runs a Saudi government Data Management Office as software: each employee paired with a framework-aware AI agent.
 
