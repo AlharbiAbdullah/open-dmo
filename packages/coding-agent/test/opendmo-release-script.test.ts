@@ -1,4 +1,4 @@
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -169,5 +169,76 @@ describe.runIf(process.platform !== "win32")("scripts/release.mjs separation of 
 		expect(agentsMd).toContain("PI_CODING_AGENT_DIR=");
 		expect(agentsMd).toContain("XDG_CONFIG_HOME=");
 		expect(agentsMd).toContain("npm_config_cache=");
+	});
+});
+
+// build-binaries.sh is GNU-only (find -printf, sha256sum), so Linux alone.
+describe.runIf(process.platform === "linux")("scripts/build-binaries.sh README images in the payload", () => {
+	const readmeImages = [
+		"assets/brand/open-dmo-logo-dark.svg",
+		"assets/brand/open-dmo-logo-light.svg",
+		"docs/diagrams/architecture.excalidraw.svg",
+		"docs/diagrams/tech-stack.excalidraw.svg",
+	];
+	const bundledIcon = join("packages", "coding-agent", "dist", "modes", "interactive", "assets", "clankolas.png");
+
+	// The real script over a repo of stand-ins: a fake bun, and a fake curl so
+	// the optional fd/rg download never reaches the network.
+	function buildPayload(images: string[]) {
+		const repo = join(root, "repo");
+		const fakeBin = join(root, "bin");
+		const files: Record<string, string | Buffer> = {
+			"README.md": "# open-dmo\n",
+			LICENSE: "license\n",
+			"THIRD-PARTY-NOTICES.md": "notices\n",
+			"packs/base/pack.yaml": "name: base\n",
+			"node_modules/@silvia-odwyer/photon-node/photon_rs_bg.wasm": "wasm\n",
+			"node_modules/@mariozechner/clipboard/package.json": "{}\n",
+			"node_modules/@mariozechner/clipboard-linux-x64-gnu/package.json": "{}\n",
+			"packages/coding-agent/package.json": "{}\n",
+			"packages/coding-agent/CHANGELOG.md": "# Changelog\n",
+			"packages/coding-agent/dist/modes/interactive/theme/dark.json": "{}\n",
+			"packages/coding-agent/dist/core/export-html/template.html": "<html></html>\n",
+			[bundledIcon]: "bundled icon\n",
+			...Object.fromEntries(images.map((path) => [path, readFileSync(join(repoRoot, path))])),
+		};
+		for (const [path, content] of Object.entries(files)) {
+			mkdirSync(dirname(join(repo, path)), { recursive: true });
+			writeFileSync(join(repo, path), content);
+		}
+		mkdirSync(join(repo, "scripts"), { recursive: true });
+		cpSync(join(repoRoot, "scripts", "build-binaries.sh"), join(repo, "scripts", "build-binaries.sh"));
+		mkdirSync(fakeBin, { recursive: true });
+		writeFileSync(join(fakeBin, "bun"), '#!/usr/bin/env bash\nfor out; do :; done\necho binary > "$out"\n', {
+			mode: 0o755,
+		});
+		writeFileSync(join(fakeBin, "curl"), "#!/usr/bin/env bash\nexit 1\n", { mode: 0o755 });
+
+		const run = spawn.sync(
+			"bash",
+			[join(repo, "scripts", "build-binaries.sh"), "--skip-install", "--skip-deps", "--skip-build"],
+			{ encoding: "utf8", env: { ...process.env, PATH: `${fakeBin}:${process.env.PATH ?? ""}` } },
+		);
+		return { run, output: join(repo, "packages", "coding-agent", "binaries") };
+	}
+
+	it("ships the four listed images at the same paths, beside the bundled assets", () => {
+		const { run, output } = buildPayload(readmeImages);
+
+		expect(run.status, run.stderr || run.stdout).toBe(0);
+		for (const path of readmeImages) {
+			const shipped = readFileSync(join(output, "linux-x64", path));
+			expect(shipped.equals(readFileSync(join(repoRoot, path))), path).toBe(true);
+		}
+		expect(readFileSync(join(output, "linux-x64", "assets", "clankolas.png"), "utf8")).toBe("bundled icon\n");
+	});
+
+	it("fails and names a listed image the repo does not have, before any archive", () => {
+		const [missing, ...present] = readmeImages;
+		const { run, output } = buildPayload(present);
+
+		expect(run.status).not.toBe(0);
+		expect(run.stderr).toContain(missing);
+		expect(existsSync(join(output, "opendmo-linux-x64.tar.gz"))).toBe(false);
 	});
 });
