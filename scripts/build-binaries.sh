@@ -190,6 +190,14 @@ for platform in "${PLATFORMS[@]}"; do
     # The repo-root README is the open-dmo one; the package-level README.md is
     # still upstream pi's (kept for the vendored engine) and must never ship.
     cp "$REPO_ROOT/README.md" "$OUTPUT_DIR/$platform/"
+    # The images the README shows, at the same relative paths, so it renders in
+    # an installed copy. Add a new README image to this list by hand.
+    (cd "$REPO_ROOT" && cp --parents \
+        assets/brand/open-dmo-logo-dark.svg \
+        assets/brand/open-dmo-logo-light.svg \
+        docs/diagrams/architecture.excalidraw.svg \
+        docs/diagrams/tech-stack.excalidraw.svg \
+        "$OUTPUT_DIR/$platform/")
     cp CHANGELOG.md "$OUTPUT_DIR/$platform/"
     cp "$REPO_ROOT/LICENSE" "$OUTPUT_DIR/$platform/"
     cp "$REPO_ROOT/THIRD-PARTY-NOTICES.md" "$OUTPUT_DIR/$platform/"
